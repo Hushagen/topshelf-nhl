@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOP SHELF — NHL Trivia</title>
+  <title>TOP SHELF — Daily Hockey Trivia</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -48,7 +48,7 @@
 
       <div class="question-meta">
         <span id="round-label" class="round-label">ROUND 1 OF 6</span>
-        <span id="category-pill" class="category-pill">NHL</span>
+        <span id="category-pill" class="category-pill">HOCKEY</span>
         <span id="clock-value" class="clock-text">20.0s</span>
       </div>
 
@@ -56,6 +56,9 @@
 
       <div id="start-round-wrap" class="start-round-wrap" hidden>
         <button id="start-round-btn" type="button" class="btn-primary">Start Shift</button>
+        <p style="margin: 8px 0 0; font-size: 13px; color: #94a3b8;">
+          6 rounds • 20s per prompt • Rarer answers score more points.
+        </p>
       </div>
 
       <div id="did-you-mean-bar" class="did-you-mean-bar" hidden></div>
@@ -73,7 +76,7 @@
       </form>
 
       <div class="shot-footer">
-        <span>Unlimited shots per round • Max 100 pts/round</span>
+        <span>Unlimited shots • Rarer answers = more points (max 100)</span>
         <span id="status-message" class="status-msg"></span>
       </div>
     </section>
