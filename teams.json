@@ -1,0 +1,179 @@
+[
+  {
+    "id": "t-1",
+    "prompt": "Name a franchise that has won the Stanley Cup in the salary-cap era (2005–06 or later).",
+    "answers": [
+      {
+        "value": "Pittsburgh Penguins",
+        "aliases": ["Penguins", "Pens", "Pittsburgh"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Chicago Blackhawks",
+        "aliases": ["Blackhawks", "Hawks", "Chicago"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Tampa Bay Lightning",
+        "aliases": ["Lightning", "Bolts", "Tampa Bay", "Tampa"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Boston Bruins",
+        "aliases": ["Bruins", "Boston", "B's"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Los Angeles Kings",
+        "aliases": ["Kings", "LA Kings", "Los Angeles"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Washington Capitals",
+        "aliases": ["Capitals", "Caps", "Washington"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Colorado Avalanche",
+        "aliases": ["Avalanche", "Avs", "Colorado"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Vegas Golden Knights",
+        "aliases": ["Golden Knights", "Knights", "Vegas", "VGK"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Florida Panthers",
+        "aliases": ["Panthers", "Cats", "Florida"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Carolina Hurricanes",
+        "aliases": ["Hurricanes", "Canes", "Carolina"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Anaheim Ducks",
+        "aliases": ["Ducks", "Anaheim"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "St. Louis Blues",
+        "aliases": ["Blues", "St Louis Blues", "St. Louis"],
+        "rarity": "rare",
+        "points": 225
+      }
+    ],
+    "detail": "Twelve different franchises have hoisted the Stanley Cup since the salary cap took effect."
+  },
+  {
+    "id": "t-2",
+    "prompt": "Name one of the Original Six NHL franchises.",
+    "answers": [
+      {
+        "value": "Toronto Maple Leafs",
+        "aliases": ["Maple Leafs", "Leafs", "Toronto"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Montreal Canadiens",
+        "aliases": ["Canadiens", "Habs", "Montreal", "Montréal"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Boston Bruins",
+        "aliases": ["Bruins", "Boston", "B's"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Detroit Red Wings",
+        "aliases": ["Red Wings", "Wings", "Detroit"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "New York Rangers",
+        "aliases": ["Rangers", "NY Rangers", "NYR"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Chicago Blackhawks",
+        "aliases": ["Blackhawks", "Hawks", "Chicago"],
+        "rarity": "rare",
+        "points": 225
+      }
+    ],
+    "detail": "The Original Six lineup ran from 1942 until the 1967 expansion."
+  },
+  {
+    "id": "t-3",
+    "prompt": "Name an NHL franchise that has won the Stanley Cup at least five times in franchise history.",
+    "answers": [
+      {
+        "value": "Montreal Canadiens",
+        "aliases": ["Canadiens", "Habs", "Montreal", "Montréal"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Toronto Maple Leafs",
+        "aliases": ["Maple Leafs", "Leafs", "Toronto"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Detroit Red Wings",
+        "aliases": ["Red Wings", "Wings", "Detroit"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Boston Bruins",
+        "aliases": ["Bruins", "Boston", "B's"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Chicago Blackhawks",
+        "aliases": ["Blackhawks", "Hawks", "Chicago"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Edmonton Oilers",
+        "aliases": ["Oilers", "Edmonton"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Pittsburgh Penguins",
+        "aliases": ["Penguins", "Pens", "Pittsburgh"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "New York Islanders",
+        "aliases": ["Islanders", "Isles", "NY Islanders", "NYI"],
+        "rarity": "legendary",
+        "points": 300
+      }
+    ],
+    "detail": "Montreal leads all NHL franchises with 24 Stanley Cups, followed by Toronto with 13."
+  }
+]

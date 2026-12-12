@@ -1,0 +1,240 @@
+[
+  {
+    "id": "p-1",
+    "prompt": "Name a player who has recorded 100 or more assists in a single NHL regular season.",
+    "answers": [
+      {
+        "value": "Wayne Gretzky",
+        "aliases": ["Gretzky", "The Great One"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Connor McDavid",
+        "aliases": ["McDavid", "McJesus"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Mario Lemieux",
+        "aliases": ["Lemieux", "Super Mario"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Nikita Kucherov",
+        "aliases": ["Kucherov", "Kuch"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Bobby Orr",
+        "aliases": ["Orr"],
+        "rarity": "legendary",
+        "points": 300
+      }
+    ],
+    "detail": "Only five players in NHL history have reached 100 assists in a season: Gretzky (11 times), Lemieux, Orr, McDavid, and Kucherov."
+  },
+  {
+    "id": "p-2",
+    "prompt": "Name a player who has scored 50 goals in 50 games or fewer (official NHL 50-in-50).",
+    "answers": [
+      {
+        "value": "Wayne Gretzky",
+        "aliases": ["Gretzky", "The Great One"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Brett Hull",
+        "aliases": ["Hull", "The Golden Brett"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Mario Lemieux",
+        "aliases": ["Lemieux", "Super Mario"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Mike Bossy",
+        "aliases": ["Bossy"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Maurice Richard",
+        "aliases": ["Richard", "Rocket Richard", "The Rocket"],
+        "rarity": "legendary",
+        "points": 300
+      }
+    ],
+    "detail": "Official 50-in-50 requires 50 goals in the team's first 50 games: Richard, Bossy, Gretzky (3x), Lemieux, and Hull (2x)."
+  },
+  {
+    "id": "p-3",
+    "prompt": "Name a goaltender who has scored a goal in an NHL regular-season or playoff game.",
+    "answers": [
+      {
+        "value": "Martin Brodeur",
+        "aliases": ["Brodeur", "Marty"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Ron Hextall",
+        "aliases": ["Hextall"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Pekka Rinne",
+        "aliases": ["Rinne"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Linus Ullmark",
+        "aliases": ["Ullmark"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Filip Gustavsson",
+        "aliases": ["Gustavsson"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Tristan Jarry",
+        "aliases": ["Jarry"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Chris Osgood",
+        "aliases": ["Osgood"],
+        "rarity": "legendary",
+        "points": 300
+      },
+      {
+        "value": "Evgeni Nabokov",
+        "aliases": ["Nabokov"],
+        "rarity": "legendary",
+        "points": 300
+      },
+      {
+        "value": "Jose Theodore",
+        "aliases": ["Theodore"],
+        "rarity": "legendary",
+        "points": 300
+      },
+      {
+        "value": "Billy Smith",
+        "aliases": ["Smith"],
+        "rarity": "legendary",
+        "points": 300
+      }
+    ],
+    "detail": "Billy Smith was credited with the first goalie goal in 1979, while Ron Hextall was the first to shoot the puck into an empty net."
+  },
+  {
+    "id": "p-4",
+    "prompt": "Name an active or retired NHL player with at least 1,500 career regular-season points.",
+    "answers": [
+      {
+        "value": "Wayne Gretzky",
+        "aliases": ["Gretzky", "The Great One"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Jaromir Jagr",
+        "aliases": ["Jagr"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Sidney Crosby",
+        "aliases": ["Crosby", "Sid the Kid"],
+        "rarity": "common",
+        "points": 100
+      },
+      {
+        "value": "Mark Messier",
+        "aliases": ["Messier"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Gordie Howe",
+        "aliases": ["Howe", "Mr. Hockey"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Mario Lemieux",
+        "aliases": ["Lemieux", "Super Mario"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Alex Ovechkin",
+        "aliases": ["Ovechkin", "Ovi", "The Great 8"],
+        "rarity": "uncommon",
+        "points": 150
+      },
+      {
+        "value": "Steve Yzerman",
+        "aliases": ["Yzerman", "Stevie Y"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Joe Sakic",
+        "aliases": ["Sakic", "Burnaby Joe"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Joe Thornton",
+        "aliases": ["Thornton", "Jumbo Joe"],
+        "rarity": "rare",
+        "points": 225
+      },
+      {
+        "value": "Ron Francis",
+        "aliases": ["Francis"],
+        "rarity": "legendary",
+        "points": 300
+      },
+      {
+        "value": "Marcel Dionne",
+        "aliases": ["Dionne"],
+        "rarity": "legendary",
+        "points": 300
+      },
+      {
+        "value": "Phil Esposito",
+        "aliases": ["Esposito", "Espo"],
+        "rarity": "legendary",
+        "points": 300
+      },
+      {
+        "value": "Ray Bourque",
+        "aliases": ["Bourque"],
+        "rarity": "legendary",
+        "points": 300
+      },
+      {
+        "value": "Paul Coffey",
+        "aliases": ["Coffey"],
+        "rarity": "legendary",
+        "points": 300
+      }
+    ],
+    "detail": "Fewer than 20 players in NHL history have reached the 1,500-point milestone."
+  }
+]

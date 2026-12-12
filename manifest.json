@@ -1,0 +1,8 @@
+{
+  "categories": [
+    { "file": "players.json", "category": "Players" },
+    { "file": "teams.json", "category": "Teams" },
+    { "file": "history.json", "category": "History" },
+    { "file": "trophies.json", "category": "Trophies" }
+  ]
+}
