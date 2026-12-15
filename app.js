@@ -184,6 +184,7 @@ class TopShelfApp {
       worldAvgLabel: document.getElementById('world-avg-label'),
       worldChart: document.getElementById('world-chart'),
       worldPercentileText: document.getElementById('world-percentile-text'),
+      shareScoreBtn: document.getElementById('share-score-btn'),
       replayBtn: document.getElementById('replay-btn')
     };
 
@@ -192,6 +193,8 @@ class TopShelfApp {
     this.tickInterval = null;
     this.lastTickMs = null;
     this.pendingSuggestion = null;
+    this.latestSnapshot = null;
+    this.shareResetTimeout = null;
 
     this.dailyHistory = loadJson(STORAGE_KEYS.dailyHistory, {});
     this.streak = Number(loadJson(STORAGE_KEYS.streak, 0)) || 0;
@@ -323,6 +326,10 @@ class TopShelfApp {
       }
     });
 
+    this.dom.shareScoreBtn?.addEventListener('click', () => {
+      this._handleShareScore();
+    });
+
     this.dom.replayBtn?.addEventListener('click', () => {
       this._handleReplayRequest();
     });
@@ -361,6 +368,63 @@ class TopShelfApp {
       this.dom.soundBtn.setAttribute('aria-pressed', String(this.soundEnabled));
       this.dom.soundBtn.textContent = this.soundEnabled ? '🔊' : '🔇';
     });
+  }
+
+  _buildShareText(snap) {
+    const data = snap || this.latestSnapshot || this.engine.getSnapshot();
+    const dateText = formatDateLabel(getTodayKey());
+    const maxScore = (data.totalRounds || TOTAL_ROUNDS) * 100;
+    const results = Array.isArray(data.results) ? data.results : [];
+    const emojis = results
+      .map((r) => (isScoringOutcome(r.outcome) ? '🥅' : '❌'))
+      .join(' ');
+    const url = window.location.origin;
+
+    return [
+      `TOP SHELF • ${dateText} 🏒`,
+      `${emojis} (${data.score} / ${maxScore})`,
+      url
+    ].join('\n');
+  }
+
+  async _handleShareScore() {
+    const text = this._buildShareText(this.latestSnapshot);
+    let copied = false;
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(area);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (this.dom.shareScoreBtn) {
+      this.dom.shareScoreBtn.textContent = copied ? 'Copied! ✅' : 'Copy failed ❌';
+      if (this.shareResetTimeout) clearTimeout(this.shareResetTimeout);
+      this.shareResetTimeout = setTimeout(() => {
+        if (this.dom.shareScoreBtn) {
+          this.dom.shareScoreBtn.textContent = 'Share Score 📋';
+        }
+      }, 2000);
+    }
   }
 
   _handleReplayRequest() {
@@ -480,6 +544,7 @@ class TopShelfApp {
   }
 
   _openBoxScore(snap) {
+    this.latestSnapshot = snap;
     this._renderBoxScore(snap);
     if (this.dom.boxScoreBackdrop) {
       this.dom.boxScoreBackdrop.hidden = false;
@@ -823,3 +888,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const app = new TopShelfApp();
   app.init();
 });
+
+
+
