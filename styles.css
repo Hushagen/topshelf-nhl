@@ -1,6 +1,6 @@
 :root {
   --bg-page: #060d18;
-  --bg-top: #10233d;
+  --bg-top: #0e2038;
   --bg-card: #0c1726;
   --bg-card-elev: #112034;
   --border-subtle: rgba(148, 163, 184, 0.16);
@@ -13,18 +13,22 @@
   --deke: #f59e0b;
   --krillion: #e879f9;
   --miss: #ef4444;
+  --ice-tint: rgba(255, 255, 255, 0.02);
 }
 
-/* JULETEMA: Rød, grønn og gull + krans (ingen påvirkning på spørsmål) */
+/* JULETEMA: Mer hvitt (snø/vinteris), julerød/grønn/gull + krans — kun når theme-christmas er aktiv */
 body.theme-christmas {
-  --bg-page: #07140e;
-  --bg-top: #143625;
-  --bg-card: #0d2118;
-  --bg-card-elev: #132f22;
-  --border-subtle: rgba(250, 204, 21, 0.24);
+  --bg-page: #0b1c17;
+  --bg-top: #1a3b2e;
+  --bg-card: #10261e;
+  --bg-card-elev: #17352a;
+  --border-subtle: rgba(255, 255, 255, 0.24);
+  --text-main: #ffffff;
+  --text-muted: #d1fae5;
   --accent: #ef4444;
   --accent-strong: #b91c1c;
-  --accent-glow: rgba(239, 68, 68, 0.28);
+  --accent-glow: rgba(255, 255, 255, 0.25);
+  --ice-tint: rgba(255, 255, 255, 0.08);
 }
 
 /* JVM-TEMA: Isblå og gull når World Juniors-tema er aktivert */
@@ -41,13 +45,13 @@ body.theme-wjc {
 
 /* Kombinasjon når både juletema og JVM er på */
 body.theme-christmas.theme-wjc {
-  --bg-page: #071322;
-  --bg-top: #15324a;
-  --bg-card: #0c1d30;
-  --bg-card-elev: #122944;
+  --bg-page: #09192b;
+  --bg-top: #183a59;
+  --bg-card: #0e233a;
+  --bg-card-elev: #153252;
   --accent: #facc15;
   --accent-strong: #ca8a04;
-  --accent-glow: rgba(250, 204, 21, 0.28);
+  --accent-glow: rgba(255, 255, 255, 0.26);
 }
 
 * {
@@ -58,35 +62,37 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg-page) 65%);
+  background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-page) 65%);
   color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
 
+/* Samme smale, kompakte bredde som opprinnelig */
 .app-shell {
-  max-width: 760px;
+  max-width: 560px;
   margin: 0 auto;
-  padding: 16px 14px 40px;
+  padding: 14px 12px 44px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* Julekrans øverst når CHRISTMAS_THEME er aktiv */
+/* Julekrans øverst med hvit snø-kant og lys */
 .christmas-wreath {
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 7px 14px;
+  gap: 8px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(20, 83, 45, 0.9), rgba(153, 27, 27, 0.85), rgba(20, 83, 45, 0.9));
-  border: 1px solid rgba(250, 204, 21, 0.5);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  font-size: 13px;
-  font-weight: 700;
-  color: #fef08a;
+  background: linear-gradient(90deg, rgba(22, 101, 52, 0.92), rgba(185, 28, 28, 0.88), rgba(22, 101, 52, 0.92));
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 6px 22px rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
   letter-spacing: 0.03em;
 }
 
@@ -96,35 +102,35 @@ body.theme-christmas .christmas-wreath {
 
 .wreath-lights {
   display: inline-flex;
-  gap: 6px;
+  gap: 5px;
 }
 
 .wreath-bulb {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #facc15;
-  box-shadow: 0 0 8px #facc15;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
 }
 
 .wreath-bulb:nth-child(2n) {
-  background: #ef4444;
-  box-shadow: 0 0 8px #ef4444;
+  background: #fde047;
+  box-shadow: 0 0 8px #fde047;
 }
 
 .wreath-bulb:nth-child(3n) {
-  background: #4ade80;
-  box-shadow: 0 0 8px #4ade80;
+  background: #fca5a5;
+  box-shadow: 0 0 8px #fca5a5;
 }
 
 .wjc-banner-pill {
   display: none;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 5px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.5);
   color: #fde047;
   font-size: 11px;
   font-weight: 800;
@@ -140,18 +146,26 @@ body.theme-wjc .wjc-banner-pill {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
-  padding: 12px 16px;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
+}
+
+body.theme-christmas .topbar,
+body.theme-christmas .progress-strip,
+body.theme-christmas .arena-card,
+body.theme-christmas .question-card,
+body.theme-christmas .outcome-panel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand-mark {
@@ -166,7 +180,7 @@ body.theme-wjc .wjc-banner-pill {
 
 .brand-title {
   margin: 0;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 900;
   letter-spacing: 0.04em;
   line-height: 1.1;
@@ -175,7 +189,7 @@ body.theme-wjc .wjc-banner-pill {
 .brand-subrow {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   margin-top: 4px;
 }
@@ -197,7 +211,7 @@ body.theme-wjc .wjc-banner-pill {
   background: var(--bg-card-elev);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
-  padding: 6px 11px;
+  padding: 6px 10px;
   font-size: 13px;
   font-weight: 700;
 }
@@ -207,7 +221,7 @@ body.theme-wjc .wjc-banner-pill {
   border: 1px solid rgba(250, 204, 21, 0.35);
   color: #fde047;
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 6px 11px;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -227,7 +241,7 @@ body.theme-wjc .wjc-banner-pill {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  padding: 10px 16px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -247,6 +261,10 @@ body.theme-wjc .wjc-banner-pill {
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.22);
   transition: background-color 0.2s ease;
+}
+
+body.theme-christmas .round-dot {
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .round-dot.dot-active {
@@ -325,6 +343,10 @@ body.theme-wjc .wjc-banner-pill {
   transition: width 0.1s linear;
 }
 
+body.theme-christmas .clock-fill {
+  background: linear-gradient(90deg, #ffffff, #ef4444, #22c55e);
+}
+
 .question-meta {
   display: flex;
   align-items: center;
@@ -359,7 +381,7 @@ body.theme-wjc .wjc-banner-pill {
 
 .question-prompt {
   margin: 0 0 14px;
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.35;
   font-weight: 800;
 }
@@ -385,7 +407,7 @@ body.theme-wjc .wjc-banner-pill {
 }
 
 .guess-input {
-  flex: 1 1 220px;
+  flex: 1 1 200px;
   background: var(--bg-card-elev);
   border: 1px solid var(--border-subtle);
   border-radius: 11px;
@@ -395,8 +417,13 @@ body.theme-wjc .wjc-banner-pill {
   outline: none;
 }
 
+body.theme-christmas .guess-input {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
 .guess-input:focus {
-  border-color: var(--accent);
+  border-color: #ffffff;
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
@@ -409,6 +436,11 @@ body.theme-wjc .wjc-banner-pill {
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
+}
+
+body.theme-christmas .btn-primary {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .btn-secondary {
@@ -498,7 +530,7 @@ body.theme-wjc .wjc-banner-pill {
 
 .accepted-list {
   font-size: 12px;
-  color: #cbd5e1;
+  color: #e2e8f0;
   margin-bottom: 12px;
 }
 
@@ -519,7 +551,7 @@ body.theme-wjc .wjc-banner-pill {
 
 .box-score-card {
   width: 100%;
-  max-width: 540px;
+  max-width: 520px;
   max-height: 90vh;
   overflow-y: auto;
   background: var(--bg-card);
