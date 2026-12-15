@@ -15,7 +15,7 @@
   --miss: #ef4444;
 }
 
-/* JULETEMA: Hvitere vinterpreg, snø og julefarger kun når theme-christmas er aktiv */
+/* JULETEMA: Hvitere vinterpreg og julefarger kun når theme-christmas er aktiv */
 body.theme-christmas {
   --bg-page: #0b1b16;
   --bg-top: #1a3b2e;
@@ -295,7 +295,6 @@ body.theme-christmas .round-dot {
   color: var(--accent);
 }
 
-/* Arena + julekrans på langs rett over isen i juletema */
 .arena-card {
   position: relative;
   background: var(--bg-card);
@@ -309,32 +308,10 @@ body.theme-christmas .arena-card {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
-body.theme-christmas .arena-card::before {
-  content: "🌿 🍒 ✨ 🌿 🍒 ✨ 🌿 🍒 ✨ 🌿 🍒 ✨ 🌿";
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  width: 100%;
-  padding: 4px 10px;
-  font-size: 11px;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
-  color: #ffffff;
-  background: linear-gradient(90deg, #14532d, #166534, #14532d);
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.65);
-  pointer-events: none;
-  z-index: 2;
-}
-
 #arena-canvas {
   display: block;
   width: 100%;
   height: 170px;
-}
-
-body.theme-christmas #arena-canvas {
-  filter: brightness(1.22) contrast(0.95) saturate(1.08);
 }
 
 .question-card,
