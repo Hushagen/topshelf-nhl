@@ -8,10 +8,12 @@ import {
   SHOT_CLOCK_SECONDS
 } from './game.js';
 import { ArenaAnimator } from './animations.js';
+import { GAME_CONFIG } from './config.js';
+import { ALL_QUESTIONS } from './questions.js';
+import { WJC_QUESTIONS } from './wjc-questions.js';
 
 // Set to false before release so Daily Challenge is strictly 1 shift per day
 const DEV_ALLOW_REPLAY = false;
-const MAX_SHIFT_SCORE = TOTAL_ROUNDS * 100;
 
 const STORAGE_KEYS = {
   dailyHistory: 'top_shelf_nhl_daily_v1',
@@ -19,93 +21,6 @@ const STORAGE_KEYS = {
   hasPass: 'top_shelf_nhl_pass_v1',
   practiceCount: 'top_shelf_nhl_practice_count_v1'
 };
-
-const FALLBACK_QUESTIONS = [
-  {
-    id: 'fb-1',
-    category: 'Players',
-    prompt: 'Name a player who has recorded 100 or more assists in a single NHL regular season.',
-    answers: [
-      { value: 'Wayne Gretzky', aliases: ['Gretzky', 'The Great One'], rarity: 'common' },
-      { value: 'Connor McDavid', aliases: ['McDavid', 'McJesus'], rarity: 'uncommon' },
-      { value: 'Mario Lemieux', aliases: ['Lemieux', 'Super Mario'], rarity: 'rare' },
-      { value: 'Nikita Kucherov', aliases: ['Kucherov', 'Kuch'], rarity: 'rare' },
-      { value: 'Bobby Orr', aliases: ['Orr'], rarity: 'legendary' }
-    ],
-    detail: 'Five players in NHL history have reached 100 assists in a single season.'
-  },
-  {
-    id: 'fb-2',
-    category: 'Teams',
-    prompt: 'Name one of the Original Six NHL franchises.',
-    answers: [
-      { value: 'Toronto Maple Leafs', aliases: ['Maple Leafs', 'Leafs', 'Toronto'], rarity: 'common' },
-      { value: 'Montreal Canadiens', aliases: ['Canadiens', 'Habs', 'Montreal'], rarity: 'common' },
-      { value: 'Boston Bruins', aliases: ['Bruins', 'Boston'], rarity: 'uncommon' },
-      { value: 'Detroit Red Wings', aliases: ['Red Wings', 'Wings', 'Detroit'], rarity: 'uncommon' },
-      { value: 'New York Rangers', aliases: ['Rangers', 'NY Rangers'], rarity: 'rare' },
-      { value: 'Chicago Blackhawks', aliases: ['Blackhawks', 'Hawks', 'Chicago'], rarity: 'rare' }
-    ],
-    detail: 'The Original Six teams competed together from 1942 until the 1967 expansion.'
-  },
-  {
-    id: 'fb-3',
-    category: 'History',
-    prompt: 'Name a team from the former World Hockey Association (WHA) that joined the NHL in 1979.',
-    answers: [
-      { value: 'Edmonton Oilers', aliases: ['Oilers', 'Edmonton'], rarity: 'common' },
-      { value: 'Quebec Nordiques', aliases: ['Nordiques', 'Quebec'], rarity: 'uncommon' },
-      { value: 'Hartford Whalers', aliases: ['Whalers', 'Hartford'], rarity: 'rare' },
-      { value: 'Winnipeg Jets', aliases: ['Jets', 'Winnipeg'], rarity: 'rare' }
-    ],
-    detail: 'Four WHA clubs joined the NHL in 1979: Edmonton, Quebec, Hartford, and Winnipeg.'
-  },
-  {
-    id: 'fb-4',
-    category: 'Trophies',
-    prompt: 'Name an annual NHL award presented for excellence during the regular season.',
-    answers: [
-      { value: 'Hart Memorial Trophy', aliases: ['Hart Trophy', 'Hart'], rarity: 'common' },
-      { value: 'Art Ross Trophy', aliases: ['Art Ross', 'Ross Trophy'], rarity: 'common' },
-      { value: 'Maurice Richard Trophy', aliases: ['Rocket Richard', 'Richard Trophy'], rarity: 'uncommon' },
-      { value: 'Vezina Trophy', aliases: ['Vezina'], rarity: 'uncommon' },
-      { value: 'Calder Memorial Trophy', aliases: ['Calder Trophy', 'Calder'], rarity: 'rare' },
-      { value: 'Lady Byng Memorial Trophy', aliases: ['Lady Byng', 'Byng'], rarity: 'legendary' }
-    ],
-    detail: 'Regular-season hardware honors top scorers, goalies, rookies, and sportsmanship.'
-  },
-  {
-    id: 'fb-5',
-    category: 'Players',
-    prompt: 'Name a goaltender who has scored a goal in an NHL regular-season or playoff game.',
-    answers: [
-      { value: 'Martin Brodeur', aliases: ['Brodeur', 'Marty'], rarity: 'common' },
-      { value: 'Ron Hextall', aliases: ['Hextall'], rarity: 'uncommon' },
-      { value: 'Pekka Rinne', aliases: ['Rinne'], rarity: 'uncommon' },
-      { value: 'Linus Ullmark', aliases: ['Ullmark'], rarity: 'rare' },
-      { value: 'Filip Gustavsson', aliases: ['Gustavsson'], rarity: 'rare' },
-      { value: 'Tristan Jarry', aliases: ['Jarry'], rarity: 'rare' },
-      { value: 'Billy Smith', aliases: ['Smith'], rarity: 'legendary' }
-    ],
-    detail: 'Goalie goals remain one of hockey’s rarest moments.'
-  },
-  {
-    id: 'fb-6',
-    category: 'Teams',
-    prompt: 'Name a franchise that has won the Stanley Cup in the salary-cap era (2005–06 or later).',
-    answers: [
-      { value: 'Pittsburgh Penguins', aliases: ['Penguins', 'Pens', 'Pittsburgh'], rarity: 'common' },
-      { value: 'Chicago Blackhawks', aliases: ['Blackhawks', 'Hawks', 'Chicago'], rarity: 'common' },
-      { value: 'Tampa Bay Lightning', aliases: ['Lightning', 'Bolts', 'Tampa Bay'], rarity: 'common' },
-      { value: 'Boston Bruins', aliases: ['Bruins', 'Boston'], rarity: 'uncommon' },
-      { value: 'Colorado Avalanche', aliases: ['Avalanche', 'Avs', 'Colorado'], rarity: 'uncommon' },
-      { value: 'Florida Panthers', aliases: ['Panthers', 'Cats', 'Florida'], rarity: 'uncommon' },
-      { value: 'Carolina Hurricanes', aliases: ['Hurricanes', 'Canes', 'Carolina'], rarity: 'rare' },
-      { value: 'St. Louis Blues', aliases: ['Blues', 'St. Louis'], rarity: 'rare' }
-    ],
-    detail: 'Twelve franchises have won the Stanley Cup since the salary cap began.'
-  }
-];
 
 function isScoringOutcome(outcome) {
   return (
@@ -207,7 +122,13 @@ class TopShelfApp {
     });
 
     this.animator = new ArenaAnimator(this.dom.arenaCanvas);
+    this._applyThemes();
     this._bindEvents();
+  }
+
+  _applyThemes() {
+    document.body.classList.toggle('theme-christmas', Boolean(GAME_CONFIG?.CHRISTMAS_THEME));
+    document.body.classList.toggle('theme-wjc', Boolean(GAME_CONFIG?.WJC_THEME || GAME_CONFIG?.WJC_MODE));
   }
 
   _canReplayNow() {
@@ -221,10 +142,11 @@ class TopShelfApp {
     this._updatePassButton();
     this._updateStreakDisplay();
 
-    const questions = await this._loadQuestions();
+    const questions = this._loadQuestions();
     this.engine.setQuestions(questions);
 
-    const todayKey = getTodayKey();
+    const modeSuffix = GAME_CONFIG?.WJC_MODE ? '-wjc' : '';
+    const todayKey = `${getTodayKey()}${modeSuffix}`;
     const completedToday = this.dailyHistory[todayKey];
 
     if (completedToday && !this._canReplayNow()) {
@@ -242,40 +164,10 @@ class TopShelfApp {
     }
   }
 
-  async _loadQuestions() {
-    try {
-      const manifestRes = await fetch('./data/manifest.json', { cache: 'no-store' });
-      if (!manifestRes.ok) throw new Error('Manifest missing');
-      const manifest = await manifestRes.json();
-      const entries = Array.isArray(manifest.categories) ? manifest.categories : [];
-
-      const loaded = [];
-      for (const entry of entries) {
-        if (!entry?.file) continue;
-        try {
-          const res = await fetch(`./data/${entry.file}`, { cache: 'no-store' });
-          if (!res.ok) continue;
-          const items = await res.json();
-          if (Array.isArray(items)) {
-            for (const raw of items) {
-              const norm = normalizeQuestion(raw, entry.category || 'NHL');
-              if (norm) loaded.push(norm);
-            }
-          }
-        } catch {
-          // Skip unreadable category file
-        }
-      }
-
-      if (loaded.length >= TOTAL_ROUNDS) {
-        return loaded;
-      }
-    } catch {
-      // Fallback when opened without data manifest
-    }
-
-    return FALLBACK_QUESTIONS
-      .map((q) => normalizeQuestion(q, q.category))
+  _loadQuestions() {
+    const sourceList = GAME_CONFIG?.WJC_MODE ? WJC_QUESTIONS : ALL_QUESTIONS;
+    return (Array.isArray(sourceList) ? sourceList : [])
+      .map((q) => normalizeQuestion(q, q?.category || (GAME_CONFIG?.WJC_MODE ? 'World Juniors' : 'Hockey')))
       .filter(Boolean);
   }
 
@@ -379,9 +271,10 @@ class TopShelfApp {
       .map((r) => (isScoringOutcome(r.outcome) ? '🥅' : '❌'))
       .join(' ');
     const url = window.location.origin;
+    const titleTag = GAME_CONFIG?.WJC_MODE ? `TOP SHELF (WJC) • ${dateText} 🏒` : `TOP SHELF • ${dateText} 🏒`;
 
     return [
-      `TOP SHELF • ${dateText} 🏒`,
+      titleTag,
       `${emojis} (${data.score} / ${maxScore})`,
       url
     ].join('\n');
@@ -523,7 +416,8 @@ class TopShelfApp {
 
   _onShiftFinished(snap) {
     if (snap.mode === 'daily') {
-      const todayKey = getTodayKey();
+      const modeSuffix = GAME_CONFIG?.WJC_MODE ? '-wjc' : '';
+      const todayKey = `${getTodayKey()}${modeSuffix}`;
       const isNewCompletion = !this.dailyHistory[todayKey];
       this.dailyHistory[todayKey] = {
         score: snap.score,
@@ -618,7 +512,8 @@ class TopShelfApp {
         dot.className = 'round-dot';
         const r = snap.results[i];
         if (r) {
-          if (r.outcome === 'krillion_dollar_shot' || r.outcome === 'filthy_deke') dot.classList.add('dot-deke');
+          if (r.outcome === 'krillion_dollar_shot') dot.classList.add('dot-krillion');
+          else if (r.outcome === 'filthy_deke') dot.classList.add('dot-deke');
           else if (r.outcome === 'goal' || r.outcome === 'simple_goal') dot.classList.add('dot-goal');
           else dot.classList.add('dot-miss');
         } else if (!snap.finished && i === snap.roundIndex) {
@@ -648,7 +543,7 @@ class TopShelfApp {
       this.dom.roundLabel.textContent = `ROUND ${snap.roundNumber} OF ${snap.totalRounds}`;
     }
     if (this.dom.categoryPill) {
-      this.dom.categoryPill.textContent = snap.roundStarted ? (q?.category || 'NHL') : 'READY';
+      this.dom.categoryPill.textContent = snap.roundStarted ? (q?.category || 'Hockey') : 'READY';
     }
 
     if (!snap.roundStarted) {
@@ -888,6 +783,3 @@ document.addEventListener('DOMContentLoaded', () => {
   const app = new TopShelfApp();
   app.init();
 });
-
-
-
