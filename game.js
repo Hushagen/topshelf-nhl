@@ -107,6 +107,13 @@ export function getTodayKey() {
   return `${y}-${m}-${d}`;
 }
 
+function getDayNumber(dateKey) {
+  const parts = String(dateKey || '').split('-').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return 0;
+  const utcMs = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+  return Math.floor(utcMs / 86400000);
+}
+
 function hashString(str) {
   let h = 2166136261 >>> 0;
   for (let i = 0; i < str.length; i++) {
@@ -229,7 +236,7 @@ export function findClosestMatch(rawGuess, question) {
   };
 }
 
-export function normalizeQuestion(raw, fallbackCategory = 'General NHL') {
+export function normalizeQuestion(raw, fallbackCategory = 'Hockey') {
   if (!raw || typeof raw !== 'object') return null;
 
   const prompt = String(raw.prompt ?? raw.question ?? '').trim();
@@ -308,23 +315,6 @@ export function normalizeQuestion(raw, fallbackCategory = 'General NHL') {
     registerAnswer(raw.answer);
   }
 
-  if (raw.aliases && canonicalAnswers.length > 0) {
-    const first = canonicalAnswers[0];
-    const extra = Array.isArray(raw.aliases) ? raw.aliases : [raw.aliases];
-    extra.forEach((al) => {
-      const clean = String(al || '').trim();
-      if (clean) {
-        acceptedMatchers.push({
-          label: first.label,
-          normalized: normalizeText(clean),
-          rarity: first.rarity,
-          basePoints: first.basePoints,
-          maxBonus: first.maxBonus
-        });
-      }
-    });
-  }
-
   if (canonicalAnswers.length === 0) return null;
 
   const sortedCanonical = [...canonicalAnswers].sort((a, b) => a.basePoints - b.basePoints);
@@ -337,6 +327,7 @@ export function normalizeQuestion(raw, fallbackCategory = 'General NHL') {
   return {
     id: String(raw.id ?? `${category}-${prompt.slice(0, 24)}`),
     category,
+    isWjc: Boolean(raw.isWjc || raw.wjc),
     prompt,
     detail,
     displayAnswers,
@@ -368,13 +359,31 @@ export class TopShelfEngine {
 
   startShift(mode = 'daily', practiceSalt = 0) {
     this.mode = mode === 'practice' ? 'practice' : 'daily';
+    const todayKey = getTodayKey();
     this.seedKey = this.mode === 'daily'
-      ? getTodayKey()
-      : `${getTodayKey()}-practice-${practiceSalt}-${Date.now()}`;
+      ? todayKey
+      : `${todayKey}-practice-${practiceSalt}-${Date.now()}`;
 
-    const rng = mulberry32(hashString(`top-shelf-${this.seedKey}`));
-    const shuffled = shuffleWithRng(this.allQuestions, rng);
-    this.roundQuestions = shuffled.slice(0, Math.min(this.totalRounds, shuffled.length));
+    const pool = this.allQuestions;
+    const count = Math.min(this.totalRounds, pool.length);
+
+    if (this.mode === 'daily' && pool.length > 0) {
+      // Fast deterministisk rotasjon uten gjentakelser før hele puljen er brukt opp
+      const dayNum = getDayNumber(todayKey);
+      const cycleSize = Math.max(1, Math.floor(pool.length / count));
+      const cycleIndex = Math.floor(dayNum / cycleSize);
+      const dayOffsetInCycle = ((dayNum % cycleSize) + cycleSize) % cycleSize;
+
+      const cycleRng = mulberry32(hashString(`top-shelf-cycle-${cycleIndex}-${pool.length}`));
+      const orderedPool = shuffleWithRng(pool, cycleRng);
+
+      const startIdx = dayOffsetInCycle * count;
+      this.roundQuestions = orderedPool.slice(startIdx, startIdx + count);
+    } else {
+      const rng = mulberry32(hashString(`top-shelf-${this.seedKey}`));
+      const shuffled = shuffleWithRng(pool, rng);
+      this.roundQuestions = shuffled.slice(0, count);
+    }
 
     this.roundIndex = 0;
     this.score = 0;
@@ -483,7 +492,7 @@ export class TopShelfEngine {
 
     const record = {
       round: this.roundIndex + 1,
-      category: question?.category || 'NHL',
+      category: question?.category || 'Hockey',
       prompt: question?.prompt || '',
       outcome,
       pointsEarned,
