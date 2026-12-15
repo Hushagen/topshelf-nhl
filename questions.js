@@ -1,4 +1,4 @@
-export const QUESTIONS = [
+export const ALL_QUESTIONS = [
   {
     id: 'nhl-101',
     category: 'Awards',
