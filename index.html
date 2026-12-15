@@ -8,6 +8,28 @@
 </head>
 <body>
   <div class="app-shell">
+    <div id="christmas-wreath" class="christmas-wreath" aria-hidden="true">
+      <span>🎀</span>
+      <span class="wreath-lights">
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+      </span>
+      <span>🎄 TOP SHELF HOLIDAY EDITION 🎄</span>
+      <span class="wreath-lights">
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+        <span class="wreath-bulb"></span>
+      </span>
+      <span>🎀</span>
+    </div>
+
     <header class="topbar">
       <div class="brand-group">
         <div class="brand-mark" aria-hidden="true">
@@ -18,7 +40,10 @@
         </div>
         <div>
           <h1 class="brand-title">TOP SHELF</h1>
-          <span class="daily-pill">⚡ DAILY CHALLENGE • <span id="date-label">DEC 12</span></span>
+          <div class="brand-subrow">
+            <span class="daily-pill">⚡ DAILY CHALLENGE • <span id="date-label">DEC 15</span></span>
+            <span id="wjc-banner-pill" class="wjc-banner-pill">🏆 WORLD JUNIORS</span>
+          </div>
         </div>
       </div>
 
@@ -125,7 +150,7 @@
         <p id="world-percentile-text" class="world-subtext"></p>
       </div>
 
-      <div class="box-actions" style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <div class="box-actions">
         <button id="share-score-btn" type="button" class="btn-primary">Share Score 📋</button>
         <button id="replay-btn" type="button" class="btn-secondary">Continue / Unlimited Pass</button>
       </div>
@@ -139,4 +164,3 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
-
