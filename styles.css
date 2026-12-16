@@ -1,55 +1,55 @@
 :root {
-  --bg-page: #060d18;
-  --bg-top: #0e2038;
-  --bg-card: #0c1726;
-  --bg-card-elev: #112034;
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-strong: #0284c7;
-  --accent-glow: rgba(56, 189, 248, 0.25);
-  --goal: #22c55e;
-  --deke: #f59e0b;
-  --krillion: #e879f9;
-  --miss: #ef4444;
+  --bg-page: #edf3f8;
+  --bg-top: #dce8f3;
+  --bg-card: #ffffff;
+  --bg-card-elev: #f4f7fa;
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --text-main: #0f172a;
+  --text-muted: #526071;
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-glow: rgba(2, 132, 199, 0.18);
+  --goal: #16a34a;
+  --deke: #d97706;
+  --krillion: #c026d3;
+  --miss: #dc2626;
 }
 
-/* JULETEMA */
+/* Lys juletema */
 body.theme-christmas {
-  --bg-page: #0b1b16;
-  --bg-top: #1a3b2e;
-  --bg-card: #10261e;
-  --bg-card-elev: #17362b;
-  --border-subtle: rgba(255, 255, 255, 0.28);
-  --text-main: #ffffff;
-  --text-muted: #e2e8f0;
-  --accent: #ef4444;
+  --bg-page: #f2f7f4;
+  --bg-top: #e2efe8;
+  --bg-card: #ffffff;
+  --bg-card-elev: #f4f8f6;
+  --border-subtle: rgba(20, 83, 45, 0.16);
+  --text-main: #0f172a;
+  --text-muted: #4b5d52;
+  --accent: #dc2626;
   --accent-strong: #b91c1c;
-  --accent-glow: rgba(255, 255, 255, 0.25);
+  --accent-glow: rgba(220, 38, 38, 0.16);
 }
 
-/* JVM-TEMA */
+/* Lyst JVM-tema */
 body.theme-wjc {
-  --bg-page: #051124;
-  --bg-top: #0f2952;
-  --bg-card: #0b1c36;
-  --bg-card-elev: #10284d;
-  --border-subtle: rgba(250, 204, 21, 0.28);
-  --accent: #60a5fa;
-  --accent-strong: #2563eb;
-  --accent-glow: rgba(96, 165, 250, 0.28);
+  --bg-page: #eef4fb;
+  --bg-top: #dce9f8;
+  --bg-card: #ffffff;
+  --bg-card-elev: #f3f7fc;
+  --border-subtle: rgba(15, 41, 82, 0.14);
+  --accent: #1d4ed8;
+  --accent-strong: #1e40af;
+  --accent-glow: rgba(29, 78, 216, 0.18);
 }
 
 /* Kombinasjon når både juletema og JVM er på */
 body.theme-christmas.theme-wjc {
-  --bg-page: #08182a;
-  --bg-top: #173754;
-  --bg-card: #0d2137;
-  --bg-card-elev: #13304f;
-  --accent: #facc15;
-  --accent-strong: #ca8a04;
-  --accent-glow: rgba(255, 255, 255, 0.25);
+  --bg-page: #eef5fb;
+  --bg-top: #dfeef9;
+  --bg-card: #ffffff;
+  --bg-card-elev: #f4f8fb;
+  --accent: #0f2952;
+  --accent-strong: #173a73;
+  --accent-glow: rgba(15, 41, 82, 0.16);
 }
 
 * {
@@ -60,7 +60,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-page) 65%);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-page) 48%, #f8fafc 100%);
   color: var(--text-main);
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -70,7 +70,7 @@ body {
 .app-shell {
   max-width: 560px;
   margin: 0 auto;
-  padding: 10px 12px 32px;
+  padding: 12px 12px 32px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -82,13 +82,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(22, 101, 52, 0.92), rgba(185, 28, 28, 0.88), rgba(22, 101, 52, 0.92));
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: #ffffff;
+  border: 1px solid rgba(22, 101, 52, 0.25);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
   font-size: 11px;
   font-weight: 800;
-  color: #ffffff;
+  color: #14532d;
   letter-spacing: 0.04em;
 }
 
@@ -105,18 +106,15 @@ body.theme-christmas .christmas-wreath {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 6px #ffffff;
+  background: #16a34a;
 }
 
 .wreath-bulb:nth-child(2n) {
-  background: #fde047;
-  box-shadow: 0 0 6px #fde047;
+  background: #eab308;
 }
 
 .wreath-bulb:nth-child(3n) {
-  background: #fca5a5;
-  box-shadow: 0 0 6px #fca5a5;
+  background: #dc2626;
 }
 
 .wjc-banner-pill {
@@ -124,9 +122,9 @@ body.theme-christmas .christmas-wreath {
   align-items: center;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(250, 204, 21, 0.16);
-  border: 1px solid rgba(250, 204, 21, 0.45);
-  color: #fde047;
+  background: #fef9c3;
+  border: 1px solid rgba(202, 138, 4, 0.35);
+  color: #854d0e;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -140,10 +138,10 @@ body.theme-wjc .wjc-banner-pill {
 .player-pill {
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: var(--bg-card-elev);
+  border: 1px solid var(--border-subtle);
   color: var(--text-main);
   font-size: 10.5px;
   font-weight: 700;
@@ -153,6 +151,7 @@ body.theme-wjc .wjc-banner-pill {
 .topbar {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   border-radius: 14px;
   padding: 9px 12px;
   display: flex;
@@ -193,8 +192,9 @@ body.theme-wjc .wjc-banner-pill {
   margin: 0;
   font-size: 16px;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   line-height: 1.1;
+  color: var(--text-main);
   white-space: nowrap;
 }
 
@@ -210,7 +210,7 @@ body.theme-wjc .wjc-banner-pill {
   font-size: 10.5px;
   font-weight: 700;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   white-space: nowrap;
 }
 
@@ -226,7 +226,7 @@ body.theme-wjc .wjc-banner-pill {
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
   border-radius: 999px;
-  padding: 5px 9px;
+  padding: 5px 10px;
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
@@ -236,6 +236,7 @@ body.theme-wjc .wjc-banner-pill {
 .streak-chip {
   background: var(--bg-card-elev);
   border: 1px solid var(--border-subtle);
+  color: var(--text-main);
   border-radius: 999px;
   padding: 5px 8px;
   font-size: 12px;
@@ -244,11 +245,11 @@ body.theme-wjc .wjc-banner-pill {
 }
 
 .pass-btn {
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.35);
-  color: #fde047;
+  background: #fef9c3;
+  border: 1px solid rgba(202, 138, 4, 0.35);
+  color: #854d0e;
   border-radius: 999px;
-  padding: 5px 9px;
+  padding: 5px 10px;
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
@@ -269,6 +270,7 @@ body.theme-wjc .wjc-banner-pill {
 .progress-strip {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
   border-radius: 13px;
   padding: 8px 12px;
   display: flex;
@@ -288,12 +290,8 @@ body.theme-wjc .wjc-banner-pill {
   height: 7px;
   flex: 1;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.12);
   transition: background-color 0.2s ease;
-}
-
-body.theme-christmas .round-dot {
-  background: rgba(255, 255, 255, 0.28);
 }
 
 .round-dot.dot-active {
@@ -339,13 +337,9 @@ body.theme-christmas .round-dot {
   position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
   border-radius: 14px;
   overflow: hidden;
-}
-
-body.theme-christmas .arena-card {
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 #arena-canvas {
@@ -358,14 +352,15 @@ body.theme-christmas .arena-card {
 .outcome-panel {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
   border-radius: 14px;
-  padding: 14px;
+  padding: 15px;
 }
 
 .clock-track {
   height: 5px;
   width: 100%;
-  background: rgba(148, 163, 184, 0.15);
+  background: rgba(15, 23, 42, 0.09);
   border-radius: 999px;
   overflow: hidden;
   margin-bottom: 10px;
@@ -374,12 +369,8 @@ body.theme-christmas .arena-card {
 .clock-fill {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, var(--accent), #22c55e);
+  background: linear-gradient(90deg, var(--accent), #16a34a);
   transition: width 0.1s linear;
-}
-
-body.theme-christmas .clock-fill {
-  background: linear-gradient(90deg, #ffffff, #ef4444, #22c55e);
 }
 
 .question-meta {
@@ -417,8 +408,9 @@ body.theme-christmas .clock-fill {
 .question-prompt {
   margin: 0 0 12px;
   font-size: 17px;
-  line-height: 1.35;
+  line-height: 1.38;
   font-weight: 800;
+  color: var(--text-main);
 }
 
 .start-round-wrap {
@@ -433,11 +425,11 @@ body.theme-christmas .clock-fill {
 
 .did-you-mean-bar {
   margin-bottom: 10px;
-  padding: 8px 12px;
+  padding: 9px 12px;
   border-radius: 10px;
-  background: rgba(245, 158, 11, 0.14);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #fde68a;
+  background: #fef3c7;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: #78350f;
   font-size: 13px;
 }
 
@@ -450,7 +442,7 @@ body.theme-christmas .clock-fill {
 .guess-input {
   flex: 1 1 200px;
   background: var(--bg-card-elev);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(15, 23, 42, 0.16);
   border-radius: 11px;
   padding: 10px 12px;
   color: var(--text-main);
@@ -458,13 +450,9 @@ body.theme-christmas .clock-fill {
   outline: none;
 }
 
-body.theme-christmas .guess-input {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
 .guess-input:focus {
-  border-color: #ffffff;
+  background: #ffffff;
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
@@ -473,29 +461,29 @@ body.theme-christmas .guess-input {
   color: #ffffff;
   border: none;
   border-radius: 11px;
-  padding: 10px 15px;
+  padding: 10px 16px;
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
 }
 
-body.theme-christmas .btn-primary {
-  border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
 .btn-secondary {
   background: var(--bg-card-elev);
   color: var(--text-main);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(15, 23, 42, 0.15);
   border-radius: 11px;
-  padding: 10px 13px;
+  padding: 10px 14px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
 
+.btn-full {
+  width: 100%;
+}
+
 .shot-footer {
-  margin-top: 9px;
+  margin-top: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -506,7 +494,7 @@ body.theme-christmas .btn-primary {
 }
 
 .status-msg {
-  color: var(--accent);
+  color: var(--accent-strong);
   font-weight: 600;
 }
 
@@ -530,35 +518,36 @@ body.theme-christmas .btn-primary {
 }
 
 .badge-goal {
-  background: rgba(34, 197, 94, 0.18);
-  color: #4ade80;
+  background: #dcfce7;
+  color: #166534;
 }
 
 .badge-deke {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .badge-krillion {
-  background: rgba(232, 121, 249, 0.2);
-  color: #f0abfc;
+  background: #fae8ff;
+  color: #86198f;
 }
 
 .badge-miss {
-  background: rgba(239, 68, 68, 0.18);
-  color: #f87171;
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .outcome-points {
   font-size: 18px;
   font-weight: 900;
-  color: #4ade80;
+  color: var(--goal);
 }
 
 .outcome-headline {
   font-size: 17px;
   font-weight: 800;
   margin-bottom: 4px;
+  color: var(--text-main);
 }
 
 .outcome-note,
@@ -570,15 +559,16 @@ body.theme-christmas .btn-primary {
 
 .accepted-list {
   font-size: 12px;
-  color: #e2e8f0;
+  color: var(--text-main);
   margin-bottom: 12px;
 }
 
-/* Modal & gear */
+/* Modal & topptur-inspirert gear-kort */
 .box-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 14, 0.78);
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
   display: grid;
   place-items: center;
   padding: 16px;
@@ -591,41 +581,45 @@ body.theme-christmas .btn-primary {
 
 .box-score-card {
   width: 100%;
-  max-width: 520px;
+  max-width: 500px;
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  color: var(--text-main);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
   border-radius: 18px;
-  padding: 18px;
+  padding: 20px;
 }
 
 .gear-preview-box {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: var(--bg-card-elev);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 10px;
-  margin-bottom: 14px;
+  gap: 14px;
+  background: #f4f7fa;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
 }
 
 #gear-preview-canvas {
-  width: 128px;
-  height: 70px;
+  width: 112px;
+  height: 62px;
   border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
   background: #cfe6f7;
   flex-shrink: 0;
 }
 
 .gear-preview-name {
   font-size: 16px;
-  font-weight: 900;
+  font-weight: 800;
+  color: var(--text-main);
 }
 
 .gear-preview-sub {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -633,47 +627,53 @@ body.theme-christmas .btn-primary {
 .gear-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 14px 12px;
+  margin-bottom: 18px;
 }
 
 .gear-field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .gear-label {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--text-main);
 }
 
 .gear-input,
 .gear-select {
-  background: var(--bg-card-elev);
-  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.18);
   border-radius: 10px;
-  padding: 9px 10px;
+  padding: 10px 11px;
   color: var(--text-main);
-  font-size: 13.5px;
+  font-size: 14px;
   outline: none;
+}
+
+.gear-input:focus,
+.gear-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
 .box-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .daily-done-pill {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.05em;
-  color: #4ade80;
-  background: rgba(34, 197, 94, 0.15);
-  padding: 4px 10px;
+  color: #166534;
+  background: #dcfce7;
+  padding: 5px 11px;
   border-radius: 999px;
 }
 
@@ -687,8 +687,8 @@ body.theme-christmas .btn-primary {
 
 .role-badge {
   display: inline-block;
-  background: rgba(250, 204, 21, 0.15);
-  color: #fde047;
+  background: #fef9c3;
+  color: #854d0e;
   font-size: 12px;
   font-weight: 800;
   padding: 4px 10px;
@@ -728,14 +728,16 @@ body.theme-christmas .btn-primary {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 11px;
+  padding: 9px 12px;
   border-radius: 10px;
   background: var(--bg-card-elev);
+  border: 1px solid rgba(15, 23, 42, 0.06);
   font-size: 13px;
 }
 
 .box-row.is-krillion {
-  border: 1px solid rgba(232, 121, 249, 0.5);
+  border-color: rgba(192, 38, 211, 0.45);
+  background: #fdf4ff;
 }
 
 .box-round {
@@ -746,11 +748,12 @@ body.theme-christmas .btn-primary {
 .box-answer {
   flex: 1;
   font-weight: 600;
+  color: var(--text-main);
 }
 
 .box-pts {
   font-weight: 800;
-  color: #4ade80;
+  color: var(--goal);
 }
 
 .world-compare-box {
@@ -788,12 +791,12 @@ body.theme-christmas .btn-primary {
 }
 
 .world-bar {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.16);
   border-radius: 5px 5px 0 0;
 }
 
 .world-bar.is-you {
-  background: #22c55e;
+  background: #16a34a;
 }
 
 .world-subtext {
