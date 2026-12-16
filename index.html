@@ -51,6 +51,7 @@
       </div>
 
       <div class="header-actions">
+        <button id="groups-btn" type="button" class="player-btn" title="Play with friends in groups">👥 Groups</button>
         <button id="player-btn" type="button" class="player-btn" title="Customize user & skater">🧑 Gear</button>
         <span class="streak-chip" title="Daily streak">🔥 <span id="streak-value">0</span></span>
         <button id="pass-btn" type="button" class="pass-btn">👑 Unlimited</button>
@@ -122,6 +123,72 @@
       <div>
         <button id="next-round-btn" type="button" class="btn-primary">Next Round</button>
       </div>
+    </section>
+  </div>
+
+  <!-- Grupper & venner-modal -->
+  <div id="groups-modal-backdrop" class="box-backdrop" hidden>
+    <section id="groups-modal-card" class="box-score-card" aria-label="Friend groups">
+      <div class="box-top-row">
+        <span class="daily-done-pill">PLAY WITH FRIENDS</span>
+        <button id="close-groups-btn" type="button" class="icon-btn" title="Close">✕</button>
+      </div>
+
+      <p class="group-lead">
+        Create a group or join with an invite code to compare today's shift with friends.
+      </p>
+
+      <div class="group-tabs">
+        <button id="tab-leaderboard-btn" type="button" class="group-tab is-active">Standings</button>
+        <button id="tab-create-btn" type="button" class="group-tab">Create Group</button>
+        <button id="tab-join-btn" type="button" class="group-tab">Join Group</button>
+      </div>
+
+      <!-- Standings view -->
+      <div id="group-view-leaderboard">
+        <div class="group-select-row">
+          <label class="gear-field group-select-grow">
+            <span class="gear-label">Active Group</span>
+            <select id="active-group-select" class="gear-select"></select>
+          </label>
+          <button id="copy-invite-btn" type="button" class="btn-secondary group-copy-btn">Copy Link 📋</button>
+        </div>
+
+        <div id="group-invite-meta" class="group-invite-meta"></div>
+        <div id="group-leaderboard-list" class="box-score-list"></div>
+      </div>
+
+      <!-- Create group view -->
+      <div id="group-view-create" hidden>
+        <div class="group-form-stack">
+          <label class="gear-field">
+            <span class="gear-label">What do you want to be called in the group?</span>
+            <input id="group-nickname-input" class="gear-input" type="text" maxlength="18" placeholder="e.g. Herman" />
+          </label>
+          <label class="gear-field">
+            <span class="gear-label">Group Name (optional)</span>
+            <input id="group-name-input" class="gear-input" type="text" maxlength="28" placeholder="e.g. Locker Room Crew" />
+          </label>
+          <button id="create-group-btn" type="button" class="btn-primary btn-full">Create Group</button>
+        </div>
+      </div>
+
+      <!-- Join group view -->
+      <div id="group-view-join" hidden>
+        <div class="group-form-stack">
+          <label class="gear-field">
+            <span class="gear-label">Your Name</span>
+            <input id="join-nickname-input" class="gear-input" type="text" maxlength="18" placeholder="e.g. Player" />
+          </label>
+          <label class="gear-field">
+            <span class="gear-label">Invite Code or Link</span>
+            <input id="join-code-input" class="gear-input" type="text" maxlength="120" placeholder="Paste invite code or link" />
+          </label>
+          <button id="join-group-btn" type="button" class="btn-primary btn-full">Join Group</button>
+        </div>
+      </div>
+
+      <p id="group-feedback" class="group-feedback"></p>
     </section>
   </div>
 
