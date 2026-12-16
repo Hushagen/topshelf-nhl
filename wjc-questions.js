@@ -1,863 +1,1453 @@
 export const WJC_QUESTIONS = [
-  {
-    id: 'wjc-01',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that has won gold at the IIHF World Junior Championship.',
+{
+    id: 'wjc-101',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold between 1982 and 1991.',
     answers: [
-      { value: 'Canada', aliases: ['Team Canada'], rarity: 'common' },
-      { value: 'United States', aliases: ['USA', 'US', 'Team USA', 'United States of America'], rarity: 'common' },
-      { value: 'Sweden', aliases: ['Tre Kronor', 'Team Sweden'], rarity: 'uncommon' },
-      { value: 'Finland', aliases: ['Team Finland', 'Leijonat'], rarity: 'uncommon' },
-      { value: 'Russia', aliases: ['Team Russia'], rarity: 'rare' },
-      { value: 'Soviet Union', aliases: ['USSR'], rarity: 'rare' },
-      { value: 'Czechia', aliases: ['Czech Republic', 'Team Czechia'], rarity: 'rare' },
-      { value: 'Czechoslovakia', aliases: [], rarity: 'legendary' }
+      { value: '1991', aliases: [], rarity: 'uncommon' },
+      { value: '1990', aliases: [], rarity: 'uncommon' },
+      { value: '1988', aliases: [], rarity: 'rare' },
+      { value: '1985', aliases: [], rarity: 'rare' },
+      { value: '1982', aliases: [], rarity: 'legendary' }
     ],
-    detail: 'Across its history, the U20 World Championship has seen gold medals won by Canada, USA, Sweden, Finland, Russia/Soviet Union, and Czechia/Czechoslovakia.'
+    detail: 'Canada\'s first World Junior gold came in 1982.'
   },
   {
-    id: 'wjc-02',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a Canadian city that has hosted the IIHF World Junior Championship.',
+    id: 'wjc-102',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold in the 1990s.',
     answers: [
-      { value: 'Toronto', aliases: [], rarity: 'common' },
-      { value: 'Montreal', aliases: ['Montréal'], rarity: 'uncommon' },
-      { value: 'Vancouver', aliases: [], rarity: 'uncommon' },
-      { value: 'Ottawa', aliases: [], rarity: 'uncommon' },
-      { value: 'Edmonton', aliases: [], rarity: 'rare' },
-      { value: 'Halifax', aliases: [], rarity: 'rare' },
-      { value: 'Moncton', aliases: [], rarity: 'rare' },
-      { value: 'Calgary', aliases: [], rarity: 'legendary' },
-      { value: 'Red Deer', aliases: [], rarity: 'legendary' },
-      { value: 'Saskatoon', aliases: [], rarity: 'legendary' },
-      { value: 'Victoria', aliases: [], rarity: 'legendary' },
-      { value: 'Kamloops', aliases: [], rarity: 'legendary' }
+      { value: '1997', aliases: [], rarity: 'common' },
+      { value: '1996', aliases: [], rarity: 'uncommon' },
+      { value: '1995', aliases: [], rarity: 'uncommon' },
+      { value: '1994', aliases: [], rarity: 'uncommon' },
+      { value: '1993', aliases: [], rarity: 'rare' },
+      { value: '1991', aliases: [], rarity: 'rare' },
+      { value: '1990', aliases: [], rarity: 'rare' }
     ],
-    detail: 'Canada has hosted the World Juniors frequently across major arenas and junior hockey markets.'
+    detail: 'Canada won five straight World Junior golds from 1993 to 1997.'
   },
   {
-    id: 'wjc-03',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a U.S. city that has hosted the IIHF World Junior Championship.',
+    id: 'wjc-103',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold between 2005 and 2009.',
     answers: [
-      { value: 'Buffalo', aliases: [], rarity: 'common' },
-      { value: 'Minneapolis', aliases: ['St. Paul', 'Saint Paul', 'Minneapolis-St. Paul', 'Twin Cities'], rarity: 'rare' },
-      { value: 'Grand Forks', aliases: [], rarity: 'rare' },
-      { value: 'Colorado Springs', aliases: [], rarity: 'legendary' },
-      { value: 'Boston', aliases: [], rarity: 'legendary' }
+      { value: '2005', aliases: [], rarity: 'common' },
+      { value: '2006', aliases: [], rarity: 'common' },
+      { value: '2007', aliases: [], rarity: 'uncommon' },
+      { value: '2008', aliases: [], rarity: 'uncommon' },
+      { value: '2009', aliases: [], rarity: 'uncommon' }
     ],
-    detail: 'U.S. host locations have included Buffalo, Grand Forks, Minneapolis–St. Paul, and earlier editions in Colorado and Massachusetts.'
+    detail: 'Canada won five straight World Junior golds from 2005 to 2009.'
   },
   {
-    id: 'wjc-04',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a European city that has hosted the IIHF World Junior Championship.',
+    id: 'wjc-104',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold between 2015 and 2023.',
     answers: [
-      { value: 'Gothenburg', aliases: ['Goteborg', 'Göteborg'], rarity: 'uncommon' },
-      { value: 'Helsinki', aliases: [], rarity: 'uncommon' },
-      { value: 'Ostrava', aliases: [], rarity: 'rare' },
-      { value: 'Trinec', aliases: ['Třinec'], rarity: 'legendary' },
-      { value: 'Malmo', aliases: ['Malmö'], rarity: 'rare' },
-      { value: 'Leksand', aliases: [], rarity: 'legendary' },
-      { value: 'Mora', aliases: [], rarity: 'legendary' },
-      { value: 'Pardubice', aliases: [], rarity: 'legendary' },
-      { value: 'Hradec Kralove', aliases: ['Hradec Králové'], rarity: 'legendary' },
-      { value: 'Ufa', aliases: [], rarity: 'legendary' },
-      { value: 'Sochi', aliases: [], rarity: 'legendary' }
+      { value: '2023', aliases: [], rarity: 'common' },
+      { value: '2022', aliases: [], rarity: 'common' },
+      { value: '2021', aliases: [], rarity: 'common' },
+      { value: '2020', aliases: [], rarity: 'uncommon' },
+      { value: '2018', aliases: [], rarity: 'uncommon' },
+      { value: '2015', aliases: [], rarity: 'uncommon' }
     ],
-    detail: 'European host cities in Sweden, Finland, Czechia, and Russia have staged memorable U20 tournaments.'
+    detail: 'Canada won four straight golds from 2020 to 2023.'
   },
   {
-    id: 'wjc-05',
-    category: 'World Juniors • Iconic Moments',
-    prompt: 'Name a famous game, comeback, or event from World Juniors history.',
+    id: 'wjc-105',
+    category: 'World Juniors',
+    prompt: 'Name a year the United States won World Junior gold.',
     answers: [
-      { value: 'Punch-up in Piestany', aliases: ['Piestany', '1987 brawl', 'Canada USSR 1987'], rarity: 'rare' },
-      { value: '2011 Russia comeback', aliases: ['2011 gold medal game', 'Russia comeback 2011', '5-3 comeback'], rarity: 'rare' },
-      { value: '2019 USA comeback', aliases: ['2019 Miracle in Vancouver', 'USA Canada 2019'], rarity: 'rare' },
-      { value: 'Eberle tying goal 2009', aliases: ['Jordan Eberle 2009', 'Eberle goal'], rarity: 'uncommon' },
-      { value: '2022 summer tournament', aliases: ['August 2022 WJC', 'Edmonton 2022'], rarity: 'legendary' },
-      { value: '2021 bubble tournament', aliases: ['Edmonton bubble 2021', '2021 WJC'], rarity: 'legendary' }
+      { value: '2017', aliases: [], rarity: 'common' },
+      { value: '2010', aliases: [], rarity: 'common' },
+      { value: '2013', aliases: [], rarity: 'uncommon' },
+      { value: '2004', aliases: [], rarity: 'uncommon' },
+      { value: '2025', aliases: [], rarity: 'uncommon' }
     ],
-    detail: 'High-stakes knockout games, third-period rallies, and unusual tournament settings define WJC lore.'
+    detail: 'The U.S. won its first World Junior gold in 2004.'
   },
   {
-    id: 'wjc-06',
-    category: 'World Juniors • Players',
-    prompt: 'Name a Canadian player who won World Junior gold.',
+    id: 'wjc-106',
+    category: 'World Juniors',
+    prompt: 'Name a year Finland won World Junior gold.',
     answers: [
-      { value: 'Connor McDavid', aliases: ['McDavid'], rarity: 'common' },
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'common' },
-      { value: 'Sidney Crosby', aliases: ['Crosby'], rarity: 'uncommon' },
-      { value: 'Jonathan Toews', aliases: ['Toews'], rarity: 'uncommon' },
-      { value: 'Jordan Eberle', aliases: ['Eberle'], rarity: 'rare' },
-      { value: 'Dylan Cozens', aliases: ['Cozens'], rarity: 'rare' },
-      { value: 'Shane Wright', aliases: ['Wright'], rarity: 'rare' },
-      { value: 'Alexis Lafreniere', aliases: ['Lafreniere', 'Alexis Lafrenière'], rarity: 'rare' },
-      { value: 'P.K. Subban', aliases: ['PK Subban', 'Subban'], rarity: 'legendary' },
-      { value: 'Carey Price', aliases: ['Price'], rarity: 'legendary' }
+      { value: '2019', aliases: [], rarity: 'common' },
+      { value: '2016', aliases: [], rarity: 'common' },
+      { value: '2014', aliases: [], rarity: 'uncommon' },
+      { value: '1998', aliases: [], rarity: 'rare' },
+      { value: '1987', aliases: [], rarity: 'rare' }
     ],
-    detail: 'Canada’s gold-medal rosters have featured future NHL superstars across multiple generations.'
+    detail: 'Finland won its first World Junior gold in 1987.'
   },
   {
-    id: 'wjc-07',
-    category: 'World Juniors • Players',
-    prompt: 'Name an American player who won World Junior gold.',
+    id: 'wjc-107',
+    category: 'World Juniors',
+    prompt: 'Name a year the Soviet Union won World Junior gold.',
     answers: [
-      { value: 'Auston Matthews', aliases: ['Matthews'], rarity: 'common' },
-      { value: 'Jack Hughes', aliases: ['Hughes'], rarity: 'uncommon' },
-      { value: 'Trevor Zegras', aliases: ['Zegras'], rarity: 'uncommon' },
-      { value: 'Cole Caufield', aliases: ['Caufield'], rarity: 'rare' },
-      { value: 'Spencer Knight', aliases: ['Knight'], rarity: 'rare' },
-      { value: 'Ryan Leonard', aliases: ['Leonard'], rarity: 'rare' },
-      { value: 'Cutter Gauthier', aliases: ['Gauthier'], rarity: 'legendary' },
-      { value: 'Derek Stepan', aliases: ['Stepan'], rarity: 'legendary' },
-      { value: 'John Carlson', aliases: ['Carlson'], rarity: 'legendary' }
+      { value: '1989', aliases: [], rarity: 'uncommon' },
+      { value: '1986', aliases: [], rarity: 'uncommon' },
+      { value: '1984', aliases: [], rarity: 'rare' },
+      { value: '1983', aliases: [], rarity: 'rare' },
+      { value: '1980', aliases: [], rarity: 'rare' },
+      { value: '1979', aliases: [], rarity: 'rare' },
+      { value: '1978', aliases: [], rarity: 'legendary' },
+      { value: '1977', aliases: [], rarity: 'legendary' }
     ],
-    detail: 'Team USA has built a deep list of U20 gold medalists over the past two decades.'
+    detail: 'The Soviet Union won the first four World Junior Championships, from 1977 to 1980.'
   },
   {
-    id: 'wjc-08',
-    category: 'World Juniors • Awards',
-    prompt: 'Name an individual award or honor presented at the World Juniors.',
+    id: 'wjc-108',
+    category: 'World Juniors',
+    prompt: 'Name a year Russia won World Junior gold.',
     answers: [
-      { value: 'Tournament MVP', aliases: ['MVP', 'Best Player'], rarity: 'common' },
-      { value: 'Best Forward', aliases: ['Top Forward'], rarity: 'uncommon' },
-      { value: 'Best Defenseman', aliases: ['Top Defenseman'], rarity: 'uncommon' },
-      { value: 'Best Goaltender', aliases: ['Best Goalie', 'Top Goaltender'], rarity: 'uncommon' },
-      { value: 'All-Star Team', aliases: ['Media All-Star Team'], rarity: 'rare' }
+      { value: '2011', aliases: [], rarity: 'common' },
+      { value: '2003', aliases: [], rarity: 'uncommon' },
+      { value: '2002', aliases: [], rarity: 'uncommon' },
+      { value: '1999', aliases: [], rarity: 'rare' }
     ],
-    detail: 'At the end of the tournament, IIHF directorate awards and the All-Star Team recognize top performers.'
+    detail: 'Russia won the 2011 final in Buffalo after trailing Canada 3-0 heading into the third period.'
   },
   {
-    id: 'wjc-09',
-    category: 'World Juniors • Records',
-    prompt: 'Name a player who won World Junior Tournament MVP.',
+    id: 'wjc-109',
+    category: 'World Juniors',
+    prompt: 'Name a year a European team won World Junior gold between 2000 and 2016.',
     answers: [
-      { value: 'Trevor Zegras', aliases: ['Zegras'], rarity: 'uncommon' },
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'uncommon' },
-      { value: 'Jesse Puljujarvi', aliases: ['Puljujarvi', 'Jesse Puljujärvi'], rarity: 'rare' },
-      { value: 'Evgeny Kuznetsov', aliases: ['Kuznetsov'], rarity: 'rare' },
-      { value: 'Ryan Ellis', aliases: ['Ellis'], rarity: 'legendary' },
-      { value: 'Brayden Schenn', aliases: ['Schenn'], rarity: 'legendary' },
-      { value: 'Jonathan Toews', aliases: ['Toews'], rarity: 'legendary' },
-      { value: 'Henrik Lundqvist', aliases: ['Lundqvist'], rarity: 'legendary' }
+      { value: '2016', aliases: [], rarity: 'common' },
+      { value: '2014', aliases: [], rarity: 'common' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2011', aliases: [], rarity: 'uncommon' },
+      { value: '2003', aliases: [], rarity: 'rare' },
+      { value: '2002', aliases: [], rarity: 'rare' },
+      { value: '2001', aliases: [], rarity: 'rare' },
+      { value: '2000', aliases: [], rarity: 'rare' }
     ],
-    detail: 'Tournament MVP honors have gone to standout forwards, defensemen, and goaltenders.'
+    detail: 'Russia and the Czech Republic each won back-to-back golds during this stretch.'
   },
   {
-    id: 'wjc-10',
-    category: 'World Juniors • Records',
-    prompt: 'Name a player famous for a huge point or goal output at a single World Juniors.',
+    id: 'wjc-110',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold while the tournament was held in Europe.',
     answers: [
-      { value: 'Peter Forsberg', aliases: ['Forsberg', 'Foppa'], rarity: 'uncommon' },
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'common' },
-      { value: 'Jordan Eberle', aliases: ['Eberle'], rarity: 'rare' },
-      { value: 'Markus Naslund', aliases: ['Naslund', 'Markus Näslund'], rarity: 'rare' },
-      { value: 'Eric Lindros', aliases: ['Lindros'], rarity: 'rare' },
-      { value: 'Pavel Bure', aliases: ['Bure'], rarity: 'legendary' },
-      { value: 'Jaromir Jagr', aliases: ['Jagr', 'Jaromír Jágr'], rarity: 'legendary' }
+      { value: '2020', aliases: [], rarity: 'common' },
+      { value: '2008', aliases: [], rarity: 'uncommon' },
+      { value: '1997', aliases: [], rarity: 'uncommon' },
+      { value: '1994', aliases: [], rarity: 'rare' },
+      { value: '1993', aliases: [], rarity: 'rare' },
+      { value: '1990', aliases: [], rarity: 'rare' },
+      { value: '1988', aliases: [], rarity: 'rare' },
+      { value: '1985', aliases: [], rarity: 'legendary' }
     ],
-    detail: 'Single-tournament scoring explosions—including Peter Forsberg’s 31-point run in 1993—are legendary WJC milestones.'
+    detail: 'Canada\'s 2020 gold came in Ostrava, Czech Republic, with a 4-3 win over Russia.'
   },
   {
-    id: 'wjc-11',
-    category: 'World Juniors • Nations',
-    prompt: 'Name a European country that competes in the top division of the World Juniors.',
+    id: 'wjc-111',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold while the tournament was held in the United States.',
     answers: [
-      { value: 'Sweden', aliases: ['Team Sweden', 'Tre Kronor'], rarity: 'common' },
-      { value: 'Finland', aliases: ['Team Finland', 'Leijonat'], rarity: 'common' },
-      { value: 'Czechia', aliases: ['Czech Republic'], rarity: 'uncommon' },
-      { value: 'Slovakia', aliases: [], rarity: 'uncommon' },
-      { value: 'Switzerland', aliases: [], rarity: 'rare' },
-      { value: 'Germany', aliases: [], rarity: 'rare' },
-      { value: 'Latvia', aliases: [], rarity: 'legendary' },
-      { value: 'Norway', aliases: [], rarity: 'legendary' },
-      { value: 'Denmark', aliases: [], rarity: 'legendary' }
+      { value: '2018', aliases: [], rarity: 'common' },
+      { value: '2005', aliases: [], rarity: 'common' },
+      { value: '1996', aliases: [], rarity: 'uncommon' },
+      { value: '1982', aliases: [], rarity: 'rare' }
     ],
-    detail: 'European nations compete alongside North American teams in the top-division U20 championship.'
+    detail: 'Canada\'s 2018 gold came in Buffalo with a 3-1 win over Sweden.'
   },
   {
-    id: 'wjc-12',
-    category: 'World Juniors • Gold Medal Games',
-    prompt: 'Name a team that has played in a World Juniors Gold Medal Game.',
+    id: 'wjc-112',
+    category: 'World Juniors',
+    prompt: 'Name a year the Soviet Union won World Junior gold at a tournament held in Europe.',
     answers: [
-      { value: 'Canada', aliases: ['Team Canada'], rarity: 'common' },
-      { value: 'United States', aliases: ['USA', 'Team USA'], rarity: 'common' },
-      { value: 'Russia', aliases: ['Soviet Union', 'USSR'], rarity: 'uncommon' },
-      { value: 'Sweden', aliases: ['Team Sweden'], rarity: 'uncommon' },
-      { value: 'Finland', aliases: ['Team Finland'], rarity: 'uncommon' },
-      { value: 'Czechia', aliases: ['Czech Republic', 'Czechoslovakia'], rarity: 'rare' },
-      { value: 'Slovakia', aliases: [], rarity: 'legendary' }
+      { value: '1984', aliases: [], rarity: 'uncommon' },
+      { value: '1983', aliases: [], rarity: 'uncommon' },
+      { value: '1980', aliases: [], rarity: 'rare' },
+      { value: '1979', aliases: [], rarity: 'rare' },
+      { value: '1977', aliases: [], rarity: 'legendary' }
     ],
-    detail: 'Gold-medal matchups have featured classic North American and European clashes.'
+    detail: 'The Soviet Union won on home ice in Leningrad in 1983.'
   },
   {
-    id: 'wjc-13',
-    category: 'World Juniors • Swedish Stars',
-    prompt: 'Name a Swedish NHL star who played in the World Juniors.',
+    id: 'wjc-113',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold on home ice.',
     answers: [
-      { value: 'Peter Forsberg', aliases: ['Forsberg'], rarity: 'common' },
-      { value: 'Elias Pettersson', aliases: ['Pettersson'], rarity: 'uncommon' },
-      { value: 'Rasmus Dahlin', aliases: ['Dahlin'], rarity: 'uncommon' },
-      { value: 'Erik Karlsson', aliases: ['Karlsson'], rarity: 'rare' },
-      { value: 'Lucas Raymond', aliases: ['Raymond'], rarity: 'rare' },
-      { value: 'Mika Zibanejad', aliases: ['Zibanejad'], rarity: 'rare' },
-      { value: 'William Nylander', aliases: ['Nylander'], rarity: 'legendary' },
-      { value: 'Gabriel Landeskog', aliases: ['Landeskog'], rarity: 'legendary' }
+      { value: '2023', aliases: [], rarity: 'common' },
+      { value: '2022', aliases: [], rarity: 'common' },
+      { value: '2021', aliases: [], rarity: 'common' },
+      { value: '2015', aliases: [], rarity: 'uncommon' },
+      { value: '2009', aliases: [], rarity: 'uncommon' },
+      { value: '2006', aliases: [], rarity: 'uncommon' },
+      { value: '1995', aliases: [], rarity: 'rare' },
+      { value: '1991', aliases: [], rarity: 'rare' }
     ],
-    detail: 'Sweden’s U20 program has produced a steady pipeline of top NHL talent.'
+    detail: 'Canada won gold in Edmonton in both 2021 and 2022.'
   },
   {
-    id: 'wjc-14',
-    category: 'World Juniors • Finnish Stars',
-    prompt: 'Name a Finnish NHL star who played in the World Juniors.',
+    id: 'wjc-114',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada hosted the World Junior Championship but did not win gold.',
     answers: [
-      { value: 'Patrik Laine', aliases: ['Laine'], rarity: 'common' },
-      { value: 'Sebastian Aho', aliases: ['Aho'], rarity: 'uncommon' },
-      { value: 'Mikael Granlund', aliases: ['Granlund'], rarity: 'rare' },
-      { value: 'Jesse Puljujarvi', aliases: ['Puljujarvi', 'Jesse Puljujärvi'], rarity: 'rare' },
-      { value: 'Kaapo Kakko', aliases: ['Kakko'], rarity: 'rare' },
-      { value: 'Aleksander Barkov', aliases: ['Barkov'], rarity: 'legendary' },
-      { value: 'Mikko Rantanen', aliases: ['Rantanen'], rarity: 'legendary' }
+      { value: '2010', aliases: [], rarity: 'common' },
+      { value: '2017', aliases: [], rarity: 'common' },
+      { value: '2019', aliases: [], rarity: 'uncommon' },
+      { value: '2025', aliases: [], rarity: 'uncommon' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2003', aliases: [], rarity: 'rare' },
+      { value: '1999', aliases: [], rarity: 'rare' },
+      { value: '1986', aliases: [], rarity: 'legendary' },
+      { value: '1978', aliases: [], rarity: 'legendary' }
     ],
-    detail: 'Finland’s gold-medal teams in the 2010s featured players who quickly became NHL mainstays.'
+    detail: 'Canada hosted in 2010 but lost the final to the U.S. in overtime in Saskatoon.'
   },
   {
-    id: 'wjc-15',
-    category: 'World Juniors • Czech & Slovak Stars',
-    prompt: 'Name a Czech or Slovak player who played in the World Juniors.',
+    id: 'wjc-115',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won silver on home ice at the World Juniors.',
     answers: [
-      { value: 'Juraj Slafkovsky', aliases: ['Slafkovsky'], rarity: 'common' },
-      { value: 'Martin Necas', aliases: ['Necas', 'Martin Nečas'], rarity: 'uncommon' },
-      { value: 'Jiri Kulich', aliases: ['Kulich', 'Jiří Kulich'], rarity: 'rare' },
-      { value: 'Filip Zadina', aliases: ['Zadina'], rarity: 'rare' },
-      { value: 'Simon Nemec', aliases: ['Nemec', 'Šimon Nemec'], rarity: 'legendary' },
-      { value: 'David Jiricek', aliases: ['Jiricek', 'David Jiříček'], rarity: 'legendary' },
-      { value: 'Marian Hossa', aliases: ['Marián Hossa', 'Hossa'], rarity: 'legendary' }
+      { value: '2017', aliases: [], rarity: 'common' },
+      { value: '2010', aliases: [], rarity: 'common' },
+      { value: '2003', aliases: [], rarity: 'uncommon' },
+      { value: '1999', aliases: [], rarity: 'uncommon' },
+      { value: '1986', aliases: [], rarity: 'legendary' }
     ],
-    detail: 'Czechia and Slovakia have produced major draft picks and tournament standout performers.'
+    detail: 'Canada lost the 1999 final in Winnipeg to Russia in overtime.'
   },
   {
-    id: 'wjc-16',
-    category: 'World Juniors • Goaltenders',
-    prompt: 'Name a goaltender who had a standout World Juniors performance.',
+    id: 'wjc-116',
+    category: 'World Juniors',
+    prompt: 'Name a year Russia won World Junior silver.',
     answers: [
-      { value: 'Devon Levi', aliases: ['Levi'], rarity: 'uncommon' },
-      { value: 'Spencer Knight', aliases: ['Knight'], rarity: 'uncommon' },
-      { value: 'Carey Price', aliases: ['Price'], rarity: 'rare' },
-      { value: 'Yaroslav Askarov', aliases: ['Askarov'], rarity: 'rare' },
-      { value: 'Carter Hart', aliases: ['Hart'], rarity: 'legendary' },
-      { value: 'Henrik Lundqvist', aliases: ['Lundqvist'], rarity: 'legendary' },
-      { value: 'Ukko-Pekka Luukkonen', aliases: ['Luukkonen', 'UPL'], rarity: 'legendary' }
+      { value: '2016', aliases: [], rarity: 'common' },
+      { value: '2015', aliases: [], rarity: 'uncommon' },
+      { value: '2020', aliases: [], rarity: 'uncommon' },
+      { value: '2007', aliases: [], rarity: 'uncommon' },
+      { value: '2006', aliases: [], rarity: 'uncommon' },
+      { value: '2005', aliases: [], rarity: 'uncommon' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2000', aliases: [], rarity: 'rare' },
+      { value: '1998', aliases: [], rarity: 'rare' },
+      { value: '1995', aliases: [], rarity: 'rare' }
     ],
-    detail: 'Goaltenders often steal the spotlight in tight elimination games at the U20 Worlds.'
+    detail: 'Russia lost three straight finals to Canada from 2005 to 2007.'
   },
   {
-    id: 'wjc-17',
-    category: 'World Juniors • Knockouts',
-    prompt: 'Name a round or medal game in the World Juniors knockout stage.',
+    id: 'wjc-117',
+    category: 'World Juniors',
+    prompt: 'Name a year Sweden won World Junior silver since 1992.',
     answers: [
-      { value: 'Quarterfinal', aliases: ['Quarterfinals', 'Quarter-final'], rarity: 'common' },
-      { value: 'Semifinal', aliases: ['Semifinals', 'Semi-final'], rarity: 'uncommon' },
-      { value: 'Gold Medal Game', aliases: ['Final', 'Championship Game'], rarity: 'common' },
-      { value: 'Bronze Medal Game', aliases: ['Third-place game', 'Bronze game'], rarity: 'rare' }
+      { value: '2014', aliases: [], rarity: 'common' },
+      { value: '2013', aliases: [], rarity: 'uncommon' },
+      { value: '2018', aliases: [], rarity: 'uncommon' },
+      { value: '2009', aliases: [], rarity: 'uncommon' },
+      { value: '2008', aliases: [], rarity: 'uncommon' },
+      { value: '1996', aliases: [], rarity: 'rare' },
+      { value: '1994', aliases: [], rarity: 'rare' },
+      { value: '1993', aliases: [], rarity: 'rare' },
+      { value: '1992', aliases: [], rarity: 'rare' }
     ],
-    detail: 'After group play ends, single-game elimination determines who plays for Gold and Bronze.'
+    detail: 'Sweden lost the 2008 and 2009 finals to Canada.'
   },
   {
-    id: 'wjc-18',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that has won at least 10 medals at the World Juniors.',
+    id: 'wjc-118',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior silver since 1990.',
     answers: [
-      { value: 'Canada', aliases: ['Team Canada'], rarity: 'common' },
-      { value: 'United States', aliases: ['USA', 'Team USA'], rarity: 'uncommon' },
-      { value: 'Russia', aliases: ['Soviet Union', 'USSR'], rarity: 'rare' },
-      { value: 'Sweden', aliases: ['Team Sweden'], rarity: 'rare' },
-      { value: 'Finland', aliases: ['Team Finland'], rarity: 'legendary' }
+      { value: '2017', aliases: [], rarity: 'common' },
+      { value: '2010', aliases: [], rarity: 'common' },
+      { value: '2011', aliases: [], rarity: 'uncommon' },
+      { value: '2004', aliases: [], rarity: 'uncommon' },
+      { value: '2003', aliases: [], rarity: 'uncommon' },
+      { value: '2002', aliases: [], rarity: 'uncommon' },
+      { value: '1999', aliases: [], rarity: 'rare' }
     ],
-    detail: 'The traditional top hockey powers account for the vast majority of all-time U20 medals.'
+    detail: 'Canada lost the 2010 final to the U.S. in overtime and the 2017 final to the U.S. in a shootout.'
   },
   {
-    id: 'wjc-19',
-    category: 'World Juniors • Canadian Host Venues',
+    id: 'wjc-119',
+    category: 'World Juniors',
+    prompt: 'Name a year Finland won World Junior silver.',
+    answers: [
+      { value: '2022', aliases: [], rarity: 'common' },
+      { value: '2025', aliases: [], rarity: 'uncommon' },
+      { value: '2001', aliases: [], rarity: 'rare' },
+      { value: '1984', aliases: [], rarity: 'legendary' },
+      { value: '1981', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'Finland lost the 2022 final to Canada in overtime.'
+  },
+  {
+    id: 'wjc-120',
+    category: 'World Juniors',
+    prompt: 'Name a year the United States won a World Junior gold or silver medal.',
+    answers: [
+      { value: '2017', aliases: [], rarity: 'common' },
+      { value: '2010', aliases: [], rarity: 'common' },
+      { value: '2013', aliases: [], rarity: 'uncommon' },
+      { value: '2019', aliases: [], rarity: 'uncommon' },
+      { value: '2021', aliases: [], rarity: 'uncommon' },
+      { value: '2004', aliases: [], rarity: 'rare' },
+      { value: '1997', aliases: [], rarity: 'rare' },
+      { value: '2025', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'The U.S. won gold in 2017, bronze in 2018 and silver in 2019.'
+  },
+  {
+    id: 'wjc-121',
+    category: 'World Juniors',
+    prompt: 'Name a year Finland won a World Junior gold or silver medal.',
+    answers: [
+      { value: '2019', aliases: [], rarity: 'common' },
+      { value: '2016', aliases: [], rarity: 'common' },
+      { value: '2022', aliases: [], rarity: 'uncommon' },
+      { value: '2014', aliases: [], rarity: 'uncommon' },
+      { value: '2025', aliases: [], rarity: 'uncommon' },
+      { value: '2001', aliases: [], rarity: 'rare' },
+      { value: '1998', aliases: [], rarity: 'rare' },
+      { value: '1987', aliases: [], rarity: 'rare' },
+      { value: '1984', aliases: [], rarity: 'legendary' },
+      { value: '1981', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'Finland won gold in 2014, 2016 and 2019.'
+  },
+  {
+    id: 'wjc-122',
+    category: 'World Juniors',
+    prompt: 'Name a year Sweden won a World Junior gold or silver medal since 1990.',
+    answers: [
+      { value: '2024', aliases: [], rarity: 'common' },
+      { value: '2018', aliases: [], rarity: 'common' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2014', aliases: [], rarity: 'uncommon' },
+      { value: '2013', aliases: [], rarity: 'uncommon' },
+      { value: '2009', aliases: [], rarity: 'uncommon' },
+      { value: '2008', aliases: [], rarity: 'uncommon' },
+      { value: '1996', aliases: [], rarity: 'rare' },
+      { value: '1994', aliases: [], rarity: 'rare' },
+      { value: '1993', aliases: [], rarity: 'rare' },
+      { value: '1992', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Sweden\'s golds in this stretch came in 2012 and 2024.'
+  },
+  {
+    id: 'wjc-123',
+    category: 'World Juniors',
+    prompt: 'Name a year Russia won a World Junior gold or silver medal since 2005.',
+    answers: [
+      { value: '2020', aliases: [], rarity: 'common' },
+      { value: '2016', aliases: [], rarity: 'uncommon' },
+      { value: '2015', aliases: [], rarity: 'uncommon' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2011', aliases: [], rarity: 'uncommon' },
+      { value: '2007', aliases: [], rarity: 'uncommon' },
+      { value: '2006', aliases: [], rarity: 'uncommon' },
+      { value: '2005', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Russia\'s only gold since 2005 came in 2011.'
+  },
+  {
+    id: 'wjc-124',
+    category: 'World Juniors',
+    prompt: 'Name a year the Czech Republic won a World Junior medal.',
+    answers: [
+      { value: '2024', aliases: [], rarity: 'common' },
+      { value: '2023', aliases: [], rarity: 'common' },
+      { value: '2001', aliases: [], rarity: 'uncommon' },
+      { value: '2000', aliases: [], rarity: 'uncommon' },
+      { value: '2005', aliases: [], rarity: 'uncommon' },
+      { value: '1993', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'The Czech Republic won back-to-back golds in 2000 and 2001.'
+  },
+  {
+    id: 'wjc-125',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold or silver in the 1990s.',
+    answers: [
+      { value: '1997', aliases: [], rarity: 'common' },
+      { value: '1996', aliases: [], rarity: 'common' },
+      { value: '1995', aliases: [], rarity: 'uncommon' },
+      { value: '1994', aliases: [], rarity: 'uncommon' },
+      { value: '1993', aliases: [], rarity: 'uncommon' },
+      { value: '1991', aliases: [], rarity: 'rare' },
+      { value: '1990', aliases: [], rarity: 'rare' },
+      { value: '1999', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Canada won five straight golds from 1993 to 1997.'
+  },
+  {
+    id: 'wjc-126',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold or silver between 2002 and 2009.',
+    answers: [
+      { value: '2009', aliases: [], rarity: 'common' },
+      { value: '2008', aliases: [], rarity: 'common' },
+      { value: '2007', aliases: [], rarity: 'common' },
+      { value: '2006', aliases: [], rarity: 'common' },
+      { value: '2005', aliases: [], rarity: 'common' },
+      { value: '2004', aliases: [], rarity: 'uncommon' },
+      { value: '2003', aliases: [], rarity: 'uncommon' },
+      { value: '2002', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Canada reached the podium at every World Junior Championship from 2002 to 2009.'
+  },
+  {
+    id: 'wjc-127',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada won World Junior gold or silver between 2010 and 2019.',
+    answers: [
+      { value: '2018', aliases: [], rarity: 'common' },
+      { value: '2015', aliases: [], rarity: 'common' },
+      { value: '2017', aliases: [], rarity: 'uncommon' },
+      { value: '2011', aliases: [], rarity: 'uncommon' },
+      { value: '2010', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Canada won silver in 2010, 2011 and 2017 and gold in 2015 and 2018.'
+  },
+  {
+    id: 'wjc-128',
+    category: 'World Juniors',
+    prompt: 'Name a team that won World Junior gold in the 1980s.',
+    answers: [
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'common' },
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' }
+    ],
+    detail: 'The Soviet Union won five of the ten World Junior titles in the 1980s.'
+  },
+  {
+    id: 'wjc-129',
+    category: 'World Juniors',
+    prompt: 'Name a team that won World Junior gold in the 1990s.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' },
+      { value: 'Commonwealth of Independent States', aliases: ['CIS', 'Unified Team'], rarity: 'legendary' }
+    ],
+    detail: 'Canada won seven of the ten World Junior golds in the 1990s.'
+  },
+  {
+    id: 'wjc-130',
+    category: 'World Juniors',
+    prompt: 'Name a team that won World Junior gold between 2000 and 2009.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'common' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' }
+    ],
+    detail: 'Russia won in 2002 and 2003, the Czech Republic in 2000 and 2001, and the U.S. in 2004.'
+  },
+  {
+    id: 'wjc-131',
+    category: 'World Juniors',
+    prompt: 'Name a team that won World Junior gold between 2010 and 2019.',
+    answers: [
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'common' },
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' }
+    ],
+    detail: 'Finland and the U.S. each won three golds in the 2010s.'
+  },
+  {
+    id: 'wjc-132',
+    category: 'World Juniors',
+    prompt: 'Name a team that won World Junior silver in the 1990s.',
+    answers: [
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' },
+      { value: 'Canada', aliases: ['CAN'], rarity: 'uncommon' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'rare' }
+    ],
+    detail: 'The Soviet Union took silver in 1990 and 1991, the last two tournaments before the USSR dissolved.'
+  },
+  {
+    id: 'wjc-133',
+    category: 'World Juniors',
+    prompt: 'Name a team that won World Junior silver between 2000 and 2009.',
+    answers: [
+      { value: 'Russia', aliases: ['RUS'], rarity: 'common' },
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'rare' }
+    ],
+    detail: 'Russia took silver three straight years from 2005 to 2007.'
+  },
+  {
+    id: 'wjc-134',
+    category: 'World Juniors',
+    prompt: 'Name a team that won World Junior silver between 2010 and 2019.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' }
+    ],
+    detail: 'Canada won silver in 2010, 2011 and 2017.'
+  },
+  {
+    id: 'wjc-135',
+    category: 'World Juniors',
+    prompt: 'Name a team that won World Junior bronze between 2000 and 2005.',
+    answers: [
+      { value: 'Finland', aliases: ['FIN'], rarity: 'common' },
+      { value: 'Canada', aliases: ['CAN'], rarity: 'uncommon' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'rare' }
+    ],
+    detail: 'Finland won bronze three straight years from 2002 to 2004.'
+  },
+  {
+    id: 'wjc-136',
+    category: 'World Juniors',
+    prompt: 'Name a country that won a World Junior medal in the 1990s.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' },
+      { value: 'Switzerland', aliases: ['SUI', 'Swiss'], rarity: 'rare' },
+      { value: 'Slovakia', aliases: ['SVK'], rarity: 'rare' },
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'rare' },
+      { value: 'Czechoslovakia', aliases: ['Czecho-Slovakia'], rarity: 'rare' },
+      { value: 'Commonwealth of Independent States', aliases: ['CIS', 'Unified Team'], rarity: 'legendary' }
+    ],
+    detail: 'Switzerland won bronze in 1998 and Slovakia won bronze in 1999.'
+  },
+  {
+    id: 'wjc-137',
+    category: 'World Juniors',
+    prompt: 'Name a country that won a World Junior medal between 2000 and 2009.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' }
+    ],
+    detail: 'Sweden\'s only medals of the decade were silvers in 2008 and 2009.'
+  },
+  {
+    id: 'wjc-138',
+    category: 'World Juniors',
+    prompt: 'Name a country that won a World Junior medal between 2010 and 2019.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'common' },
+      { value: 'Slovakia', aliases: ['SVK'], rarity: 'rare' },
+      { value: 'Switzerland', aliases: ['SUI', 'Swiss'], rarity: 'rare' }
+    ],
+    detail: 'Switzerland won bronze in 2010 and Slovakia won bronze in 2015.'
+  },
+  {
+    id: 'wjc-139',
+    category: 'World Juniors',
+    prompt: 'Name a country that won a World Junior medal between 2020 and 2025.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' }
+    ],
+    detail: 'Canada won gold in 2020, 2021, 2022 and 2023.'
+  },
+  {
+    id: 'wjc-140',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada hosted the World Juniors between 2000 and 2012.',
+    answers: [
+      { value: '2012', aliases: [], rarity: 'common' },
+      { value: '2010', aliases: [], rarity: 'common' },
+      { value: '2009', aliases: [], rarity: 'uncommon' },
+      { value: '2006', aliases: [], rarity: 'uncommon' },
+      { value: '2003', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Edmonton hosted in 2012 with Calgary, and again in 2021 and 2022.'
+  },
+  {
+    id: 'wjc-141',
+    category: 'World Juniors',
+    prompt: 'Name a year the World Juniors were held in Sweden.',
+    answers: [
+      { value: '2024', aliases: [], rarity: 'common' },
+      { value: '2014', aliases: [], rarity: 'uncommon' },
+      { value: '2007', aliases: [], rarity: 'uncommon' },
+      { value: '2000', aliases: [], rarity: 'rare' },
+      { value: '1993', aliases: [], rarity: 'rare' },
+      { value: '1984', aliases: [], rarity: 'legendary' },
+      { value: '1979', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'Malmö hosted in 2014 and Gothenburg in 2024.'
+  },
+  {
+    id: 'wjc-142',
+    category: 'World Juniors',
+    prompt: 'Name a year the World Juniors were held in Czechoslovakia or the Czech Republic.',
+    answers: [
+      { value: '2020', aliases: [], rarity: 'common' },
+      { value: '2008', aliases: [], rarity: 'uncommon' },
+      { value: '2002', aliases: [], rarity: 'uncommon' },
+      { value: '1994', aliases: [], rarity: 'rare' },
+      { value: '1987', aliases: [], rarity: 'legendary' },
+      { value: '1977', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'Pardubice hosted in both 2002 and 2008.'
+  },
+  {
+    id: 'wjc-143',
+    category: 'World Juniors',
+    prompt: 'Name a year the World Juniors were held in Finland.',
+    answers: [
+      { value: '2016', aliases: [], rarity: 'common' },
+      { value: '2004', aliases: [], rarity: 'uncommon' },
+      { value: '1998', aliases: [], rarity: 'uncommon' },
+      { value: '1990', aliases: [], rarity: 'rare' },
+      { value: '1985', aliases: [], rarity: 'rare' },
+      { value: '1980', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'Finland won gold at home in 1998 and 2016.'
+  },
+  {
+    id: 'wjc-144',
+    category: 'World Juniors',
+    prompt: 'Name a year the World Juniors were held in the United States through 2025.',
+    answers: [
+      { value: '2018', aliases: [], rarity: 'common' },
+      { value: '2011', aliases: [], rarity: 'common' },
+      { value: '2005', aliases: [], rarity: 'uncommon' },
+      { value: '1996', aliases: [], rarity: 'rare' },
+      { value: '1989', aliases: [], rarity: 'rare' },
+      { value: '1982', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'Buffalo hosted in 2011 and 2018.'
+  },
+  {
+    id: 'wjc-145',
+    category: 'World Juniors',
+    prompt: 'Name a year the World Juniors were held in the Soviet Union or Russia.',
+    answers: [
+      { value: '2013', aliases: [], rarity: 'common' },
+      { value: '2001', aliases: [], rarity: 'uncommon' },
+      { value: '1988', aliases: [], rarity: 'rare' },
+      { value: '1983', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Ufa hosted the 2013 tournament, which the U.S. won.'
+  },
+  {
+    id: 'wjc-146',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada hosted the World Juniors before 2000.',
+    answers: [
+      { value: '1999', aliases: [], rarity: 'uncommon' },
+      { value: '1995', aliases: [], rarity: 'uncommon' },
+      { value: '1991', aliases: [], rarity: 'rare' },
+      { value: '1986', aliases: [], rarity: 'rare' },
+      { value: '1978', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'Red Deer hosted the 1995 tournament and Saskatoon the 1991 tournament, both won by Canada.'
+  },
+  {
+    id: 'wjc-147',
+    category: 'World Juniors',
+    prompt: 'Name a year the World Juniors were held in Alberta.',
+    answers: [
+      { value: '2022', aliases: [], rarity: 'common' },
+      { value: '2021', aliases: [], rarity: 'common' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '1995', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Edmonton hosted in 2012, 2021 and 2022.'
+  },
+  {
+    id: 'wjc-148',
+    category: 'World Juniors',
+    prompt: 'Name a year the World Juniors were held in Ontario.',
+    answers: [
+      { value: '2025', aliases: [], rarity: 'common' },
+      { value: '2017', aliases: [], rarity: 'uncommon' },
+      { value: '2015', aliases: [], rarity: 'uncommon' },
+      { value: '2009', aliases: [], rarity: 'uncommon' },
+      { value: '1986', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Ottawa hosted in both 2009 and 2025.'
+  },
+  {
+    id: 'wjc-149',
+    category: 'World Juniors',
+    prompt: 'Name a country that hosted the World Juniors in the 1980s.',
+    answers: [
+      { value: 'Finland', aliases: ['FIN'], rarity: 'common' },
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'uncommon' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' },
+      { value: 'Czechoslovakia', aliases: ['Czecho-Slovakia'], rarity: 'rare' },
+      { value: 'West Germany', aliases: ['Germany'], rarity: 'rare' }
+    ],
+    detail: 'The Soviet Union hosted in 1983 and 1988, and Finland in 1980 and 1985.'
+  },
+  {
+    id: 'wjc-150',
+    category: 'World Juniors',
+    prompt: 'Name a country that hosted the World Juniors in the 1990s.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' },
+      { value: 'Switzerland', aliases: ['SUI', 'Swiss'], rarity: 'rare' },
+      { value: 'Germany', aliases: ['GER'], rarity: 'rare' }
+    ],
+    detail: 'Canada hosted three times in the 1990s: 1991, 1995 and 1999.'
+  },
+  {
+    id: 'wjc-151',
+    category: 'World Juniors',
+    prompt: 'Name a country that hosted the World Juniors between 2000 and 2009.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' }
+    ],
+    detail: 'Canada hosted three times in this stretch: 2003, 2006 and 2009.'
+  },
+  {
+    id: 'wjc-152',
+    category: 'World Juniors',
+    prompt: 'Name a country that hosted the World Juniors between 2010 and 2019.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' }
+    ],
+    detail: 'Canada hosted five times in the 2010s: 2010, 2012, 2015, 2017 and 2019.'
+  },
+  {
+    id: 'wjc-153',
+    category: 'World Juniors',
+    prompt: 'Name a country that has hosted the World Juniors at least twice since 2000.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'rare' }
+    ],
+    detail: 'Canada has hosted more World Junior tournaments than any other country.'
+  },
+  {
+    id: 'wjc-154',
+    category: 'World Juniors',
     prompt: 'Name a Canadian province that has hosted the World Juniors.',
     answers: [
+      { value: 'Alberta', aliases: [], rarity: 'common' },
       { value: 'Ontario', aliases: [], rarity: 'common' },
-      { value: 'British Columbia', aliases: ['BC'], rarity: 'uncommon' },
+      { value: 'British Columbia', aliases: ['BC'], rarity: 'common' },
       { value: 'Quebec', aliases: ['Québec'], rarity: 'uncommon' },
-      { value: 'Alberta', aliases: [], rarity: 'rare' },
+      { value: 'Saskatchewan', aliases: [], rarity: 'uncommon' },
       { value: 'Nova Scotia', aliases: [], rarity: 'rare' },
-      { value: 'New Brunswick', aliases: [], rarity: 'legendary' },
-      { value: 'Saskatchewan', aliases: [], rarity: 'legendary' }
+      { value: 'Manitoba', aliases: [], rarity: 'rare' },
+      { value: 'New Brunswick', aliases: [], rarity: 'legendary' }
     ],
-    detail: 'Host tournaments in Canada have spanned from the Maritimes to the Prairies and Pacific coast.'
+    detail: 'Moncton, New Brunswick co-hosted the 2023 tournament with Halifax.'
   },
   {
-    id: 'wjc-20',
-    category: 'World Juniors • U.S. Host States',
-    prompt: 'Name a U.S. state that has hosted the World Juniors.',
+    id: 'wjc-155',
+    category: 'World Juniors',
+    prompt: 'Name a host city of a World Junior tournament that Canada won on home ice.',
     answers: [
-      { value: 'New York', aliases: ['NY'], rarity: 'uncommon' },
-      { value: 'Minnesota', aliases: ['MN'], rarity: 'rare' },
-      { value: 'North Dakota', aliases: ['ND'], rarity: 'rare' },
-      { value: 'Colorado', aliases: ['CO'], rarity: 'legendary' },
-      { value: 'Massachusetts', aliases: ['MA'], rarity: 'legendary' }
-    ],
-    detail: 'Several U.S. states with deep hockey roots have hosted the U20 World Championship.'
-  },
-  {
-    id: 'wjc-21',
-    category: 'World Juniors • Swedish Golds',
-    prompt: 'Name a Swedish player who won World Junior gold.',
-    answers: [
-      { value: 'Mika Zibanejad', aliases: ['Zibanejad'], rarity: 'uncommon' },
-      { value: 'Filip Forsberg', aliases: ['Forsberg'], rarity: 'rare' },
-      { value: 'Jonas Brodin', aliases: ['Brodin'], rarity: 'legendary' },
-      { value: 'Rickard Rakell', aliases: ['Rakell'], rarity: 'legendary' },
-      { value: 'Jacob Markstrom', aliases: ['Markstrom', 'Jacob Markström'], rarity: 'legendary' }
-    ],
-    detail: 'Sweden’s 2012 gold-medal squad in Calgary featured players who went on to long NHL careers.'
-  },
-  {
-    id: 'wjc-22',
-    category: 'World Juniors • Finnish Golds',
-    prompt: 'Name a Finnish player who won World Junior gold.',
-    answers: [
-      { value: 'Patrik Laine', aliases: ['Laine'], rarity: 'common' },
-      { value: 'Sebastian Aho', aliases: ['Aho'], rarity: 'uncommon' },
-      { value: 'Jesse Puljujarvi', aliases: ['Puljujarvi', 'Jesse Puljujärvi'], rarity: 'rare' },
-      { value: 'Kaapo Kakko', aliases: ['Kakko'], rarity: 'rare' },
-      { value: 'Rasmus Ristolainen', aliases: ['Ristolainen'], rarity: 'legendary' },
-      { value: 'Olli Juolevi', aliases: ['Juolevi'], rarity: 'legendary' }
-    ],
-    detail: 'Finland captured U20 gold in 2014, 2016, and 2019 with fast, cohesive rosters.'
-  },
-  {
-    id: 'wjc-23',
-    category: 'World Juniors • Iconic Moments',
-    prompt: 'Name a Canadian player who scored a famous late or overtime goal at the WJC.',
-    answers: [
-      { value: 'Jordan Eberle', aliases: ['Eberle'], rarity: 'uncommon' },
-      { value: 'Jonathan Toews', aliases: ['Toews'], rarity: 'rare' },
-      { value: 'Connor McDavid', aliases: ['McDavid'], rarity: 'uncommon' },
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'common' }
-    ],
-    detail: 'Dramatic late-game and overtime goals are a recurring theme in Team Canada’s WJC history.'
-  },
-  {
-    id: 'wjc-24',
-    category: 'World Juniors • Rivalries',
-    prompt: 'Name a country that has faced Canada in a high-stakes WJC knockout or medal game.',
-    answers: [
-      { value: 'United States', aliases: ['USA', 'Team USA'], rarity: 'common' },
-      { value: 'Russia', aliases: ['Soviet Union', 'USSR'], rarity: 'uncommon' },
-      { value: 'Sweden', aliases: ['Team Sweden'], rarity: 'uncommon' },
-      { value: 'Finland', aliases: ['Team Finland'], rarity: 'uncommon' },
-      { value: 'Czechia', aliases: ['Czech Republic', 'Czechoslovakia'], rarity: 'rare' }
-    ],
-    detail: 'Elimination and medal games involving Canada frequently draw massive international attention.'
-  },
-  {
-    id: 'wjc-25',
-    category: 'World Juniors • Upsets & Runs',
-    prompt: 'Name a European country outside the traditional top-three medal leaders that has medaled at the WJC.',
-    answers: [
-      { value: 'Czechia', aliases: ['Czech Republic', 'Czechoslovakia'], rarity: 'common' },
-      { value: 'Slovakia', aliases: [], rarity: 'uncommon' },
-      { value: 'Switzerland', aliases: [], rarity: 'rare' },
-      { value: 'Latvia', aliases: [], rarity: 'legendary' }
-    ],
-    detail: 'Czechia/Czechoslovakia and Slovakia have won multiple medals, while Switzerland and Latvia have also produced historic tournament runs.'
-  },
-  {
-    id: 'wjc-26',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a city in Western Canada that has hosted the World Juniors.',
-    answers: [
+      { value: 'Edmonton', aliases: [], rarity: 'common' },
       { value: 'Vancouver', aliases: [], rarity: 'common' },
-      { value: 'Edmonton', aliases: [], rarity: 'uncommon' },
-      { value: 'Calgary', aliases: [], rarity: 'rare' },
-      { value: 'Red Deer', aliases: [], rarity: 'rare' },
-      { value: 'Saskatoon', aliases: [], rarity: 'rare' },
-      { value: 'Victoria', aliases: [], rarity: 'legendary' },
-      { value: 'Kamloops', aliases: [], rarity: 'legendary' }
-    ],
-    detail: 'Western Canadian cities regularly host pool play, knockouts, and full tournaments.'
-  },
-  {
-    id: 'wjc-27',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a city in Eastern or Atlantic Canada that has hosted the World Juniors.',
-    answers: [
-      { value: 'Toronto', aliases: [], rarity: 'common' },
+      { value: 'Ottawa', aliases: [], rarity: 'uncommon' },
+      { value: 'Toronto', aliases: [], rarity: 'uncommon' },
       { value: 'Montreal', aliases: ['Montréal'], rarity: 'uncommon' },
-      { value: 'Ottawa', aliases: [], rarity: 'uncommon' },
-      { value: 'Halifax', aliases: [], rarity: 'rare' },
-      { value: 'Moncton', aliases: [], rarity: 'rare' }
+      { value: 'Halifax', aliases: [], rarity: 'uncommon' },
+      { value: 'Saskatoon', aliases: [], rarity: 'rare' },
+      { value: 'Red Deer', aliases: [], rarity: 'rare' },
+      { value: 'Kelowna', aliases: [], rarity: 'legendary' },
+      { value: 'Kamloops', aliases: [], rarity: 'legendary' },
+      { value: 'Moncton', aliases: [], rarity: 'legendary' }
     ],
-    detail: 'Ontario, Quebec, and the Maritimes have hosted many memorable World Junior editions.'
+    detail: 'Canada won gold in Edmonton in both 2021 and 2022.'
   },
   {
-    id: 'wjc-28',
-    category: 'World Juniors • Players',
-    prompt: 'Name a first-overall NHL draft pick who previously played in the World Juniors.',
+    id: 'wjc-156',
+    category: 'World Juniors',
+    prompt: 'Name a Prairie Canadian city that has hosted the World Juniors.',
     answers: [
-      { value: 'Connor McDavid', aliases: ['McDavid'], rarity: 'common' },
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'common' },
-      { value: 'Sidney Crosby', aliases: ['Crosby'], rarity: 'uncommon' },
-      { value: 'Auston Matthews', aliases: ['Matthews'], rarity: 'uncommon' },
-      { value: 'Jack Hughes', aliases: ['Hughes'], rarity: 'rare' },
-      { value: 'Alexis Lafreniere', aliases: ['Lafreniere', 'Alexis Lafrenière'], rarity: 'rare' },
-      { value: 'Owen Power', aliases: ['Power'], rarity: 'rare' },
-      { value: 'Juraj Slafkovsky', aliases: ['Slafkovsky'], rarity: 'legendary' },
-      { value: 'Rasmus Dahlin', aliases: ['Dahlin'], rarity: 'legendary' }
+      { value: 'Edmonton', aliases: [], rarity: 'common' },
+      { value: 'Calgary', aliases: [], rarity: 'common' },
+      { value: 'Saskatoon', aliases: [], rarity: 'uncommon' },
+      { value: 'Regina', aliases: [], rarity: 'uncommon' },
+      { value: 'Winnipeg', aliases: [], rarity: 'uncommon' },
+      { value: 'Red Deer', aliases: [], rarity: 'rare' }
     ],
-    detail: 'Future #1 overall picks routinely use the World Juniors as a high-pressure showcase.'
+    detail: 'Saskatoon hosted in 1991 and 2010, and Regina co-hosted in 2010.'
   },
   {
-    id: 'wjc-29',
-    category: 'World Juniors • Players',
-    prompt: 'Name a defenseman who stood out at the World Juniors.',
-    answers: [
-      { value: 'Rasmus Dahlin', aliases: ['Dahlin'], rarity: 'uncommon' },
-      { value: 'Erik Karlsson', aliases: ['Karlsson'], rarity: 'uncommon' },
-      { value: 'Owen Power', aliases: ['Power'], rarity: 'rare' },
-      { value: 'Simon Nemec', aliases: ['Nemec', 'Šimon Nemec'], rarity: 'rare' },
-      { value: 'David Jiricek', aliases: ['Jiricek', 'David Jiříček'], rarity: 'rare' },
-      { value: 'Ryan Ellis', aliases: ['Ellis'], rarity: 'legendary' },
-      { value: 'P.K. Subban', aliases: ['PK Subban', 'Subban'], rarity: 'legendary' }
-    ],
-    detail: 'Mobile puck-moving defensemen often drive power plays and transition in U20 play.'
-  },
-  {
-    id: 'wjc-30',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that has won gold in back-to-back World Juniors.',
-    answers: [
-      { value: 'Canada', aliases: ['Team Canada'], rarity: 'common' },
-      { value: 'Soviet Union', aliases: ['USSR'], rarity: 'rare' },
-      { value: 'Russia', aliases: ['Team Russia'], rarity: 'rare' },
-      { value: 'Czechia', aliases: ['Czech Republic'], rarity: 'legendary' },
-      { value: 'United States', aliases: ['USA', 'Team USA'], rarity: 'uncommon' }
-    ],
-    detail: 'Repeating as U20 world champions is a rare feat achieved by only a handful of nations.'
-  },
-  {
-    id: 'wjc-31',
-    category: 'World Juniors • Medals',
-    prompt: 'Name one of the three medals awarded at the World Juniors.',
-    answers: [
-      { value: 'Gold', aliases: ['Gold medal'], rarity: 'common' },
-      { value: 'Silver', aliases: ['Silver medal'], rarity: 'uncommon' },
-      { value: 'Bronze', aliases: ['Bronze medal'], rarity: 'uncommon' }
-    ],
-    detail: 'Gold, Silver, and Bronze are awarded at the conclusion of the medal round.'
-  },
-  {
-    id: 'wjc-32',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that played as a different nation name in earlier World Juniors.',
-    answers: [
-      { value: 'Russia', aliases: ['Soviet Union', 'USSR'], rarity: 'uncommon' },
-      { value: 'Czechia', aliases: ['Czech Republic', 'Czechoslovakia'], rarity: 'uncommon' }
-    ],
-    detail: 'Historical shifts in Eastern Europe changed team designations from Soviet Union/Czechoslovakia to Russia/Czechia and Slovakia.'
-  },
-  {
-    id: 'wjc-33',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a city in Ontario or Quebec that has hosted the World Juniors.',
+    id: 'wjc-157',
+    category: 'World Juniors',
+    prompt: 'Name a host city of the World Juniors in eastern Canada (Ontario, Quebec or the Atlantic provinces).',
     answers: [
       { value: 'Toronto', aliases: [], rarity: 'common' },
-      { value: 'Ottawa', aliases: [], rarity: 'uncommon' },
-      { value: 'Montreal', aliases: ['Montréal'], rarity: 'uncommon' }
+      { value: 'Montreal', aliases: ['Montréal'], rarity: 'common' },
+      { value: 'Ottawa', aliases: [], rarity: 'common' },
+      { value: 'Halifax', aliases: [], rarity: 'uncommon' },
+      { value: 'Hamilton', aliases: [], rarity: 'rare' },
+      { value: 'Moncton', aliases: [], rarity: 'rare' },
+      { value: 'Sydney', aliases: [], rarity: 'rare' },
+      { value: 'Quebec City', aliases: ['Québec City', 'Quebec'], rarity: 'rare' }
     ],
-    detail: 'Toronto, Ottawa, and Montreal are key Canadian hubs for international hockey events.'
+    detail: 'Sydney, Nova Scotia co-hosted the 2003 tournament with Halifax.'
   },
   {
-    id: 'wjc-34',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a city in Alberta or British Columbia that has hosted the World Juniors.',
+    id: 'wjc-158',
+    category: 'World Juniors',
+    prompt: 'Name a British Columbia city that has hosted the World Juniors.',
     answers: [
       { value: 'Vancouver', aliases: [], rarity: 'common' },
-      { value: 'Edmonton', aliases: [], rarity: 'uncommon' },
-      { value: 'Calgary', aliases: [], rarity: 'rare' },
-      { value: 'Red Deer', aliases: [], rarity: 'rare' },
-      { value: 'Victoria', aliases: [], rarity: 'legendary' },
-      { value: 'Kamloops', aliases: [], rarity: 'legendary' }
+      { value: 'Victoria', aliases: [], rarity: 'uncommon' },
+      { value: 'Kelowna', aliases: [], rarity: 'rare' },
+      { value: 'Kamloops', aliases: [], rarity: 'rare' }
     ],
-    detail: 'British Columbia and Alberta have hosted numerous World Junior championships.'
+    detail: 'Vancouver hosted in 2006 and 2019.'
   },
   {
-    id: 'wjc-35',
-    category: 'World Juniors • Players',
-    prompt: 'Name a Canadian forward who starred at the World Juniors.',
-    answers: [
-      { value: 'Connor McDavid', aliases: ['McDavid'], rarity: 'common' },
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'common' },
-      { value: 'Sidney Crosby', aliases: ['Crosby'], rarity: 'uncommon' },
-      { value: 'Jordan Eberle', aliases: ['Eberle'], rarity: 'rare' },
-      { value: 'Jonathan Toews', aliases: ['Toews'], rarity: 'rare' },
-      { value: 'Dylan Cozens', aliases: ['Cozens'], rarity: 'rare' },
-      { value: 'Shane Wright', aliases: ['Wright'], rarity: 'legendary' }
-    ],
-    detail: 'Canadian forwards have set high scoring marks and delivered big knockout moments.'
-  },
-  {
-    id: 'wjc-36',
-    category: 'World Juniors • Players',
-    prompt: 'Name an American forward who starred at the World Juniors.',
-    answers: [
-      { value: 'Auston Matthews', aliases: ['Matthews'], rarity: 'common' },
-      { value: 'Jack Hughes', aliases: ['Hughes'], rarity: 'uncommon' },
-      { value: 'Trevor Zegras', aliases: ['Zegras'], rarity: 'rare' },
-      { value: 'Cole Caufield', aliases: ['Caufield'], rarity: 'rare' },
-      { value: 'Patrick Kane', aliases: ['Kane'], rarity: 'rare' },
-      { value: 'Ryan Leonard', aliases: ['Leonard'], rarity: 'legendary' },
-      { value: 'Cutter Gauthier', aliases: ['Gauthier'], rarity: 'legendary' }
-    ],
-    detail: 'American forwards have helped drive Team USA’s modern gold-medal runs.'
-  },
-  {
-    id: 'wjc-37',
-    category: 'World Juniors • Tournaments',
-    prompt: 'Name a recent year in which the World Juniors took place.',
-    answers: [
-      { value: '2024', aliases: ['2024 WJC'], rarity: 'uncommon' },
-      { value: '2025', aliases: ['2025 WJC'], rarity: 'uncommon' },
-      { value: '2026', aliases: ['2026 WJC'], rarity: 'common' },
-      { value: '2023', aliases: ['2023 WJC'], rarity: 'rare' },
-      { value: '2022', aliases: ['2022 WJC'], rarity: 'rare' },
-      { value: '2021', aliases: ['2021 WJC'], rarity: 'legendary' }
-    ],
-    detail: 'The World Juniors is held annually around late December and early January.'
-  },
-  {
-    id: 'wjc-38',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that has won World Junior gold in the 2020s.',
-    answers: [
-      { value: 'Canada', aliases: ['Team Canada'], rarity: 'common' },
-      { value: 'United States', aliases: ['USA', 'Team USA'], rarity: 'uncommon' },
-      { value: 'Finland', aliases: ['Team Finland'], rarity: 'legendary' }
-    ],
-    detail: 'Canada and the USA have split several recent titles in the 2020s.'
-  },
-  {
-    id: 'wjc-39',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that has won World Junior gold in the 2010s.',
-    answers: [
-      { value: 'Canada', aliases: ['Team Canada'], rarity: 'common' },
-      { value: 'United States', aliases: ['USA', 'Team USA'], rarity: 'uncommon' },
-      { value: 'Finland', aliases: ['Team Finland'], rarity: 'rare' },
-      { value: 'Sweden', aliases: ['Team Sweden'], rarity: 'rare' },
-      { value: 'Russia', aliases: ['Team Russia'], rarity: 'rare' }
-    ],
-    detail: 'The 2010s saw five different hockey nations capture U20 gold.'
-  },
-  {
-    id: 'wjc-40',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that has won World Junior gold in the 2000s.',
-    answers: [
-      { value: 'Canada', aliases: ['Team Canada'], rarity: 'common' },
-      { value: 'Russia', aliases: ['Team Russia'], rarity: 'uncommon' },
-      { value: 'United States', aliases: ['USA', 'Team USA'], rarity: 'rare' },
-      { value: 'Czechia', aliases: ['Czech Republic'], rarity: 'legendary' }
-    ],
-    detail: 'Canada dominated the mid-2000s with five consecutive titles from 2005 to 2009.'
-  },
-  {
-    id: 'wjc-41',
-    category: 'World Juniors • Host Cities',
+    id: 'wjc-159',
+    category: 'World Juniors',
     prompt: 'Name a Swedish city that has hosted the World Juniors.',
     answers: [
-      { value: 'Gothenburg', aliases: ['Goteborg', 'Göteborg'], rarity: 'common' },
-      { value: 'Malmo', aliases: ['Malmö'], rarity: 'uncommon' },
-      { value: 'Leksand', aliases: [], rarity: 'rare' },
-      { value: 'Mora', aliases: [], rarity: 'rare' }
+      { value: 'Gothenburg', aliases: ['Göteborg'], rarity: 'common' },
+      { value: 'Malmö', aliases: ['Malmo'], rarity: 'uncommon' },
+      { value: 'Leksand', aliases: [], rarity: 'uncommon' },
+      { value: 'Mora', aliases: [], rarity: 'uncommon' },
+      { value: 'Karlstad', aliases: [], rarity: 'rare' },
+      { value: 'Norrköping', aliases: ['Norrkoping'], rarity: 'rare' },
+      { value: 'Gävle', aliases: ['Gavle'], rarity: 'rare' },
+      { value: 'Skellefteå', aliases: ['Skelleftea'], rarity: 'rare' },
+      { value: 'Umeå', aliases: ['Umea'], rarity: 'legendary' }
     ],
-    detail: 'Sweden has hosted the World Juniors multiple times across major cities and classic hockey towns.'
+    detail: 'Leksand and Mora co-hosted the 2007 tournament.'
   },
   {
-    id: 'wjc-42',
-    category: 'World Juniors • Host Cities',
+    id: 'wjc-160',
+    category: 'World Juniors',
     prompt: 'Name a Czech city that has hosted the World Juniors.',
     answers: [
-      { value: 'Ostrava', aliases: [], rarity: 'uncommon' },
-      { value: 'Trinec', aliases: ['Třinec'], rarity: 'rare' },
-      { value: 'Pardubice', aliases: [], rarity: 'rare' },
-      { value: 'Hradec Kralove', aliases: ['Hradec Králové'], rarity: 'legendary' }
+      { value: 'Ostrava', aliases: [], rarity: 'common' },
+      { value: 'Pardubice', aliases: [], rarity: 'uncommon' },
+      { value: 'Liberec', aliases: [], rarity: 'uncommon' },
+      { value: 'Hradec Králové', aliases: ['Hradec Kralove'], rarity: 'rare' },
+      { value: 'Třinec', aliases: ['Trinec'], rarity: 'rare' }
     ],
-    detail: 'Czech cities have co-hosted and staged memorable U20 tournaments.'
+    detail: 'Liberec co-hosted the 2008 tournament with Pardubice.'
   },
   {
-    id: 'wjc-43',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who won World Junior gold with Canada in the 2005–2009 run.',
+    id: 'wjc-161',
+    category: 'World Juniors',
+    prompt: 'Name a Russian or Soviet city that has hosted the World Juniors.',
     answers: [
-      { value: 'Sidney Crosby', aliases: ['Crosby'], rarity: 'common' },
-      { value: 'Jonathan Toews', aliases: ['Toews'], rarity: 'uncommon' },
-      { value: 'Jordan Eberle', aliases: ['Eberle'], rarity: 'uncommon' },
-      { value: 'Carey Price', aliases: ['Price'], rarity: 'rare' },
-      { value: 'P.K. Subban', aliases: ['PK Subban', 'Subban'], rarity: 'rare' }
+      { value: 'Moscow', aliases: [], rarity: 'common' },
+      { value: 'Ufa', aliases: [], rarity: 'uncommon' },
+      { value: 'Leningrad', aliases: ['St. Petersburg', 'Saint Petersburg'], rarity: 'uncommon' },
+      { value: 'Podolsk', aliases: [], rarity: 'rare' }
     ],
-    detail: 'Canada’s five-peat from 2005 to 2009 featured many future NHL stars.'
+    detail: 'Podolsk co-hosted the 2001 tournament with Moscow.'
   },
   {
-    id: 'wjc-44',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who won World Junior gold with the USA in the 2010s.',
+    id: 'wjc-162',
+    category: 'World Juniors',
+    prompt: 'Name a city that has hosted the World Juniors exactly twice.',
     answers: [
-      { value: 'Derek Stepan', aliases: ['Stepan'], rarity: 'rare' },
-      { value: 'John Carlson', aliases: ['Carlson'], rarity: 'rare' },
-      { value: 'Trevor Zegras', aliases: ['Zegras'], rarity: 'uncommon' },
-      { value: 'Spencer Knight', aliases: ['Knight'], rarity: 'rare' },
-      { value: 'Cole Caufield', aliases: ['Caufield'], rarity: 'uncommon' }
-    ],
-    detail: 'Team USA won gold in 2010, 2013, and 2017 during the 2010s.'
-  },
-  {
-    id: 'wjc-45',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who won World Junior gold with the USA in the 2020s.',
-    answers: [
-      { value: 'Trevor Zegras', aliases: ['Zegras'], rarity: 'common' },
-      { value: 'Cole Caufield', aliases: ['Caufield'], rarity: 'uncommon' },
-      { value: 'Spencer Knight', aliases: ['Knight'], rarity: 'uncommon' },
-      { value: 'Ryan Leonard', aliases: ['Leonard'], rarity: 'rare' },
-      { value: 'Cutter Gauthier', aliases: ['Gauthier'], rarity: 'rare' }
-    ],
-    detail: 'The U.S. captured gold in 2021 and 2024 (and defended in 2025) with high-tempo rosters.'
-  },
-  {
-    id: 'wjc-46',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who won World Junior gold with Canada in the 2020s.',
-    answers: [
-      { value: 'Connor McDavid', aliases: ['McDavid'], rarity: 'common' },
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'common' },
-      { value: 'Dylan Cozens', aliases: ['Cozens'], rarity: 'rare' },
-      { value: 'Shane Wright', aliases: ['Wright'], rarity: 'rare' },
-      { value: 'Alexis Lafreniere', aliases: ['Lafreniere', 'Alexis Lafrenière'], rarity: 'rare' }
-    ],
-    detail: 'Canada won gold in 2020, 2022, and 2023 during the 2020s.'
-  },
-  {
-    id: 'wjc-47',
-    category: 'World Juniors • Nations',
-    prompt: 'Name a country that competes in the World Juniors top division from outside North America and Scandinavia.',
-    answers: [
-      { value: 'Czechia', aliases: ['Czech Republic'], rarity: 'common' },
-      { value: 'Slovakia', aliases: [], rarity: 'uncommon' },
-      { value: 'Switzerland', aliases: [], rarity: 'rare' },
-      { value: 'Germany', aliases: [], rarity: 'rare' },
-      { value: 'Latvia', aliases: [], rarity: 'legendary' }
-    ],
-    detail: 'Central and Eastern European programs regularly bring tough competition to the U20 tournament.'
-  },
-  {
-    id: 'wjc-48',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who scored a standout goal at a World Juniors tournament.',
-    answers: [
-      { value: 'Jordan Eberle', aliases: ['Eberle'], rarity: 'uncommon' },
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'common' },
-      { value: 'Trevor Zegras', aliases: ['Zegras'], rarity: 'uncommon' },
-      { value: 'Patrik Laine', aliases: ['Laine'], rarity: 'rare' },
-      { value: 'Peter Forsberg', aliases: ['Forsberg'], rarity: 'rare' }
-    ],
-    detail: 'Highlight-reel finishes and clutch late goals are part of every World Juniors.'
-  },
-  {
-    id: 'wjc-49',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a city in Nova Scotia or New Brunswick that has hosted the World Juniors.',
-    answers: [
+      { value: 'Buffalo', aliases: [], rarity: 'common' },
+      { value: 'Ottawa', aliases: [], rarity: 'common' },
+      { value: 'Vancouver', aliases: [], rarity: 'common' },
       { value: 'Halifax', aliases: [], rarity: 'uncommon' },
-      { value: 'Moncton', aliases: [], rarity: 'uncommon' }
-    ],
-    detail: 'Halifax and Moncton co-hosted the 2023 World Junior Championship in Atlantic Canada.'
-  },
-  {
-    id: 'wjc-50',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that has won a medal at the World Juniors.',
-    answers: [
-      { value: 'Canada', aliases: ['Team Canada'], rarity: 'common' },
-      { value: 'United States', aliases: ['USA', 'Team USA'], rarity: 'common' },
-      { value: 'Sweden', aliases: ['Team Sweden'], rarity: 'uncommon' },
-      { value: 'Finland', aliases: ['Team Finland'], rarity: 'uncommon' },
-      { value: 'Russia', aliases: ['Soviet Union', 'USSR'], rarity: 'uncommon' },
-      { value: 'Czechia', aliases: ['Czech Republic', 'Czechoslovakia'], rarity: 'rare' },
-      { value: 'Slovakia', aliases: [], rarity: 'rare' },
-      { value: 'Switzerland', aliases: [], rarity: 'legendary' },
-      { value: 'Latvia', aliases: [], rarity: 'legendary' }
-    ],
-    detail: 'Medals at the U20 World Championship have been won by a select group of nations.'
-  },
-  {
-    id: 'wjc-51',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who represented Sweden at the World Juniors.',
-    answers: [
-      { value: 'Peter Forsberg', aliases: ['Forsberg'], rarity: 'common' },
-      { value: 'Elias Pettersson', aliases: ['Pettersson'], rarity: 'uncommon' },
-      { value: 'Rasmus Dahlin', aliases: ['Dahlin'], rarity: 'uncommon' },
-      { value: 'Erik Karlsson', aliases: ['Karlsson'], rarity: 'rare' },
-      { value: 'Lucas Raymond', aliases: ['Raymond'], rarity: 'rare' },
-      { value: 'Mika Zibanejad', aliases: ['Zibanejad'], rarity: 'rare' }
-    ],
-    detail: 'Sweden’s U20 national team frequently features top prospects from Sweden and North America.'
-  },
-  {
-    id: 'wjc-52',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who represented Finland at the World Juniors.',
-    answers: [
-      { value: 'Patrik Laine', aliases: ['Laine'], rarity: 'common' },
-      { value: 'Sebastian Aho', aliases: ['Aho'], rarity: 'uncommon' },
-      { value: 'Mikael Granlund', aliases: ['Granlund'], rarity: 'rare' },
-      { value: 'Jesse Puljujarvi', aliases: ['Puljujarvi', 'Jesse Puljujärvi'], rarity: 'rare' },
-      { value: 'Kaapo Kakko', aliases: ['Kakko'], rarity: 'rare' }
-    ],
-    detail: 'Finland has built a strong modern U20 track record with multiple gold medals.'
-  },
-  {
-    id: 'wjc-53',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who represented Canada at the World Juniors.',
-    answers: [
-      { value: 'Connor McDavid', aliases: ['McDavid'], rarity: 'common' },
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'common' },
-      { value: 'Sidney Crosby', aliases: ['Crosby'], rarity: 'uncommon' },
-      { value: 'Jonathan Toews', aliases: ['Toews'], rarity: 'uncommon' },
-      { value: 'Jordan Eberle', aliases: ['Eberle'], rarity: 'rare' },
-      { value: 'Dylan Cozens', aliases: ['Cozens'], rarity: 'rare' },
-      { value: 'Shane Wright', aliases: ['Wright'], rarity: 'legendary' }
-    ],
-    detail: 'Team Canada’s WJC rosters are packed with top junior and draft-eligible talent.'
-  },
-  {
-    id: 'wjc-54',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who represented the United States at the World Juniors.',
-    answers: [
-      { value: 'Auston Matthews', aliases: ['Matthews'], rarity: 'common' },
-      { value: 'Jack Hughes', aliases: ['Hughes'], rarity: 'uncommon' },
-      { value: 'Trevor Zegras', aliases: ['Zegras'], rarity: 'rare' },
-      { value: 'Cole Caufield', aliases: ['Caufield'], rarity: 'rare' },
-      { value: 'Patrick Kane', aliases: ['Kane'], rarity: 'rare' },
-      { value: 'Spencer Knight', aliases: ['Knight'], rarity: 'legendary' },
-      { value: 'Ryan Leonard', aliases: ['Leonard'], rarity: 'legendary' }
-    ],
-    detail: 'USA Hockey has produced numerous standout performers at the World Juniors.'
-  },
-  {
-    id: 'wjc-55',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a city in Saskatchewan or Manitoba/Western region or Ontario that hosted a WJC.',
-    answers: [
-      { value: 'Saskatoon', aliases: [], rarity: 'rare' },
-      { value: 'Toronto', aliases: [], rarity: 'common' },
-      { value: 'Ottawa', aliases: [], rarity: 'uncommon' }
-    ],
-    detail: 'Saskatoon has hosted the World Juniors alongside major cities in Ontario.'
-  },
-  {
-    id: 'wjc-56',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that has won World Junior gold more than once.',
-    answers: [
-      { value: 'Canada', aliases: ['Team Canada'], rarity: 'common' },
-      { value: 'United States', aliases: ['USA', 'Team USA'], rarity: 'uncommon' },
-      { value: 'Russia', aliases: ['Soviet Union', 'USSR'], rarity: 'uncommon' },
-      { value: 'Sweden', aliases: ['Team Sweden'], rarity: 'rare' },
-      { value: 'Finland', aliases: ['Team Finland'], rarity: 'rare' },
-      { value: 'Czechia', aliases: ['Czech Republic', 'Czechoslovakia'], rarity: 'legendary' }
-    ],
-    detail: 'Six hockey nations have captured multiple U20 World Championship gold medals.'
-  },
-  {
-    id: 'wjc-57',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who was named Best Forward or MVP at a World Juniors.',
-    answers: [
-      { value: 'Connor Bedard', aliases: ['Bedard'], rarity: 'common' },
-      { value: 'Trevor Zegras', aliases: ['Zegras'], rarity: 'uncommon' },
-      { value: 'Jesse Puljujarvi', aliases: ['Puljujarvi', 'Jesse Puljujärvi'], rarity: 'rare' },
-      { value: 'Evgeny Kuznetsov', aliases: ['Kuznetsov'], rarity: 'rare' },
-      { value: 'Peter Forsberg', aliases: ['Forsberg'], rarity: 'legendary' }
-    ],
-    detail: 'Top forwards regularly headline the tournament’s individual honors.'
-  },
-  {
-    id: 'wjc-58',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who was named Best Defenseman at a World Juniors.',
-    answers: [
-      { value: 'Rasmus Dahlin', aliases: ['Dahlin'], rarity: 'uncommon' },
-      { value: 'Erik Karlsson', aliases: ['Karlsson'], rarity: 'rare' },
-      { value: 'Ryan Ellis', aliases: ['Ellis'], rarity: 'rare' },
-      { value: 'Simon Nemec', aliases: ['Nemec', 'Šimon Nemec'], rarity: 'legendary' },
-      { value: 'David Jiricek', aliases: ['Jiricek', 'David Jiříček'], rarity: 'legendary' }
-    ],
-    detail: 'Impact defensemen who control pace and special teams earn Best Defenseman honors.'
-  },
-  {
-    id: 'wjc-59',
-    category: 'World Juniors • Players',
-    prompt: 'Name a player who was named Best Goaltender at a World Juniors.',
-    answers: [
-      { value: 'Devon Levi', aliases: ['Levi'], rarity: 'rare' },
-      { value: 'Spencer Knight', aliases: ['Knight'], rarity: 'rare' },
-      { value: 'Carey Price', aliases: ['Price'], rarity: 'rare' },
-      { value: 'Yaroslav Askarov', aliases: ['Askarov'], rarity: 'legendary' },
-      { value: 'Ukko-Pekka Luukkonen', aliases: ['Luukkonen', 'UPL'], rarity: 'legendary' }
-    ],
-    detail: 'Top tournament goaltenders anchor championship and medal runs.'
-  },
-  {
-    id: 'wjc-60',
-    category: 'World Juniors • Host Cities',
-    prompt: 'Name a city outside North America that has hosted the World Juniors.',
-    answers: [
-      { value: 'Gothenburg', aliases: ['Goteborg', 'Göteborg'], rarity: 'common' },
-      { value: 'Helsinki', aliases: [], rarity: 'uncommon' },
+      { value: 'Saskatoon', aliases: [], rarity: 'uncommon' },
+      { value: 'Toronto', aliases: [], rarity: 'uncommon' },
+      { value: 'Pardubice', aliases: [], rarity: 'rare' },
       { value: 'Ostrava', aliases: [], rarity: 'rare' },
-      { value: 'Malmo', aliases: ['Malmö'], rarity: 'rare' },
-      { value: 'Trinec', aliases: ['Třinec'], rarity: 'legendary' },
-      { value: 'Ufa', aliases: [], rarity: 'legendary' }
+      { value: 'Moscow', aliases: [], rarity: 'rare' },
+      { value: 'Füssen', aliases: ['Fussen'], rarity: 'legendary' },
+      { value: 'Hämeenlinna', aliases: ['Hameenlinna'], rarity: 'legendary' }
     ],
-    detail: 'European host cities have regularly staged the U20 World Championship.'
+    detail: 'Buffalo hosted in 2011 and 2018, and Ottawa in 2009 and 2025.'
   },
   {
-    id: 'wjc-61',
-    category: 'World Juniors • History',
-    prompt: 'Name a country that has won silver or bronze at the World Juniors.',
+    id: 'wjc-163',
+    category: 'World Juniors',
+    prompt: 'Name a Canadian city with an NHL team that has hosted the World Juniors.',
     answers: [
-      { value: 'Sweden', aliases: ['Team Sweden'], rarity: 'common' },
-      { value: 'Finland', aliases: ['Team Finland'], rarity: 'uncommon' },
-      { value: 'Czechia', aliases: ['Czech Republic', 'Czechoslovakia'], rarity: 'rare' },
-      { value: 'Slovakia', aliases: [], rarity: 'rare' },
-      { value: 'Switzerland', aliases: [], rarity: 'legendary' },
-      { value: 'Latvia', aliases: [], rarity: 'legendary' }
+      { value: 'Toronto', aliases: [], rarity: 'common' },
+      { value: 'Montreal', aliases: ['Montréal'], rarity: 'common' },
+      { value: 'Vancouver', aliases: [], rarity: 'common' },
+      { value: 'Edmonton', aliases: [], rarity: 'common' },
+      { value: 'Ottawa', aliases: [], rarity: 'uncommon' },
+      { value: 'Calgary', aliases: [], rarity: 'uncommon' },
+      { value: 'Winnipeg', aliases: [], rarity: 'uncommon' }
     ],
-    detail: 'Several nations have reached the podium with silver and bronze medals over the years.'
+    detail: 'Winnipeg hosted the 1999 tournament, won by Russia in overtime over Canada.'
   },
   {
-    id: 'wjc-62',
-    category: 'World Juniors • Iconic Moments',
-    prompt: 'Name a memorable storyline or event from modern World Juniors tournaments.',
+    id: 'wjc-164',
+    category: 'World Juniors',
+    prompt: 'Name a Canadian host city of the World Juniors that does not currently have an NHL team.',
     answers: [
-      { value: '2011 Russia comeback', aliases: ['2011 gold medal game', 'Russia 2011'], rarity: 'rare' },
-      { value: '2019 USA comeback', aliases: ['2019 WJC comeback', 'USA Canada 2019'], rarity: 'rare' },
-      { value: '2022 August WJC', aliases: ['2022 summer tournament', 'Edmonton 2022'], rarity: 'uncommon' },
-      { value: '2021 Edmonton bubble', aliases: ['2021 bubble tournament', '2021 WJC'], rarity: 'legendary' },
-      { value: 'Punch-up in Piestany', aliases: ['Piestany', '1987 brawl'], rarity: 'rare' }
+      { value: 'Halifax', aliases: [], rarity: 'common' },
+      { value: 'Saskatoon', aliases: [], rarity: 'common' },
+      { value: 'Regina', aliases: [], rarity: 'uncommon' },
+      { value: 'Victoria', aliases: [], rarity: 'uncommon' },
+      { value: 'Moncton', aliases: [], rarity: 'uncommon' },
+      { value: 'Red Deer', aliases: [], rarity: 'rare' },
+      { value: 'Hamilton', aliases: [], rarity: 'rare' },
+      { value: 'Kelowna', aliases: [], rarity: 'rare' },
+      { value: 'Kamloops', aliases: [], rarity: 'rare' },
+      { value: 'Sydney', aliases: [], rarity: 'rare' },
+      { value: 'Quebec City', aliases: ['Québec City', 'Quebec'], rarity: 'rare' }
     ],
-    detail: 'Dramatic finishes, comebacks, and unique tournament circumstances make the WJC stand out every winter.'
+    detail: 'Hamilton hosted the 1986 tournament, won by the Soviet Union.'
+  },
+  {
+    id: 'wjc-165',
+    category: 'World Juniors',
+    prompt: 'Name a host city outside North America of a World Junior tournament held in the 1980s.',
+    answers: [
+      { value: 'Helsinki', aliases: [], rarity: 'common' },
+      { value: 'Moscow', aliases: [], rarity: 'uncommon' },
+      { value: 'Leningrad', aliases: ['St. Petersburg', 'Saint Petersburg'], rarity: 'uncommon' },
+      { value: 'Norrköping', aliases: ['Norrkoping'], rarity: 'rare' },
+      { value: 'Füssen', aliases: ['Fussen'], rarity: 'rare' },
+      { value: 'Piešťany', aliases: ['Piestany'], rarity: 'rare' }
+    ],
+    detail: 'Canada and the Soviet Union were both disqualified after a bench-clearing brawl at the 1987 tournament in Piešťany.'
+  },
+  {
+    id: 'wjc-166',
+    category: 'World Juniors',
+    prompt: 'Name a North American host city of the World Juniors in the 1990s.',
+    answers: [
+      { value: 'Saskatoon', aliases: [], rarity: 'common' },
+      { value: 'Boston', aliases: [], rarity: 'common' },
+      { value: 'Winnipeg', aliases: [], rarity: 'uncommon' },
+      { value: 'Red Deer', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Boston hosted the 1996 tournament, won by Canada.'
+  },
+  {
+    id: 'wjc-167',
+    category: 'World Juniors',
+    prompt: 'Name a European host city of the World Juniors in the 1990s.',
+    answers: [
+      { value: 'Helsinki', aliases: [], rarity: 'common' },
+      { value: 'Ostrava', aliases: [], rarity: 'uncommon' },
+      { value: 'Geneva', aliases: ['Genève'], rarity: 'uncommon' },
+      { value: 'Gävle', aliases: ['Gavle'], rarity: 'rare' },
+      { value: 'Füssen', aliases: ['Fussen'], rarity: 'rare' },
+      { value: 'Hämeenlinna', aliases: ['Hameenlinna'], rarity: 'rare' },
+      { value: 'Morges', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'Geneva and Morges co-hosted the 1997 tournament, won by Canada.'
+  },
+  {
+    id: 'wjc-168',
+    category: 'World Juniors',
+    prompt: 'Name a North American host city of the World Juniors between 2000 and 2009.',
+    answers: [
+      { value: 'Vancouver', aliases: [], rarity: 'common' },
+      { value: 'Ottawa', aliases: [], rarity: 'common' },
+      { value: 'Halifax', aliases: [], rarity: 'uncommon' },
+      { value: 'Grand Forks', aliases: [], rarity: 'uncommon' },
+      { value: 'Kelowna', aliases: [], rarity: 'rare' },
+      { value: 'Kamloops', aliases: [], rarity: 'rare' },
+      { value: 'Sydney', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Grand Forks, North Dakota hosted the 2005 tournament, won by Canada.'
+  },
+  {
+    id: 'wjc-169',
+    category: 'World Juniors',
+    prompt: 'Name a Canadian host city of the World Juniors between 2010 and 2019.',
+    answers: [
+      { value: 'Edmonton', aliases: [], rarity: 'common' },
+      { value: 'Toronto', aliases: [], rarity: 'common' },
+      { value: 'Montreal', aliases: ['Montréal'], rarity: 'common' },
+      { value: 'Vancouver', aliases: [], rarity: 'uncommon' },
+      { value: 'Calgary', aliases: [], rarity: 'uncommon' },
+      { value: 'Saskatoon', aliases: [], rarity: 'uncommon' },
+      { value: 'Regina', aliases: [], rarity: 'rare' },
+      { value: 'Victoria', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Toronto and Montreal co-hosted both the 2015 and 2017 tournaments.'
+  },
+  {
+    id: 'wjc-170',
+    category: 'World Juniors',
+    prompt: 'Name a city that hosted a World Junior tournament won by the United States.',
+    answers: [
+      { value: 'Ottawa', aliases: [], rarity: 'common' },
+      { value: 'Montreal', aliases: ['Montréal'], rarity: 'common' },
+      { value: 'Saskatoon', aliases: [], rarity: 'uncommon' },
+      { value: 'Toronto', aliases: [], rarity: 'uncommon' },
+      { value: 'Helsinki', aliases: [], rarity: 'uncommon' },
+      { value: 'Ufa', aliases: [], rarity: 'rare' },
+      { value: 'Regina', aliases: [], rarity: 'rare' },
+      { value: 'Hämeenlinna', aliases: ['Hameenlinna'], rarity: 'rare' }
+    ],
+    detail: 'The U.S. won its 2017 gold in a shootout in Montreal.'
+  },
+  {
+    id: 'wjc-171',
+    category: 'World Juniors',
+    prompt: 'Name a city that hosted a World Junior tournament won by Finland.',
+    answers: [
+      { value: 'Helsinki', aliases: [], rarity: 'common' },
+      { value: 'Vancouver', aliases: [], rarity: 'uncommon' },
+      { value: 'Malmö', aliases: ['Malmo'], rarity: 'uncommon' },
+      { value: 'Victoria', aliases: [], rarity: 'rare' },
+      { value: 'Hämeenlinna', aliases: ['Hameenlinna'], rarity: 'rare' },
+      { value: 'Piešťany', aliases: ['Piestany'], rarity: 'legendary' }
+    ],
+    detail: 'Finland won gold in Vancouver in 2019 with a 3-2 win over the U.S.'
+  },
+  {
+    id: 'wjc-172',
+    category: 'World Juniors',
+    prompt: 'Name a city that hosted a World Junior tournament won by Russia or the CIS.',
+    answers: [
+      { value: 'Buffalo', aliases: [], rarity: 'common' },
+      { value: 'Winnipeg', aliases: [], rarity: 'uncommon' },
+      { value: 'Halifax', aliases: [], rarity: 'uncommon' },
+      { value: 'Pardubice', aliases: [], rarity: 'uncommon' },
+      { value: 'Hradec Králové', aliases: ['Hradec Kralove'], rarity: 'rare' },
+      { value: 'Sydney', aliases: [], rarity: 'rare' },
+      { value: 'Füssen', aliases: ['Fussen'], rarity: 'legendary' }
+    ],
+    detail: 'Russia won its 2011 gold in Buffalo with a 5-3 comeback win over Canada.'
+  },
+  {
+    id: 'wjc-173',
+    category: 'World Juniors',
+    prompt: 'Name a host city outside Canada where Canada won World Junior gold since 1985.',
+    answers: [
+      { value: 'Buffalo', aliases: [], rarity: 'common' },
+      { value: 'Boston', aliases: [], rarity: 'uncommon' },
+      { value: 'Helsinki', aliases: [], rarity: 'uncommon' },
+      { value: 'Ostrava', aliases: [], rarity: 'uncommon' },
+      { value: 'Grand Forks', aliases: [], rarity: 'uncommon' },
+      { value: 'Pardubice', aliases: [], rarity: 'rare' },
+      { value: 'Moscow', aliases: [], rarity: 'rare' },
+      { value: 'Gävle', aliases: ['Gavle'], rarity: 'rare' },
+      { value: 'Geneva', aliases: ['Genève'], rarity: 'rare' },
+      { value: 'Liberec', aliases: [], rarity: 'rare' },
+      { value: 'Třinec', aliases: ['Trinec'], rarity: 'legendary' },
+      { value: 'Morges', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'Canada won gold in Pardubice in 2008 with an overtime win over Sweden.'
+  },
+  {
+    id: 'wjc-174',
+    category: 'World Juniors',
+    prompt: 'Name a country Canada has beaten in a World Junior gold-medal game since 2005.',
+    answers: [
+      { value: 'Russia', aliases: ['RUS'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' }
+    ],
+    detail: 'Canada beat Sweden in the 2008, 2009 and 2018 finals.'
+  },
+  {
+    id: 'wjc-175',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada and Russia met in the World Junior gold-medal game since 1995.',
+    answers: [
+      { value: '2020', aliases: [], rarity: 'common' },
+      { value: '2015', aliases: [], rarity: 'common' },
+      { value: '2011', aliases: [], rarity: 'uncommon' },
+      { value: '2007', aliases: [], rarity: 'uncommon' },
+      { value: '2006', aliases: [], rarity: 'uncommon' },
+      { value: '2005', aliases: [], rarity: 'uncommon' },
+      { value: '2003', aliases: [], rarity: 'uncommon' },
+      { value: '2002', aliases: [], rarity: 'uncommon' },
+      { value: '1999', aliases: [], rarity: 'rare' },
+      { value: '1995', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Canada and Russia met in the final in 2005, 2006 and 2007, with Canada winning each time.'
+  },
+  {
+    id: 'wjc-176',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada and the United States met in the World Junior gold-medal game.',
+    answers: [
+      { value: '2021', aliases: [], rarity: 'common' },
+      { value: '2017', aliases: [], rarity: 'common' },
+      { value: '2010', aliases: [], rarity: 'common' },
+      { value: '2004', aliases: [], rarity: 'uncommon' },
+      { value: '1997', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'The U.S. beat Canada in the 2010 final in overtime on John Carlson\'s goal.'
+  },
+  {
+    id: 'wjc-177',
+    category: 'World Juniors',
+    prompt: 'Name a year Sweden played in the World Junior gold-medal game since 2000.',
+    answers: [
+      { value: '2024', aliases: [], rarity: 'common' },
+      { value: '2018', aliases: [], rarity: 'common' },
+      { value: '2014', aliases: [], rarity: 'uncommon' },
+      { value: '2013', aliases: [], rarity: 'uncommon' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2009', aliases: [], rarity: 'uncommon' },
+      { value: '2008', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Sweden won the 2012 final over Russia in overtime on Mika Zibanejad\'s goal.'
+  },
+  {
+    id: 'wjc-178',
+    category: 'World Juniors',
+    prompt: 'Name a year Finland played in the World Junior gold-medal game since 1990.',
+    answers: [
+      { value: '2025', aliases: [], rarity: 'common' },
+      { value: '2022', aliases: [], rarity: 'common' },
+      { value: '2019', aliases: [], rarity: 'uncommon' },
+      { value: '2016', aliases: [], rarity: 'uncommon' },
+      { value: '2014', aliases: [], rarity: 'uncommon' },
+      { value: '2001', aliases: [], rarity: 'rare' },
+      { value: '1998', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Finland won the final in 2014, 2016 and 2019.'
+  },
+  {
+    id: 'wjc-179',
+    category: 'World Juniors',
+    prompt: 'Name a year the United States played in the World Junior gold-medal game since 1990.',
+    answers: [
+      { value: '2025', aliases: [], rarity: 'common' },
+      { value: '2021', aliases: [], rarity: 'common' },
+      { value: '2019', aliases: [], rarity: 'uncommon' },
+      { value: '2017', aliases: [], rarity: 'uncommon' },
+      { value: '2013', aliases: [], rarity: 'uncommon' },
+      { value: '2010', aliases: [], rarity: 'uncommon' },
+      { value: '2004', aliases: [], rarity: 'rare' },
+      { value: '1997', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'The U.S. has won five finals: 2004, 2010, 2013, 2017 and 2025.'
+  },
+  {
+    id: 'wjc-180',
+    category: 'World Juniors',
+    prompt: 'Name a year Russia played in the World Junior gold-medal game since 2005.',
+    answers: [
+      { value: '2020', aliases: [], rarity: 'common' },
+      { value: '2016', aliases: [], rarity: 'uncommon' },
+      { value: '2015', aliases: [], rarity: 'uncommon' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2011', aliases: [], rarity: 'uncommon' },
+      { value: '2007', aliases: [], rarity: 'uncommon' },
+      { value: '2006', aliases: [], rarity: 'uncommon' },
+      { value: '2005', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Russia won the 2011 final over Canada after trailing 3-0.'
+  },
+  {
+    id: 'wjc-181',
+    category: 'World Juniors',
+    prompt: 'Name a year the Czech Republic played in the World Junior gold-medal game.',
+    answers: [
+      { value: '2024', aliases: [], rarity: 'common' },
+      { value: '2023', aliases: [], rarity: 'common' },
+      { value: '2001', aliases: [], rarity: 'uncommon' },
+      { value: '2000', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'The Czech Republic won the 2000 and 2001 finals.'
+  },
+  {
+    id: 'wjc-182',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada lost the World Junior gold-medal game since 1995.',
+    answers: [
+      { value: '2017', aliases: [], rarity: 'common' },
+      { value: '2011', aliases: [], rarity: 'common' },
+      { value: '2010', aliases: [], rarity: 'common' },
+      { value: '2004', aliases: [], rarity: 'uncommon' },
+      { value: '2003', aliases: [], rarity: 'uncommon' },
+      { value: '2002', aliases: [], rarity: 'uncommon' },
+      { value: '1999', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Canada lost the 2010 final to the U.S. in overtime.'
+  },
+  {
+    id: 'wjc-183',
+    category: 'World Juniors',
+    prompt: 'Name a year Russia lost the World Junior gold-medal game since 2005.',
+    answers: [
+      { value: '2020', aliases: [], rarity: 'common' },
+      { value: '2016', aliases: [], rarity: 'uncommon' },
+      { value: '2015', aliases: [], rarity: 'uncommon' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2007', aliases: [], rarity: 'uncommon' },
+      { value: '2006', aliases: [], rarity: 'uncommon' },
+      { value: '2005', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Russia lost the 2012 final to Sweden in overtime.'
+  },
+  {
+    id: 'wjc-184',
+    category: 'World Juniors',
+    prompt: 'Name a year Sweden lost the World Junior gold-medal game since 2008.',
+    answers: [
+      { value: '2018', aliases: [], rarity: 'common' },
+      { value: '2014', aliases: [], rarity: 'uncommon' },
+      { value: '2013', aliases: [], rarity: 'uncommon' },
+      { value: '2009', aliases: [], rarity: 'uncommon' },
+      { value: '2008', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Sweden lost the 2013 final to the U.S. and the 2014 final to Finland.'
+  },
+  {
+    id: 'wjc-185',
+    category: 'World Juniors',
+    prompt: 'Name a year Canada beat Russia in the World Junior gold-medal game.',
+    answers: [
+      { value: '2020', aliases: [], rarity: 'common' },
+      { value: '2015', aliases: [], rarity: 'common' },
+      { value: '2007', aliases: [], rarity: 'uncommon' },
+      { value: '2006', aliases: [], rarity: 'uncommon' },
+      { value: '2005', aliases: [], rarity: 'uncommon' },
+      { value: '1995', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Canada beat Russia 5-4 in the 2015 final in Toronto.'
+  },
+  {
+    id: 'wjc-186',
+    category: 'World Juniors',
+    prompt: 'Name a year Russia beat Canada in the World Junior gold-medal game.',
+    answers: [
+      { value: '2011', aliases: [], rarity: 'common' },
+      { value: '2003', aliases: [], rarity: 'uncommon' },
+      { value: '2002', aliases: [], rarity: 'uncommon' },
+      { value: '1999', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Russia beat Canada in the 2011 final after trailing 3-0.'
+  },
+  {
+    id: 'wjc-187',
+    category: 'World Juniors',
+    prompt: 'Name a year between 2008 and 2023 in which the World Junior gold-medal game was won on an overtime goal.',
+    answers: [
+      { value: '2023', aliases: [], rarity: 'common' },
+      { value: '2022', aliases: [], rarity: 'common' },
+      { value: '2016', aliases: [], rarity: 'uncommon' },
+      { value: '2014', aliases: [], rarity: 'uncommon' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2010', aliases: [], rarity: 'uncommon' },
+      { value: '2008', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Sweden won the 2012 final 1-0 in overtime over Russia.'
+  },
+  {
+    id: 'wjc-188',
+    category: 'World Juniors',
+    prompt: 'Name a country that has won World Junior gold on home ice.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'rare' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'rare' }
+    ],
+    detail: 'Finland won at home in 1998 and 2016, and the Soviet Union won at home in 1983.'
+  },
+  {
+    id: 'wjc-189',
+    category: 'World Juniors',
+    prompt: 'Name a player who scored an overtime goal to win a World Junior gold-medal game between 2008 and 2016.',
+    answers: [
+      { value: 'Jesse Puljujärvi', aliases: ['Puljujarvi', 'Puljujärvi'], rarity: 'uncommon' },
+      { value: 'Sebastian Aho', aliases: ['Aho'], rarity: 'uncommon' },
+      { value: 'Mika Zibanejad', aliases: ['Zibanejad'], rarity: 'uncommon' },
+      { value: 'John Carlson', aliases: ['Carlson'], rarity: 'uncommon' },
+      { value: 'Matt Halischuk', aliases: ['Halischuk'], rarity: 'rare' }
+    ],
+    detail: 'Sebastian Aho\'s overtime goal gave Finland the 2016 gold over Russia.'
+  },
+  {
+    id: 'wjc-190',
+    category: 'World Juniors',
+    prompt: 'Name a country that has won back-to-back World Junior golds.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' }
+    ],
+    detail: 'The Soviet Union won four straight from 1977 to 1980, and Canada has won five straight twice.'
+  },
+  {
+    id: 'wjc-191',
+    category: 'World Juniors',
+    prompt: 'Name a country that has won a World Junior bronze medal.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'common' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' },
+      { value: 'Slovakia', aliases: ['SVK'], rarity: 'rare' },
+      { value: 'Switzerland', aliases: ['SUI', 'Swiss'], rarity: 'rare' },
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'rare' },
+      { value: 'Czechoslovakia', aliases: ['Czecho-Slovakia'], rarity: 'rare' }
+    ],
+    detail: 'Slovakia won bronze in 1999 and 2015, and Switzerland in 1998 and 2010.'
+  },
+  {
+    id: 'wjc-192',
+    category: 'World Juniors',
+    prompt: 'Name a year since 1995 when the World Junior gold-medal game was played between two European teams.',
+    answers: [
+      { value: '2024', aliases: [], rarity: 'common' },
+      { value: '2016', aliases: [], rarity: 'common' },
+      { value: '2014', aliases: [], rarity: 'uncommon' },
+      { value: '2012', aliases: [], rarity: 'uncommon' },
+      { value: '2001', aliases: [], rarity: 'rare' },
+      { value: '2000', aliases: [], rarity: 'rare' },
+      { value: '1998', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'Finland and Russia met in the 1998 and 2016 finals, both won by Finland.'
+  },
+  {
+    id: 'wjc-193',
+    category: 'World Juniors',
+    prompt: 'Name a year since 2005 when Canada played a European team in the World Junior gold-medal game.',
+    answers: [
+      { value: '2023', aliases: [], rarity: 'common' },
+      { value: '2022', aliases: [], rarity: 'common' },
+      { value: '2020', aliases: [], rarity: 'common' },
+      { value: '2018', aliases: [], rarity: 'uncommon' },
+      { value: '2015', aliases: [], rarity: 'uncommon' },
+      { value: '2011', aliases: [], rarity: 'uncommon' },
+      { value: '2009', aliases: [], rarity: 'uncommon' },
+      { value: '2008', aliases: [], rarity: 'uncommon' },
+      { value: '2007', aliases: [], rarity: 'uncommon' },
+      { value: '2006', aliases: [], rarity: 'uncommon' },
+      { value: '2005', aliases: [], rarity: 'uncommon' }
+    ],
+    detail: 'Canada won the 2022 final in August over Finland in overtime in Edmonton.'
+  },
+  {
+    id: 'wjc-194',
+    category: 'World Juniors',
+    prompt: 'Name a European country where Canada has won World Junior gold.',
+    answers: [
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' },
+      { value: 'Switzerland', aliases: ['SUI', 'Swiss'], rarity: 'rare' },
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'legendary' }
+    ],
+    detail: 'Canada won gold in Sweden in 1993 and in the Czech Republic in 1994, 2008 and 2020.'
+  },
+  {
+    id: 'wjc-195',
+    category: 'World Juniors',
+    prompt: 'Name a country that has won a World Junior medal on home ice.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'rare' },
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'rare' }
+    ],
+    detail: 'Russia won bronze at home in 2001 and 2013, and the U.S. won bronze at home in Buffalo in 2018.'
+  },
+  {
+    id: 'wjc-196',
+    category: 'World Juniors',
+    prompt: 'Name a country that has lost a World Junior gold-medal game since 2000.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'common' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'common' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'uncommon' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' }
+    ],
+    detail: 'Czechia lost the 2023 final to Canada in overtime.'
+  },
+  {
+    id: 'wjc-197',
+    category: 'World Juniors',
+    prompt: 'Name a country that has hosted the World Juniors without ever winning gold on home ice.',
+    answers: [
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'common' },
+      { value: 'Czech Republic', aliases: ['Czechia', 'CZE'], rarity: 'uncommon' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' },
+      { value: 'Switzerland', aliases: ['SUI', 'Swiss'], rarity: 'rare' },
+      { value: 'Germany', aliases: ['GER'], rarity: 'rare' }
+    ],
+    detail: 'The U.S. has hosted several times, including 2011 and 2018, without winning gold at home.'
+  },
+  {
+    id: 'wjc-198',
+    category: 'World Juniors',
+    prompt: 'Name a country that has won World Junior gold at a tournament held in North America.',
+    answers: [
+      { value: 'Canada', aliases: ['CAN'], rarity: 'common' },
+      { value: 'United States', aliases: ['USA', 'US', 'America'], rarity: 'common' },
+      { value: 'Russia', aliases: ['RUS'], rarity: 'uncommon' },
+      { value: 'Finland', aliases: ['FIN'], rarity: 'uncommon' },
+      { value: 'Sweden', aliases: ['SWE'], rarity: 'uncommon' },
+      { value: 'Soviet Union', aliases: ['USSR', 'Soviets', 'CCCP'], rarity: 'rare' }
+    ],
+    detail: 'Sweden won gold in North America in 2012 in Calgary and Edmonton.'
+  },
+  {
+    id: 'wjc-199',
+    category: 'World Juniors',
+    prompt: 'Name a year the Czechoslovakia or Czech Republic team won World Junior silver.',
+    answers: [
+      { value: '2024', aliases: [], rarity: 'common' },
+      { value: '2023', aliases: [], rarity: 'common' },
+      { value: '1987', aliases: [], rarity: 'rare' },
+      { value: '1985', aliases: [], rarity: 'rare' },
+      { value: '1983', aliases: [], rarity: 'rare' },
+      { value: '1982', aliases: [], rarity: 'rare' },
+      { value: '1979', aliases: [], rarity: 'legendary' }
+    ],
+    detail: 'The Czech Republic lost both the 2023 and 2024 finals.'
+  },
+  {
+    id: 'wjc-200',
+    category: 'World Juniors',
+    prompt: 'Name a year since 1990 in which a team from the former Soviet Union won World Junior gold.',
+    answers: [
+      { value: '2011', aliases: [], rarity: 'common' },
+      { value: '2003', aliases: [], rarity: 'uncommon' },
+      { value: '2002', aliases: [], rarity: 'uncommon' },
+      { value: '1999', aliases: [], rarity: 'uncommon' },
+      { value: '1992', aliases: [], rarity: 'rare' }
+    ],
+    detail: 'The CIS won the 1992 gold in Füssen, Germany.'
   }
 ];
+
