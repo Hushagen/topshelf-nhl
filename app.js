@@ -12,7 +12,7 @@ import { GAME_CONFIG } from './config.js';
 import { ALL_QUESTIONS } from './questions.js';
 import { WJC_QUESTIONS } from './wjc-questions.js';
 
-// Set to false before release so Daily Challenge is strictly 1 shift per day
+// Set to false before release so Daily Challenge is strictly 1 shift per day without Unlimited Pass
 const DEV_ALLOW_REPLAY = true;
 
 const STORAGE_KEYS = {
@@ -110,6 +110,7 @@ class TopShelfApp {
     this.pendingSuggestion = null;
     this.latestSnapshot = null;
     this.shareResetTimeout = null;
+    this.usedPracticeIds = new Set();
 
     this.dailyHistory = loadJson(STORAGE_KEYS.dailyHistory, {});
     this.streak = Number(loadJson(STORAGE_KEYS.streak, 0)) || 0;
@@ -169,6 +170,29 @@ class TopShelfApp {
     return (Array.isArray(sourceList) ? sourceList : [])
       .map((q) => normalizeQuestion(q, q?.category || (GAME_CONFIG?.WJC_MODE ? 'World Juniors' : 'Hockey')))
       .filter(Boolean);
+  }
+
+  _startPracticeShift() {
+    this.practiceCount += 1;
+    saveJson(STORAGE_KEYS.practiceCount, this.practiceCount);
+
+    if (this.usedPracticeIds.size >= Math.max(12, this.engine.allQuestions.length - 12)) {
+      this.usedPracticeIds.clear();
+    }
+
+    this._closeBoxScore();
+    this._clearDidYouMean();
+    this.animator.resetIdle();
+    this._clearOutcomePanel();
+
+    this.engine.startShift('practice', this.practiceCount, this.usedPracticeIds);
+    (this.engine.roundQuestions || []).forEach((q) => {
+      if (q?.id) this.usedPracticeIds.add(q.id);
+    });
+
+    this._startClockLoop();
+    this._renderAll();
+    this._setStatus('New shift ready — press Start.');
   }
 
   _bindEvents() {
@@ -238,16 +262,7 @@ class TopShelfApp {
 
     this.dom.passBtn?.addEventListener('click', () => {
       if (this._canReplayNow()) {
-        this.practiceCount += 1;
-        saveJson(STORAGE_KEYS.practiceCount, this.practiceCount);
-        this._closeBoxScore();
-        this._clearDidYouMean();
-        this.animator.resetIdle();
-        this._clearOutcomePanel();
-        this.engine.startShift('practice', this.practiceCount);
-        this._startClockLoop();
-        this._renderAll();
-        this._setStatus(DEV_ALLOW_REPLAY ? 'Dev test shift started — press Start.' : 'Unlimited Pass active — press Start.');
+        this._startPracticeShift();
       } else {
         this._setStatus(
           '1 Daily shift per day. Unlimited Pass (extra shifts & more questions) coming soon!'
@@ -326,16 +341,7 @@ class TopShelfApp {
       return;
     }
 
-    this.practiceCount += 1;
-    saveJson(STORAGE_KEYS.practiceCount, this.practiceCount);
-    this._closeBoxScore();
-    this._clearDidYouMean();
-    this.animator.resetIdle();
-    this._clearOutcomePanel();
-    this.engine.startShift('practice', this.practiceCount);
-    this._startClockLoop();
-    this._renderAll();
-    this._setStatus('New shift ready — press Start.');
+    this._startPracticeShift();
   }
 
   _handleGuessSubmit() {
