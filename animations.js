@@ -1,9 +1,59 @@
 import { GAME_CONFIG } from './config.js';
 
+const JERSEY_PALETTE = {
+  crimson: { primary: '#dc2626', trim: '#ffffff' },
+  navy: { primary: '#0f2952', trim: '#38bdf8' },
+  royal: { primary: '#2563eb', trim: '#f8fafc' },
+  forest: { primary: '#15803d', trim: '#fef08a' },
+  gold: { primary: '#d97706', trim: '#0f172a' },
+  white: { primary: '#f8fafc', trim: '#0284c7' }
+};
+
+const HELMET_PALETTE = {
+  white: '#ffffff',
+  black: '#1e293b',
+  navy: '#0f2952',
+  red: '#dc2626',
+  gold: '#facc15',
+  sky: '#38bdf8'
+};
+
+export const DEFAULT_PLAYER_GEAR = {
+  username: 'Player',
+  jerseyColor: 'crimson',
+  helmetColor: 'white',
+  shieldType: 'visor'
+};
+
+export function drawSkaterGearPreview(canvas, gear) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#cfe6f7';
+  ctx.fillRect(0, 0, w, h);
+
+  const animator = new ArenaAnimator(null);
+  animator._drawCustomSkater(
+    ctx,
+    w * 0.46,
+    h * 0.56,
+    1,
+    2.2,
+    gear || DEFAULT_PLAYER_GEAR,
+    w * 0.85,
+    h * 0.15
+  );
+  animator._drawPuck(ctx, w * 0.68, h * 0.64, 1.5);
+}
+
 export class ArenaAnimator {
-  constructor(canvas) {
+  constructor(canvas, playerGear = DEFAULT_PLAYER_GEAR) {
     this.canvas = canvas;
     this.ctx = canvas ? canvas.getContext('2d') : null;
+    this.playerGear = { ...DEFAULT_PLAYER_GEAR, ...(playerGear || {}) };
     this.rafId = null;
     this.lastTime = performance.now();
 
@@ -19,9 +69,15 @@ export class ArenaAnimator {
       bottlePopped: false
     };
 
-    this._bindEvents();
-    this.resize();
-    this._loop(performance.now());
+    if (this.canvas && this.ctx) {
+      this._bindEvents();
+      this.resize();
+      this._loop(performance.now());
+    }
+  }
+
+  setPlayerGear(gear) {
+    this.playerGear = { ...DEFAULT_PLAYER_GEAR, ...(gear || {}) };
   }
 
   _isChristmas() {
@@ -364,7 +420,6 @@ export class ArenaAnimator {
     ctx.translate(shakeX, shakeY);
     ctx.clearRect(-10, -10, w + 20, h + 20);
 
-    // Lys isflate i både vanlig modus og julemodus
     const iceGrad = ctx.createLinearGradient(0, 0, 0, h);
     if (isXmas) {
       iceGrad.addColorStop(0, '#e9f4fc');
@@ -378,7 +433,6 @@ export class ArenaAnimator {
     ctx.fillStyle = iceGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtile ismaskin-striper
     const stripeCount = 8;
     const stripeW = w / stripeCount;
     ctx.fillStyle = isXmas ? 'rgba(255, 255, 255, 0.45)' : 'rgba(255, 255, 255, 0.28)';
@@ -395,7 +449,6 @@ export class ArenaAnimator {
 
     this._drawBoardsAndCorners(ctx, w, h, boardLeft, boardRight, boardTop, cornerR, unit, isXmas);
 
-    // Mållinje
     ctx.strokeStyle = 'rgba(220, 38, 38, 0.85)';
     ctx.lineWidth = Math.max(1.8, 2.2 * unit);
     ctx.beginPath();
@@ -403,7 +456,6 @@ export class ArenaAnimator {
     ctx.lineTo(boardRight - 2, toY(54));
     ctx.stroke();
 
-    // Dropp-sirkler i angrepssonen
     const circleY = toY(114);
     const circleR = 34 * unit;
     [toX(88), toX(312)].forEach((cx) => {
@@ -419,12 +471,10 @@ export class ArenaAnimator {
       ctx.fill();
     });
 
-    // Blålinje (skiller angrepssone og midtsone)
     const blueLineY = toY(182);
     ctx.fillStyle = '#0284c7';
     ctx.fillRect(boardLeft + 2, blueLineY, boardRight - boardLeft - 4, Math.max(2.8, 3.8 * unit));
 
-    // Midtsone: Rød senterlinje + øvre del av midtsirkelen og senter-droppunkt
     const centerLineY = toY(232);
     ctx.save();
     ctx.strokeStyle = 'rgba(220, 38, 38, 0.84)';
@@ -455,7 +505,6 @@ export class ArenaAnimator {
     ctx.fill();
     ctx.restore();
 
-    // Målgården (crease)
     ctx.fillStyle = 'rgba(56, 189, 248, 0.34)';
     ctx.strokeStyle = 'rgba(2, 132, 199, 0.9)';
     ctx.lineWidth = Math.max(1.5, 1.8 * unit);
@@ -557,7 +606,6 @@ export class ArenaAnimator {
     ctx.arc(lampX, lampY, 4.2 * unit, 0, Math.PI * 2);
     ctx.fill();
 
-    // Pucken er plassert innenfor blålinja i angrepssonen (y = 166)
     let puckX = 200;
     let puckY = 166;
     let trailFrom = null;
@@ -571,15 +619,24 @@ export class ArenaAnimator {
     let gloveY = -2;
     let gloveScale = 1;
 
+    // Posisjon til din egen spiller ved pucken
+    let mySkaterX = 200 + Math.sin(elapsedSec * 2.2) * 18;
+    let mySkaterY = 172;
+
     if (phase === 'idle') {
-      puckX = 200 + Math.sin(elapsedSec * 2.2) * 18;
-      puckY = 166;
+      const sway = Math.sin(elapsedSec * 2.2) * 18;
+      mySkaterX = 200 + sway;
+      mySkaterY = 172;
+      puckX = mySkaterX;
+      puckY = 165;
     } else if (phase === 'save' || phase === 'expired') {
       const tShot = Math.max(0, Math.min(1, (p - 0.1) / 0.36));
       const ease = this._easeOutCubic(tShot);
+      mySkaterX = 200;
+      mySkaterY = 172;
       puckX = this._lerp(200, 185, ease);
-      puckY = this._lerp(166, 57, ease);
-      trailFrom = { x: 200, y: 166 };
+      puckY = this._lerp(165, 57, ease);
+      trailFrom = { x: 200, y: 165 };
       trailColor = '#EF4444';
       trailWidth = 2.8;
       trailOpacity = tShot < 1 ? 0.65 : 0;
@@ -593,6 +650,8 @@ export class ArenaAnimator {
     } else if (phase === 'common') {
       const tShot = Math.max(0, Math.min(1, (p - 0.12) / 0.44));
       const ease = this._easeInOutQuad(tShot);
+      mySkaterX = 205;
+      mySkaterY = 172;
       puckX = this._lerp(205, 217, ease);
       puckY = this._lerp(165, 46, ease);
       trailFrom = { x: 205, y: 165 };
@@ -605,6 +664,8 @@ export class ArenaAnimator {
     } else if (phase === 'uncommon') {
       const tShot = Math.max(0, Math.min(1, (p - 0.12) / 0.34));
       const ease = this._easeOutCubic(tShot);
+      mySkaterX = 132;
+      mySkaterY = 174;
       puckX = this._lerp(132, 184, ease);
       puckY = this._lerp(168, 43, ease);
       trailFrom = { x: 132, y: 168 };
@@ -617,6 +678,8 @@ export class ArenaAnimator {
     } else if (phase === 'rare') {
       const tShot = Math.max(0, Math.min(1, (p - 0.12) / 0.28));
       const ease = this._easeOutCubic(tShot);
+      mySkaterX = 282;
+      mySkaterY = 171;
       puckX = this._lerp(282, 181, ease);
       puckY = this._lerp(164, 38, ease);
       trailFrom = { x: 282, y: 164 };
@@ -627,19 +690,25 @@ export class ArenaAnimator {
       const gT = Math.max(0, Math.min(1, (p - 0.22) / 0.25));
       goalieX = this._lerp(200, 187, this._easeOutCubic(gT));
     } else if (phase === 'legendary') {
+      // Din egen spiller starter ved pucken (200, 165) og går inn i slottet mot målet,
+      // mens 2 medspillere støtter på høyre (296, 114) og venstre (104, 112).
       if (p < 0.14) {
         const t = p / 0.14;
+        mySkaterX = this._lerp(200, 218, t);
+        mySkaterY = this._lerp(165, 134, t);
         puckX = this._lerp(200, 296, t);
-        puckY = this._lerp(162, 114, t);
-        trailFrom = { x: 200, y: 162 };
+        puckY = this._lerp(165, 114, t);
+        trailFrom = { x: 200, y: 165 };
         trailColor = '#dc2626';
         trailWidth = 2.8;
         trailOpacity = 0.75;
         goalieX = this._lerp(200, 210, t);
       } else if (p < 0.28) {
         const t = (p - 0.14) / 0.14;
+        mySkaterX = this._lerp(218, 200, t);
+        mySkaterY = this._lerp(134, 152, t);
         puckX = this._lerp(296, 200, t);
-        puckY = this._lerp(114, 150, t);
+        puckY = this._lerp(114, 146, t);
         trailFrom = { x: 296, y: 114 };
         trailColor = '#dc2626';
         trailWidth = 2.8;
@@ -647,15 +716,19 @@ export class ArenaAnimator {
         goalieX = this._lerp(210, 202, t);
       } else if (p < 0.42) {
         const t = (p - 0.28) / 0.14;
+        mySkaterX = this._lerp(200, 192, t);
+        mySkaterY = this._lerp(152, 144, t);
         puckX = this._lerp(200, 104, t);
-        puckY = this._lerp(150, 112, t);
-        trailFrom = { x: 200, y: 150 };
+        puckY = this._lerp(146, 112, t);
+        trailFrom = { x: 200, y: 146 };
         trailColor = '#dc2626';
         trailWidth = 3;
         trailOpacity = 0.8;
         goalieX = this._lerp(202, 184, this._easeOutCubic(t));
       } else if (p < 0.56) {
         const t = (p - 0.42) / 0.14;
+        mySkaterX = this._lerp(192, 206, this._easeInOutQuad(t));
+        mySkaterY = this._lerp(144, 138, this._easeInOutQuad(t));
         puckX = this._lerp(104, 296, this._easeInOutQuad(t));
         puckY = this._lerp(112, 114, this._easeInOutQuad(t));
         trailFrom = { x: 104, y: 112 };
@@ -666,6 +739,8 @@ export class ArenaAnimator {
       } else {
         const tShot = Math.min(1, (p - 0.56) / 0.14);
         const ease = this._easeOutCubic(tShot);
+        mySkaterX = 206;
+        mySkaterY = 138;
         puckX = this._lerp(296, 216, ease);
         puckY = this._lerp(114, 40, ease);
         trailFrom = { x: 296, y: 114 };
@@ -691,13 +766,25 @@ export class ArenaAnimator {
       );
     }
 
-    const jerseyRed = '#dc2626';
-    const jerseyWhite = '#ffffff';
+    // Ved Krillion: 2 medspillere på sidene + din egen spiller som beveger seg/avslutter
+    const matePrimary = '#1e293b';
+    const mateTrim = '#94a3b8';
     if (phase === 'legendary' && p >= 0.02) {
-      this._drawSkater(ctx, toX(200), toY(162), 0.95, unit, jerseyRed, jerseyWhite, toX(puckX), toY(puckY));
-      this._drawSkater(ctx, toX(296), toY(114), 0.95, unit, jerseyRed, jerseyWhite, toX(puckX), toY(puckY));
-      this._drawSkater(ctx, toX(104), toY(112), 0.95, unit, jerseyRed, jerseyWhite, toX(puckX), toY(puckY));
+      this._drawTeammateSkater(ctx, toX(296), toY(114), 0.92, unit, matePrimary, mateTrim, toX(puckX), toY(puckY));
+      this._drawTeammateSkater(ctx, toX(104), toY(112), 0.92, unit, matePrimary, mateTrim, toX(puckX), toY(puckY));
     }
+
+    // Din egen spiller er alltid ved pucken i angrepssonen
+    this._drawCustomSkater(
+      ctx,
+      toX(mySkaterX),
+      toY(mySkaterY),
+      1,
+      unit,
+      this.playerGear,
+      toX(puckX),
+      toY(puckY)
+    );
 
     this._drawGoalie(ctx, toX(goalieX), toY(goalieY), gloveX * sx, gloveY * sy, gloveScale, unit);
 
@@ -813,16 +900,22 @@ export class ArenaAnimator {
     ctx.restore();
   }
 
-  _drawSkater(ctx, x, y, alpha, s, primaryColor, secondaryColor, targetX, targetY) {
+  _drawCustomSkater(ctx, x, y, alpha, s, gear, targetX, targetY) {
+    const g = { ...DEFAULT_PLAYER_GEAR, ...(gear || {}) };
+    const jersey = JERSEY_PALETTE[g.jerseyColor] || JERSEY_PALETTE.crimson;
+    const helmetColor = HELMET_PALETTE[g.helmetColor] || HELMET_PALETTE.white;
+
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(x, y);
 
+    // Skygge på isen
     ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
     ctx.beginPath();
-    ctx.ellipse(0, 6.5 * s, 11 * s, 4 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 6.5 * s, 11.5 * s, 4.2 * s, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    // Kølle rettet mot puck / mål
     const angle = Math.atan2((targetY - y) || -1, (targetX - x) || 0.001);
     ctx.save();
     ctx.rotate(angle);
@@ -831,29 +924,102 @@ export class ArenaAnimator {
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(4 * s, 2 * s);
-    ctx.lineTo(15 * s, 4 * s);
+    ctx.lineTo(15 * s, 3.5 * s);
     ctx.stroke();
 
-    ctx.strokeStyle = primaryColor;
-    ctx.lineWidth = 2.6 * s;
+    ctx.strokeStyle = jersey.primary;
+    ctx.lineWidth = 2.8 * s;
     ctx.beginPath();
-    ctx.moveTo(15 * s, 4 * s);
-    ctx.lineTo(18 * s, 1 * s);
+    ctx.moveTo(15 * s, 3.5 * s);
+    ctx.lineTo(18.5 * s, 0.5 * s);
+    ctx.stroke();
+    ctx.restore();
+
+    // Skuldre / drakt
+    ctx.fillStyle = jersey.primary;
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1.6 * s;
+    this._roundRectPath(ctx, -10.5 * s, -4.5 * s, 21 * s, 9 * s, 4.5 * s);
+    ctx.fill();
+    ctx.stroke();
+
+    // Draktstripe
+    ctx.strokeStyle = jersey.trim;
+    ctx.lineWidth = 1.4 * s;
+    ctx.beginPath();
+    ctx.moveTo(-7.5 * s, 0);
+    ctx.lineTo(7.5 * s, 0);
+    ctx.stroke();
+
+    // Hjelm
+    ctx.fillStyle = helmetColor;
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1.5 * s;
+    ctx.beginPath();
+    ctx.arc(0, -1.5 * s, 5 * s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Visir eller gitter foran hjelmen
+    if (g.shieldType === 'visor') {
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.72)';
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 1 * s;
+      this._roundRectPath(ctx, -3.4 * s, -4.2 * s, 6.8 * s, 2.6 * s, 1.2 * s);
+      ctx.fill();
+      ctx.stroke();
+    } else if (g.shieldType === 'cage') {
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1 * s;
+      ctx.beginPath();
+      ctx.moveTo(-3 * s, -3.5 * s);
+      ctx.lineTo(3 * s, -3.5 * s);
+      ctx.moveTo(-2.5 * s, -2 * s);
+      ctx.lineTo(2.5 * s, -2 * s);
+      ctx.moveTo(-1 * s, -4.2 * s);
+      ctx.lineTo(-1 * s, -1.5 * s);
+      ctx.moveTo(1 * s, -4.2 * s);
+      ctx.lineTo(1 * s, -1.5 * s);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  _drawTeammateSkater(ctx, x, y, alpha, s, primaryColor, secondaryColor, targetX, targetY) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
+    ctx.beginPath();
+    ctx.ellipse(0, 6.5 * s, 10.5 * s, 3.8 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const angle = Math.atan2((targetY - y) || -1, (targetX - x) || 0.001);
+    ctx.save();
+    ctx.rotate(angle);
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 2 * s;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(4 * s, 2 * s);
+    ctx.lineTo(14 * s, 3.5 * s);
     ctx.stroke();
     ctx.restore();
 
     ctx.fillStyle = primaryColor;
     ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 1.6 * s;
-    this._roundRectPath(ctx, -10 * s, -4.5 * s, 20 * s, 9 * s, 4.5 * s);
+    ctx.lineWidth = 1.5 * s;
+    this._roundRectPath(ctx, -9.5 * s, -4 * s, 19 * s, 8.5 * s, 4.2 * s);
     ctx.fill();
     ctx.stroke();
 
     ctx.fillStyle = secondaryColor;
     ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 1.4 * s;
+    ctx.lineWidth = 1.3 * s;
     ctx.beginPath();
-    ctx.arc(0, -1.5 * s, 4.8 * s, 0, Math.PI * 2);
+    ctx.arc(0, -1.5 * s, 4.5 * s, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
