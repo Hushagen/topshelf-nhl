@@ -24,7 +24,9 @@ const STORAGE_KEYS = {
   streak: 'top_shelf_nhl_streak_v1',
   hasPass: 'top_shelf_nhl_pass_v1',
   practiceCount: 'top_shelf_nhl_practice_count_v1',
-  playerGear: 'top_shelf_nhl_player_gear_v1'
+  playerGear: 'top_shelf_nhl_player_gear_v1',
+  groups: 'top_shelf_nhl_groups_v1',
+  activeGroupId: 'top_shelf_nhl_active_group_v1'
 };
 
 function isScoringOutcome(outcome) {
@@ -62,11 +64,21 @@ function formatDateLabel(dateKey) {
   return `${months[monthIdx]} ${day}`;
 }
 
+function makeGroupCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  for (let i = 0; i < 6; i++) {
+    out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
+}
+
 class TopShelfApp {
   constructor() {
     this.dom = {
       dateLabel: document.getElementById('date-label'),
       playerNamePill: document.getElementById('player-name-pill'),
+      groupsBtn: document.getElementById('groups-btn'),
       playerBtn: document.getElementById('player-btn'),
       streakValue: document.getElementById('streak-value'),
       passBtn: document.getElementById('pass-btn'),
@@ -95,6 +107,25 @@ class TopShelfApp {
       outcomeDetail: document.getElementById('outcome-detail'),
       acceptedList: document.getElementById('accepted-list'),
       nextRoundBtn: document.getElementById('next-round-btn'),
+      groupsModalBackdrop: document.getElementById('groups-modal-backdrop'),
+      closeGroupsBtn: document.getElementById('close-groups-btn'),
+      tabLeaderboardBtn: document.getElementById('tab-leaderboard-btn'),
+      tabCreateBtn: document.getElementById('tab-create-btn'),
+      tabJoinBtn: document.getElementById('tab-join-btn'),
+      groupViewLeaderboard: document.getElementById('group-view-leaderboard'),
+      groupViewCreate: document.getElementById('group-view-create'),
+      groupViewJoin: document.getElementById('group-view-join'),
+      activeGroupSelect: document.getElementById('active-group-select'),
+      copyInviteBtn: document.getElementById('copy-invite-btn'),
+      groupInviteMeta: document.getElementById('group-invite-meta'),
+      groupLeaderboardList: document.getElementById('group-leaderboard-list'),
+      groupNicknameInput: document.getElementById('group-nickname-input'),
+      groupNameInput: document.getElementById('group-name-input'),
+      createGroupBtn: document.getElementById('create-group-btn'),
+      joinNicknameInput: document.getElementById('join-nickname-input'),
+      joinCodeInput: document.getElementById('join-code-input'),
+      joinGroupBtn: document.getElementById('join-group-btn'),
+      groupFeedback: document.getElementById('group-feedback'),
       playerModalBackdrop: document.getElementById('player-modal-backdrop'),
       closePlayerBtn: document.getElementById('close-player-btn'),
       gearPreviewCanvas: document.getElementById('gear-preview-canvas'),
@@ -136,6 +167,9 @@ class TopShelfApp {
     this.hasPass = Boolean(loadJson(STORAGE_KEYS.hasPass, false));
     this.practiceCount = Number(loadJson(STORAGE_KEYS.practiceCount, 0)) || 0;
 
+    this.groups = loadJson(STORAGE_KEYS.groups, []);
+    this.activeGroupId = loadJson(STORAGE_KEYS.activeGroupId, null);
+
     this.engine = new TopShelfEngine([], {
       totalRounds: TOTAL_ROUNDS,
       shotClockSeconds: SHOT_CLOCK_SECONDS
@@ -147,12 +181,264 @@ class TopShelfApp {
     this._bindEvents();
   }
 
+  _getTodayModeKey() {
+    const modeSuffix = GAME_CONFIG?.WJC_MODE ? '-wjc' : '';
+    return `${getTodayKey()}${modeSuffix}`;
+  }
+
+  _getCurrentUserScoreForToday() {
+    const entry = this.dailyHistory[this._getTodayModeKey()];
+    if (entry && typeof entry.score === 'number') {
+      return {
+        score: entry.score,
+        scoredCount: Array.isArray(entry.results)
+          ? entry.results.filter((r) => isScoringOutcome(r.outcome)).length
+          : 0
+      };
+    }
+    return { score: 0, scoredCount: 0 };
+  }
+
+  _syncUserScoreToGroups() {
+    const cleanName = String(this.playerGear?.username || 'Player').trim() || 'Player';
+    const todayStats = this._getCurrentUserScoreForToday();
+    const todayKey = this._getTodayModeKey();
+
+    let changed = false;
+    for (const grp of this.groups) {
+      if (!Array.isArray(grp.members)) grp.members = [];
+      let me = grp.members.find((m) => m.isSelf);
+      if (!me) {
+        me = { id: 'self', isSelf: true, name: cleanName, score: 0, scoredCount: 0, dateKey: todayKey };
+        grp.members.push(me);
+        changed = true;
+      }
+      if (me.name !== cleanName || me.score !== todayStats.score || me.scoredCount !== todayStats.scoredCount || me.dateKey !== todayKey) {
+        me.name = cleanName;
+        me.score = todayStats.score;
+        me.scoredCount = todayStats.scoredCount;
+        me.dateKey = todayKey;
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      saveJson(STORAGE_KEYS.groups, this.groups);
+    }
+  }
+
+  _buildInviteLink(group) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('group', group.code);
+    url.searchParams.set('gname', group.name);
+    return url.toString();
+  }
+
+  _extractInviteCode(rawInput) {
+    const trimmed = String(rawInput || '').trim();
+    if (!trimmed) return { code: '', name: '' };
+
+    try {
+      const parsed = new URL(trimmed);
+      const qCode = parsed.searchParams.get('group');
+      const qName = parsed.searchParams.get('gname');
+      if (qCode) {
+        return {
+          code: qCode.trim().toUpperCase(),
+          name: (qName || '').trim()
+        };
+      }
+    } catch {
+      // Ikke en full URL – behandle som kode
+    }
+
+    return {
+      code: trimmed.toUpperCase(),
+      name: ''
+    };
+  }
+
+  _createGroup(groupNameRaw, nicknameRaw) {
+    const nickname = String(nicknameRaw || this.playerGear.username || 'Player').trim() || 'Player';
+    const groupName = String(groupNameRaw || '').trim() || `${nickname}'s Crew`;
+    const code = makeGroupCode();
+    const todayStats = this._getCurrentUserScoreForToday();
+
+    this.playerGear = { ...this.playerGear, username: nickname };
+    saveJson(STORAGE_KEYS.playerGear, this.playerGear);
+    this._syncPlayerDisplay();
+
+    const newGroup = {
+      id: `${code}-${Date.now()}`,
+      code,
+      name: groupName,
+      createdAt: getTodayKey(),
+      members: [
+        {
+          id: 'self',
+          isSelf: true,
+          name: nickname,
+          score: todayStats.score,
+          scoredCount: todayStats.scoredCount,
+          dateKey: this._getTodayModeKey()
+        }
+      ]
+    };
+
+    this.groups.unshift(newGroup);
+    this.activeGroupId = newGroup.id;
+    saveJson(STORAGE_KEYS.groups, this.groups);
+    saveJson(STORAGE_KEYS.activeGroupId, this.activeGroupId);
+    return newGroup;
+  }
+
+  _joinGroupByCode(rawCodeOrLink, nicknameRaw, explicitName = '') {
+    const { code, name: parsedName } = this._extractInviteCode(rawCodeOrLink);
+    if (!code) return { error: 'Enter an invite code or link.' };
+
+    const nickname = String(nicknameRaw || this.playerGear.username || 'Player').trim() || 'Player';
+    const todayStats = this._getCurrentUserScoreForToday();
+
+    this.playerGear = { ...this.playerGear, username: nickname };
+    saveJson(STORAGE_KEYS.playerGear, this.playerGear);
+    this._syncPlayerDisplay();
+
+    let grp = this.groups.find((g) => g.code === code);
+    if (!grp) {
+      grp = {
+        id: `${code}-${Date.now()}`,
+        code,
+        name: explicitName || parsedName || `Group ${code}`,
+        createdAt: getTodayKey(),
+        members: []
+      };
+      this.groups.unshift(grp);
+    }
+
+    let me = grp.members.find((m) => m.isSelf);
+    if (!me) {
+      me = { id: 'self', isSelf: true };
+      grp.members.push(me);
+    }
+    me.name = nickname;
+    me.score = todayStats.score;
+    me.scoredCount = todayStats.scoredCount;
+    me.dateKey = this._getTodayModeKey();
+
+    this.activeGroupId = grp.id;
+    saveJson(STORAGE_KEYS.groups, this.groups);
+    saveJson(STORAGE_KEYS.activeGroupId, this.activeGroupId);
+    return { group: grp };
+  }
+
+  _setGroupTab(tabName) {
+    const isBoard = tabName === 'leaderboard';
+    const isCreate = tabName === 'create';
+    const isJoin = tabName === 'join';
+
+    this.dom.tabLeaderboardBtn?.classList.toggle('is-active', isBoard);
+    this.dom.tabCreateBtn?.classList.toggle('is-active', isCreate);
+    this.dom.tabJoinBtn?.classList.toggle('is-active', isJoin);
+
+    if (this.dom.groupViewLeaderboard) this.dom.groupViewLeaderboard.hidden = !isBoard;
+    if (this.dom.groupViewCreate) this.dom.groupViewCreate.hidden = !isCreate;
+    if (this.dom.groupViewJoin) this.dom.groupViewJoin.hidden = !isJoin;
+
+    if (this.dom.groupFeedback) this.dom.groupFeedback.textContent = '';
+  }
+
+  _openGroupsModal(initialTab = 'leaderboard', prefillCode = '') {
+    this._syncUserScoreToGroups();
+
+    if (this.dom.groupNicknameInput) {
+      this.dom.groupNicknameInput.value = this.playerGear.username || 'Player';
+    }
+    if (this.dom.joinNicknameInput) {
+      this.dom.joinNicknameInput.value = this.playerGear.username || 'Player';
+    }
+    if (prefillCode && this.dom.joinCodeInput) {
+      this.dom.joinCodeInput.value = prefillCode;
+    }
+
+    if (!this.groups.length && initialTab === 'leaderboard') {
+      this._setGroupTab('create');
+    } else {
+      this._setGroupTab(initialTab);
+    }
+
+    this._renderGroupsModal();
+    if (this.dom.groupsModalBackdrop) {
+      this.dom.groupsModalBackdrop.hidden = false;
+    }
+  }
+
+  _closeGroupsModal() {
+    if (this.dom.groupsModalBackdrop) {
+      this.dom.groupsModalBackdrop.hidden = true;
+    }
+  }
+
+  _renderGroupsModal() {
+    this._syncUserScoreToGroups();
+
+    if (!this.groups.length) {
+      if (this.dom.activeGroupSelect) {
+        this.dom.activeGroupSelect.innerHTML = '<option value="">No groups yet</option>';
+      }
+      if (this.dom.groupInviteMeta) {
+        this.dom.groupInviteMeta.textContent = 'Create a group or join with a code to start.';
+      }
+      if (this.dom.groupLeaderboardList) {
+        this.dom.groupLeaderboardList.innerHTML = '';
+      }
+      return;
+    }
+
+    if (!this.activeGroupId || !this.groups.some((g) => g.id === this.activeGroupId)) {
+      this.activeGroupId = this.groups[0].id;
+    }
+
+    if (this.dom.activeGroupSelect) {
+      this.dom.activeGroupSelect.innerHTML = '';
+      this.groups.forEach((g) => {
+        const opt = document.createElement('option');
+        opt.value = g.id;
+        opt.textContent = `${g.name} (${g.code})`;
+        if (g.id === this.activeGroupId) opt.selected = true;
+        this.dom.activeGroupSelect.appendChild(opt);
+      });
+    }
+
+    const activeGroup = this.groups.find((g) => g.id === this.activeGroupId) || this.groups[0];
+    if (this.dom.groupInviteMeta) {
+      this.dom.groupInviteMeta.textContent =
+        `Invite code: ${activeGroup.code} • Today's standings (${formatDateLabel(getTodayKey())})`;
+    }
+
+    const sortedMembers = [...(activeGroup.members || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
+    if (this.dom.groupLeaderboardList) {
+      this.dom.groupLeaderboardList.innerHTML = '';
+      sortedMembers.forEach((m, idx) => {
+        const row = document.createElement('div');
+        row.className = 'box-row';
+        const tag = m.isSelf ? ' (You)' : '';
+        row.innerHTML = `
+          <span class="box-round">#${idx + 1}</span>
+          <span class="box-answer">${this._escapeHtml(m.name || 'Player')}${tag}</span>
+          <span class="box-pts">${Number(m.score) || 0} pts</span>
+        `;
+        this.dom.groupLeaderboardList.appendChild(row);
+      });
+    }
+  }
+
   _syncPlayerDisplay() {
     const cleanName = String(this.playerGear?.username || 'Player').trim() || 'Player';
     if (this.dom.playerNamePill) {
       this.dom.playerNamePill.textContent = `🏒 ${cleanName}`;
     }
     this.animator.setPlayerGear(this.playerGear);
+    this._syncUserScoreToGroups();
   }
 
   _getDraftGearFromForm() {
@@ -213,12 +499,12 @@ class TopShelfApp {
     }
     this._updatePassButton();
     this._updateStreakDisplay();
+    this._syncUserScoreToGroups();
 
     const questions = this._loadQuestions();
     this.engine.setQuestions(questions);
 
-    const modeSuffix = GAME_CONFIG?.WJC_MODE ? '-wjc' : '';
-    const todayKey = `${getTodayKey()}${modeSuffix}`;
+    const todayKey = this._getTodayModeKey();
     const completedToday = this.dailyHistory[todayKey];
 
     if (completedToday && !this._canReplayNow()) {
@@ -233,6 +519,18 @@ class TopShelfApp {
       this.engine.startShift('daily');
       this._startClockLoop();
       this._renderAll();
+    }
+
+    // Sjekk om brukeren åpnet en invitasjonslenke (?group=CODE)
+    const params = new URLSearchParams(window.location.search);
+    const inviteCode = params.get('group');
+    const inviteName = params.get('gname') || '';
+    if (inviteCode) {
+      this._openGroupsModal('join', inviteCode);
+      if (this.dom.groupFeedback) {
+        this.dom.groupFeedback.textContent =
+          `Invite detected for ${inviteName || inviteCode} — confirm your name and tap Join Group.`;
+      }
     }
   }
 
@@ -267,6 +565,85 @@ class TopShelfApp {
   }
 
   _bindEvents() {
+    this.dom.groupsBtn?.addEventListener('click', () => {
+      this._openGroupsModal('leaderboard');
+    });
+
+    this.dom.closeGroupsBtn?.addEventListener('click', () => {
+      this._closeGroupsModal();
+    });
+
+    this.dom.groupsModalBackdrop?.addEventListener('click', (e) => {
+      if (e.target === this.dom.groupsModalBackdrop) {
+        this._closeGroupsModal();
+      }
+    });
+
+    this.dom.tabLeaderboardBtn?.addEventListener('click', () => {
+      this._setGroupTab('leaderboard');
+      this._renderGroupsModal();
+    });
+
+    this.dom.tabCreateBtn?.addEventListener('click', () => {
+      this._setGroupTab('create');
+    });
+
+    this.dom.tabJoinBtn?.addEventListener('click', () => {
+      this._setGroupTab('join');
+    });
+
+    this.dom.activeGroupSelect?.addEventListener('change', (e) => {
+      this.activeGroupId = e.target.value;
+      saveJson(STORAGE_KEYS.activeGroupId, this.activeGroupId);
+      this._renderGroupsModal();
+    });
+
+    this.dom.createGroupBtn?.addEventListener('click', () => {
+      const grp = this._createGroup(
+        this.dom.groupNameInput?.value,
+        this.dom.groupNicknameInput?.value
+      );
+      if (this.dom.groupNameInput) this.dom.groupNameInput.value = '';
+      this._setGroupTab('leaderboard');
+      this._renderGroupsModal();
+      if (this.dom.groupFeedback) {
+        this.dom.groupFeedback.textContent = `Created "${grp.name}" (Code: ${grp.code}).`;
+      }
+    });
+
+    this.dom.joinGroupBtn?.addEventListener('click', () => {
+      const result = this._joinGroupByCode(
+        this.dom.joinCodeInput?.value,
+        this.dom.joinNicknameInput?.value
+      );
+      if (result.error) {
+        if (this.dom.groupFeedback) this.dom.groupFeedback.textContent = result.error;
+        return;
+      }
+      if (this.dom.joinCodeInput) this.dom.joinCodeInput.value = '';
+      this._setGroupTab('leaderboard');
+      this._renderGroupsModal();
+      if (this.dom.groupFeedback) {
+        this.dom.groupFeedback.textContent = `Joined "${result.group.name}".`;
+      }
+    });
+
+    this.dom.copyInviteBtn?.addEventListener('click', async () => {
+      const activeGroup = this.groups.find((g) => g.id === this.activeGroupId) || this.groups[0];
+      if (!activeGroup) return;
+      const link = this._buildInviteLink(activeGroup);
+      try {
+        await navigator.clipboard?.writeText(link);
+        if (this.dom.groupFeedback) {
+          this.dom.groupFeedback.textContent = `Invite link copied (${activeGroup.code}).`;
+        }
+      } catch {
+        if (this.dom.groupFeedback) {
+          this.dom.groupFeedback.textContent = `Invite code: ${activeGroup.code}`;
+        }
+      }
+    });
+
     this.dom.playerBtn?.addEventListener('click', () => {
       this._openPlayerModal();
     });
@@ -525,8 +902,7 @@ class TopShelfApp {
 
   _onShiftFinished(snap) {
     if (snap.mode === 'daily') {
-      const modeSuffix = GAME_CONFIG?.WJC_MODE ? '-wjc' : '';
-      const todayKey = `${getTodayKey()}${modeSuffix}`;
+      const todayKey = this._getTodayModeKey();
       const isNewCompletion = !this.dailyHistory[todayKey];
       this.dailyHistory[todayKey] = {
         score: snap.score,
@@ -539,6 +915,8 @@ class TopShelfApp {
         saveJson(STORAGE_KEYS.streak, this.streak);
         this._updateStreakDisplay();
       }
+
+      this._syncUserScoreToGroups();
     }
 
     this._clearOutcomePanel();
