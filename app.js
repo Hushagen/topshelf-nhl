@@ -13,7 +13,7 @@ import { ALL_QUESTIONS } from './questions.js';
 import { WJC_QUESTIONS } from './wjc-questions.js';
 
 // Set to false before release so Daily Challenge is strictly 1 shift per day without Unlimited Pass
-const DEV_ALLOW_REPLAY = true;
+const DEV_ALLOW_REPLAY = false;
 
 const STORAGE_KEYS = {
   dailyHistory: 'top_shelf_nhl_daily_v1',
