@@ -7,19 +7,24 @@ import {
   TOTAL_ROUNDS,
   SHOT_CLOCK_SECONDS
 } from './game.js';
-import { ArenaAnimator } from './animations.js';
+import {
+  ArenaAnimator,
+  DEFAULT_PLAYER_GEAR,
+  drawSkaterGearPreview
+} from './animations.js';
 import { GAME_CONFIG } from './config.js';
 import { ALL_QUESTIONS } from './questions.js';
 import { WJC_QUESTIONS } from './wjc-questions.js';
 
 // Set to false before release so Daily Challenge is strictly 1 shift per day without Unlimited Pass
-const DEV_ALLOW_REPLAY = false;
+const DEV_ALLOW_REPLAY = true;
 
 const STORAGE_KEYS = {
   dailyHistory: 'top_shelf_nhl_daily_v1',
   streak: 'top_shelf_nhl_streak_v1',
   hasPass: 'top_shelf_nhl_pass_v1',
-  practiceCount: 'top_shelf_nhl_practice_count_v1'
+  practiceCount: 'top_shelf_nhl_practice_count_v1',
+  playerGear: 'top_shelf_nhl_player_gear_v1'
 };
 
 function isScoringOutcome(outcome) {
@@ -61,6 +66,8 @@ class TopShelfApp {
   constructor() {
     this.dom = {
       dateLabel: document.getElementById('date-label'),
+      playerNamePill: document.getElementById('player-name-pill'),
+      playerBtn: document.getElementById('player-btn'),
       streakValue: document.getElementById('streak-value'),
       passBtn: document.getElementById('pass-btn'),
       soundBtn: document.getElementById('sound-btn'),
@@ -88,6 +95,15 @@ class TopShelfApp {
       outcomeDetail: document.getElementById('outcome-detail'),
       acceptedList: document.getElementById('accepted-list'),
       nextRoundBtn: document.getElementById('next-round-btn'),
+      playerModalBackdrop: document.getElementById('player-modal-backdrop'),
+      closePlayerBtn: document.getElementById('close-player-btn'),
+      gearPreviewCanvas: document.getElementById('gear-preview-canvas'),
+      gearPreviewName: document.getElementById('gear-preview-name'),
+      playerNameInput: document.getElementById('player-name-input'),
+      jerseyColorSelect: document.getElementById('jersey-color-select'),
+      helmetColorSelect: document.getElementById('helmet-color-select'),
+      shieldTypeSelect: document.getElementById('shield-type-select'),
+      saveGearBtn: document.getElementById('save-gear-btn'),
       boxScoreBackdrop: document.getElementById('box-score-backdrop'),
       boxScoreCard: document.getElementById('box-score-card'),
       closeBoxBtn: document.getElementById('close-box-btn'),
@@ -112,6 +128,9 @@ class TopShelfApp {
     this.shareResetTimeout = null;
     this.usedPracticeIds = new Set();
 
+    const savedGear = loadJson(STORAGE_KEYS.playerGear, null);
+    this.playerGear = { ...DEFAULT_PLAYER_GEAR, ...(savedGear || {}) };
+
     this.dailyHistory = loadJson(STORAGE_KEYS.dailyHistory, {});
     this.streak = Number(loadJson(STORAGE_KEYS.streak, 0)) || 0;
     this.hasPass = Boolean(loadJson(STORAGE_KEYS.hasPass, false));
@@ -122,9 +141,61 @@ class TopShelfApp {
       shotClockSeconds: SHOT_CLOCK_SECONDS
     });
 
-    this.animator = new ArenaAnimator(this.dom.arenaCanvas);
+    this.animator = new ArenaAnimator(this.dom.arenaCanvas, this.playerGear);
     this._applyThemes();
+    this._syncPlayerDisplay();
     this._bindEvents();
+  }
+
+  _syncPlayerDisplay() {
+    const cleanName = String(this.playerGear?.username || 'Player').trim() || 'Player';
+    if (this.dom.playerNamePill) {
+      this.dom.playerNamePill.textContent = `🏒 ${cleanName}`;
+    }
+    this.animator.setPlayerGear(this.playerGear);
+  }
+
+  _getDraftGearFromForm() {
+    const rawName = String(this.dom.playerNameInput?.value || '').trim();
+    return {
+      username: rawName || 'Player',
+      jerseyColor: this.dom.jerseyColorSelect?.value || DEFAULT_PLAYER_GEAR.jerseyColor,
+      helmetColor: this.dom.helmetColorSelect?.value || DEFAULT_PLAYER_GEAR.helmetColor,
+      shieldType: this.dom.shieldTypeSelect?.value || DEFAULT_PLAYER_GEAR.shieldType
+    };
+  }
+
+  _refreshGearPreview() {
+    const draft = this._getDraftGearFromForm();
+    if (this.dom.gearPreviewName) {
+      this.dom.gearPreviewName.textContent = draft.username;
+    }
+    drawSkaterGearPreview(this.dom.gearPreviewCanvas, draft);
+  }
+
+  _openPlayerModal() {
+    if (this.dom.playerNameInput) {
+      this.dom.playerNameInput.value = this.playerGear.username || 'Player';
+    }
+    if (this.dom.jerseyColorSelect) {
+      this.dom.jerseyColorSelect.value = this.playerGear.jerseyColor || 'crimson';
+    }
+    if (this.dom.helmetColorSelect) {
+      this.dom.helmetColorSelect.value = this.playerGear.helmetColor || 'white';
+    }
+    if (this.dom.shieldTypeSelect) {
+      this.dom.shieldTypeSelect.value = this.playerGear.shieldType || 'visor';
+    }
+    this._refreshGearPreview();
+    if (this.dom.playerModalBackdrop) {
+      this.dom.playerModalBackdrop.hidden = false;
+    }
+  }
+
+  _closePlayerModal() {
+    if (this.dom.playerModalBackdrop) {
+      this.dom.playerModalBackdrop.hidden = true;
+    }
   }
 
   _applyThemes() {
@@ -196,6 +267,38 @@ class TopShelfApp {
   }
 
   _bindEvents() {
+    this.dom.playerBtn?.addEventListener('click', () => {
+      this._openPlayerModal();
+    });
+
+    this.dom.closePlayerBtn?.addEventListener('click', () => {
+      this._closePlayerModal();
+    });
+
+    this.dom.playerModalBackdrop?.addEventListener('click', (e) => {
+      if (e.target === this.dom.playerModalBackdrop) {
+        this._closePlayerModal();
+      }
+    });
+
+    [
+      this.dom.playerNameInput,
+      this.dom.jerseyColorSelect,
+      this.dom.helmetColorSelect,
+      this.dom.shieldTypeSelect
+    ].forEach((el) => {
+      el?.addEventListener('input', () => this._refreshGearPreview());
+      el?.addEventListener('change', () => this._refreshGearPreview());
+    });
+
+    this.dom.saveGearBtn?.addEventListener('click', () => {
+      this.playerGear = this._getDraftGearFromForm();
+      saveJson(STORAGE_KEYS.playerGear, this.playerGear);
+      this._syncPlayerDisplay();
+      this._closePlayerModal();
+      this._setStatus(`Saved ${this.playerGear.username}'s skater gear.`);
+    });
+
     this.dom.startRoundBtn?.addEventListener('click', () => {
       if (this.engine.isFinished() || this.engine.roundResolved) return;
       this.engine.startCurrentRound();
