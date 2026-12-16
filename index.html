@@ -45,11 +45,13 @@
           </div>
           <div class="brand-subrow">
             <span class="daily-pill">⚡ DAILY • <span id="date-label">DEC 16</span></span>
+            <span id="player-name-pill" class="player-pill">🏒 Player</span>
           </div>
         </div>
       </div>
 
       <div class="header-actions">
+        <button id="player-btn" type="button" class="player-btn" title="Customize user & skater">🧑 Gear</button>
         <span class="streak-chip" title="Daily streak">🔥 <span id="streak-value">0</span></span>
         <button id="pass-btn" type="button" class="pass-btn">👑 Unlimited</button>
         <button id="sound-btn" type="button" class="icon-btn" aria-pressed="true" title="Toggle sound">🔊</button>
@@ -123,6 +125,69 @@
     </section>
   </div>
 
+  <!-- Bruker- og spillerkarakter-modal -->
+  <div id="player-modal-backdrop" class="box-backdrop" hidden>
+    <section id="player-modal-card" class="box-score-card player-modal-card" aria-label="Player profile and gear">
+      <div class="box-top-row">
+        <span class="daily-done-pill">USER & SKATER GEAR</span>
+        <button id="close-player-btn" type="button" class="icon-btn" title="Close">✕</button>
+      </div>
+
+      <div class="gear-preview-box">
+        <canvas id="gear-preview-canvas" width="160" height="88"></canvas>
+        <div class="gear-preview-meta">
+          <div id="gear-preview-name" class="gear-preview-name">Player</div>
+          <div class="gear-preview-sub">Always at the puck in your zone</div>
+        </div>
+      </div>
+
+      <div class="gear-grid">
+        <label class="gear-field">
+          <span class="gear-label">Username</span>
+          <input id="player-name-input" class="gear-input" type="text" maxlength="18" placeholder="Your name" />
+        </label>
+
+        <label class="gear-field">
+          <span class="gear-label">Jersey Color</span>
+          <select id="jersey-color-select" class="gear-select">
+            <option value="crimson">Crimson Red</option>
+            <option value="navy">Midnight Navy</option>
+            <option value="royal">Royal Blue</option>
+            <option value="forest">Forest Green</option>
+            <option value="gold">Championship Gold</option>
+            <option value="white">Ice White</option>
+          </select>
+        </label>
+
+        <label class="gear-field">
+          <span class="gear-label">Helmet Color</span>
+          <select id="helmet-color-select" class="gear-select">
+            <option value="white">White</option>
+            <option value="black">Matte Black</option>
+            <option value="navy">Navy</option>
+            <option value="red">Red</option>
+            <option value="gold">Gold</option>
+            <option value="sky">Sky Blue</option>
+          </select>
+        </label>
+
+        <label class="gear-field">
+          <span class="gear-label">Face Shield</span>
+          <select id="shield-type-select" class="gear-select">
+            <option value="visor">Tinted Visor</option>
+            <option value="cage">Steel Cage</option>
+            <option value="none">No Shield</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="box-actions">
+        <button id="save-gear-btn" type="button" class="btn-primary">Save Skater</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Box score modal -->
   <div id="box-score-backdrop" class="box-backdrop" hidden>
     <section id="box-score-card" class="box-score-card" aria-label="Final box score">
       <div class="box-top-row">
