@@ -129,6 +129,8 @@ class TopShelfApp {
       playerModalBackdrop: document.getElementById('player-modal-backdrop'),
       closePlayerBtn: document.getElementById('close-player-btn'),
       gearPreviewCanvas: document.getElementById('gear-preview-canvas'),
+      gearYawSlider: document.getElementById('gear-yaw-slider'),
+      gearYawValue: document.getElementById('gear-yaw-value'),
       gearPreviewName: document.getElementById('gear-preview-name'),
       playerNameInput: document.getElementById('player-name-input'),
       jerseyColorSelect: document.getElementById('jersey-color-select'),
@@ -159,6 +161,11 @@ class TopShelfApp {
     this.shareResetTimeout = null;
     this.usedPracticeIds = new Set();
 
+    this.previewYawDeg = 0;
+    this._draggingPreview = false;
+    this._dragStartX = 0;
+    this._dragStartYaw = 0;
+
     const savedGear = loadJson(STORAGE_KEYS.playerGear, null);
     this.playerGear = { ...DEFAULT_PLAYER_GEAR, ...(savedGear || {}) };
 
@@ -179,6 +186,21 @@ class TopShelfApp {
     this._applyThemes();
     this._syncPlayerDisplay();
     this._bindEvents();
+  }
+
+  _setPreviewYaw(deg) {
+    let wrapped = Number(deg) || 0;
+    while (wrapped > 180) wrapped -= 360;
+    while (wrapped < -180) wrapped += 360;
+    this.previewYawDeg = Math.round(wrapped);
+
+    if (this.dom.gearYawSlider) {
+      this.dom.gearYawSlider.value = String(this.previewYawDeg);
+    }
+    if (this.dom.gearYawValue) {
+      this.dom.gearYawValue.textContent = `${this.previewYawDeg}°`;
+    }
+    this._refreshGearPreview();
   }
 
   _getTodayModeKey() {
@@ -435,7 +457,7 @@ class TopShelfApp {
   _syncPlayerDisplay() {
     const cleanName = String(this.playerGear?.username || 'Player').trim() || 'Player';
     if (this.dom.playerNamePill) {
-      this.dom.playerNamePill.textContent = `🏒 ${cleanName}`;
+      this.dom.playerNamePill.textContent = cleanName;
     }
     this.animator.setPlayerGear(this.playerGear);
     this._syncUserScoreToGroups();
@@ -456,7 +478,7 @@ class TopShelfApp {
     if (this.dom.gearPreviewName) {
       this.dom.gearPreviewName.textContent = draft.username;
     }
-    drawSkaterGearPreview(this.dom.gearPreviewCanvas, draft);
+    drawSkaterGearPreview(this.dom.gearPreviewCanvas, draft, this.previewYawDeg);
   }
 
   _openPlayerModal() {
@@ -472,13 +494,14 @@ class TopShelfApp {
     if (this.dom.shieldTypeSelect) {
       this.dom.shieldTypeSelect.value = this.playerGear.shieldType || 'visor';
     }
-    this._refreshGearPreview();
+    this._setPreviewYaw(0);
     if (this.dom.playerModalBackdrop) {
       this.dom.playerModalBackdrop.hidden = false;
     }
   }
 
   _closePlayerModal() {
+    this._draggingPreview = false;
     if (this.dom.playerModalBackdrop) {
       this.dom.playerModalBackdrop.hidden = true;
     }
@@ -521,7 +544,6 @@ class TopShelfApp {
       this._renderAll();
     }
 
-    // Sjekk om brukeren åpnet en invitasjonslenke (?group=CODE)
     const params = new URLSearchParams(window.location.search);
     const inviteCode = params.get('group');
     const inviteName = params.get('gname') || '';
@@ -658,6 +680,29 @@ class TopShelfApp {
       }
     });
 
+    this.dom.gearYawSlider?.addEventListener('input', (e) => {
+      this._setPreviewYaw(Number(e.target.value));
+    });
+
+    this.dom.gearPreviewCanvas?.addEventListener('pointerdown', (e) => {
+      this._draggingPreview = true;
+      this._dragStartX = e.clientX;
+      this._dragStartYaw = this.previewYawDeg;
+      this.dom.gearPreviewCanvas.setPointerCapture?.(e.pointerId);
+    });
+
+    this.dom.gearPreviewCanvas?.addEventListener('pointermove', (e) => {
+      if (!this._draggingPreview) return;
+      const dx = e.clientX - this._dragStartX;
+      this._setPreviewYaw(this._dragStartYaw + dx * 1.6);
+    });
+
+    const stopPreviewDrag = () => {
+      this._draggingPreview = false;
+    };
+    this.dom.gearPreviewCanvas?.addEventListener('pointerup', stopPreviewDrag);
+    this.dom.gearPreviewCanvas?.addEventListener('pointercancel', stopPreviewDrag);
+
     [
       this.dom.playerNameInput,
       this.dom.jerseyColorSelect,
@@ -753,7 +798,7 @@ class TopShelfApp {
     this.dom.soundBtn?.addEventListener('click', () => {
       this.soundEnabled = !this.soundEnabled;
       this.dom.soundBtn.setAttribute('aria-pressed', String(this.soundEnabled));
-      this.dom.soundBtn.textContent = this.soundEnabled ? '🔊' : '🔇';
+      this.dom.soundBtn.textContent = this.soundEnabled ? 'SFX' : 'MUTE';
     });
   }
 
@@ -766,7 +811,7 @@ class TopShelfApp {
       .map((r) => (isScoringOutcome(r.outcome) ? '🥅' : '❌'))
       .join(' ');
     const url = window.location.origin;
-    const titleTag = GAME_CONFIG?.WJC_MODE ? `TOP SHELF (WJC) • ${dateText} 🏒` : `TOP SHELF • ${dateText} 🏒`;
+    const titleTag = GAME_CONFIG?.WJC_MODE ? `TOP SHELF (WJC) • ${dateText}` : `TOP SHELF • ${dateText}`;
 
     return [
       titleTag,
@@ -805,11 +850,11 @@ class TopShelfApp {
     }
 
     if (this.dom.shareScoreBtn) {
-      this.dom.shareScoreBtn.textContent = copied ? 'Copied! ✅' : 'Copy failed ❌';
+      this.dom.shareScoreBtn.textContent = copied ? 'Copied' : 'Copy failed';
       if (this.shareResetTimeout) clearTimeout(this.shareResetTimeout);
       this.shareResetTimeout = setTimeout(() => {
         if (this.dom.shareScoreBtn) {
-          this.dom.shareScoreBtn.textContent = 'Share Score 📋';
+          this.dom.shareScoreBtn.textContent = 'Share Score';
         }
       }, 2000);
     }
@@ -1200,7 +1245,7 @@ class TopShelfApp {
 
   _updatePassButton() {
     if (!this.dom.passBtn) return;
-    this.dom.passBtn.textContent = this.hasPass ? '👑 Unlimited Active' : '👑 Unlimited';
+    this.dom.passBtn.textContent = this.hasPass ? 'Unlimited Active' : 'Unlimited';
   }
 
   _escapeHtml(str) {
@@ -1270,3 +1315,4 @@ document.addEventListener('DOMContentLoaded', () => {
   const app = new TopShelfApp();
   app.init();
 });
+      
