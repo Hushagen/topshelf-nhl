@@ -150,7 +150,9 @@ class TopShelfApp {
       activeGroupSelect: document.getElementById('active-group-select'),
       copyInviteBtn: document.getElementById('copy-invite-btn'),
       groupInviteMeta: document.getElementById('group-invite-meta'),
+      groupStatsGrid: document.getElementById('group-stats-grid'),
       groupLeaderboardList: document.getElementById('group-leaderboard-list'),
+      leaveGroupBtn: document.getElementById('leave-group-btn'),
       groupNicknameInput: document.getElementById('group-nickname-input'),
       groupNameInput: document.getElementById('group-name-input'),
       createGroupBtn: document.getElementById('create-group-btn'),
@@ -288,6 +290,21 @@ class TopShelfApp {
       }
     } catch {
       this.remoteSyncAvailable = false;
+    }
+  }
+
+  async _removeSelfFromRemote(group) {
+    if (!group || !group.code || this.remoteSyncAvailable === false) return;
+    const me = group.members?.find((m) => m.isSelf);
+    const memberName = me?.name || this.playerGear?.username || 'Player';
+
+    try {
+      await fetch(
+        `${GROUPS_API_ENDPOINT}?code=${encodeURIComponent(group.code)}&member=${encodeURIComponent(memberName)}`,
+        { method: 'DELETE' }
+      );
+    } catch {
+      // Ignore network errors when leaving group
     }
   }
 
@@ -461,6 +478,26 @@ class TopShelfApp {
     return { group: grp, localOnlyWarning: syncedWithoutBackend };
   }
 
+  async _leaveActiveGroup() {
+    if (!this.groups.length) return;
+    const idx = this.groups.findIndex((g) => g.id === this.activeGroupId);
+    const targetIdx = idx >= 0 ? idx : 0;
+    const targetGroup = this.groups[targetIdx];
+    if (!targetGroup) return;
+
+    await this._removeSelfFromRemote(targetGroup);
+
+    this.groups.splice(targetIdx, 1);
+    this.activeGroupId = this.groups[0]?.id || null;
+    saveJson(STORAGE_KEYS.groups, this.groups);
+    saveJson(STORAGE_KEYS.activeGroupId, this.activeGroupId);
+
+    this._renderGroupsModal();
+    if (this.dom.groupFeedback) {
+      this.dom.groupFeedback.textContent = `Left "${targetGroup.name}".`;
+    }
+  }
+
   _setGroupTab(tabName) {
     const isBoard = tabName === 'leaderboard';
     const isCreate = tabName === 'create';
@@ -518,10 +555,20 @@ class TopShelfApp {
       if (this.dom.groupInviteMeta) {
         this.dom.groupInviteMeta.textContent = 'Create a group or join with a code to start.';
       }
+      if (this.dom.groupStatsGrid) {
+        this.dom.groupStatsGrid.innerHTML = '';
+      }
       if (this.dom.groupLeaderboardList) {
         this.dom.groupLeaderboardList.innerHTML = '';
       }
+      if (this.dom.leaveGroupBtn) {
+        this.dom.leaveGroupBtn.hidden = true;
+      }
       return;
+    }
+
+    if (this.dom.leaveGroupBtn) {
+      this.dom.leaveGroupBtn.hidden = false;
     }
 
     if (!this.activeGroupId || !this.groups.some((g) => g.id === this.activeGroupId)) {
@@ -549,15 +596,41 @@ class TopShelfApp {
     }
 
     const sortedMembers = [...(activeGroup.members || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
+
+    if (this.dom.groupStatsGrid) {
+      const memberCount = sortedMembers.length;
+      const topScore = memberCount ? Math.max(...sortedMembers.map((m) => Number(m.score) || 0)) : 0;
+      const avgScore = memberCount
+        ? Math.round(sortedMembers.reduce((sum, m) => sum + (Number(m.score) || 0), 0) / memberCount)
+        : 0;
+
+      this.dom.groupStatsGrid.innerHTML = `
+        <div class="group-stat-card">
+          <div class="group-stat-val">${memberCount}</div>
+          <div class="group-stat-lbl">PLAYERS</div>
+        </div>
+        <div class="group-stat-card">
+          <div class="group-stat-val">${avgScore}</div>
+          <div class="group-stat-lbl">AVG PTS</div>
+        </div>
+        <div class="group-stat-card">
+          <div class="group-stat-val">${topScore}</div>
+          <div class="group-stat-lbl">TOP PTS</div>
+        </div>
+      `;
+    }
+
     if (this.dom.groupLeaderboardList) {
       this.dom.groupLeaderboardList.innerHTML = '';
       sortedMembers.forEach((m, idx) => {
         const row = document.createElement('div');
         row.className = 'box-row';
         const tag = m.isSelf ? ' (You)' : '';
+        const goalsText = typeof m.scoredCount === 'number' ? `${m.scoredCount}/${TOTAL_ROUNDS} goals` : '';
         row.innerHTML = `
           <span class="box-round">#${idx + 1}</span>
           <span class="box-answer">${this._escapeHtml(m.name || 'Player')}${tag}</span>
+          <span class="box-submeta">${this._escapeHtml(goalsText)}</span>
           <span class="box-pts">${Number(m.score) || 0} pts</span>
         `;
         this.dom.groupLeaderboardList.appendChild(row);
@@ -731,6 +804,10 @@ class TopShelfApp {
       this.activeGroupId = e.target.value;
       saveJson(STORAGE_KEYS.activeGroupId, this.activeGroupId);
       this._renderGroupsModal();
+    });
+
+    this.dom.leaveGroupBtn?.addEventListener('click', async () => {
+      await this._leaveActiveGroup();
     });
 
     this.dom.createGroupBtn?.addEventListener('click', async () => {
@@ -1436,3 +1513,4 @@ document.addEventListener('DOMContentLoaded', () => {
   const app = new TopShelfApp();
   app.init();
 });
+                                 
