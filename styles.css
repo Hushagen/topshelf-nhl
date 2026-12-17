@@ -546,7 +546,6 @@ body.theme-wjc .wjc-banner-pill {
   margin-bottom: 12px;
 }
 
-/* Modal & 360 gear preview */
 .box-backdrop {
   position: fixed;
   inset: 0;
@@ -663,8 +662,8 @@ body.theme-wjc .wjc-banner-pill {
 }
 
 #gear-preview-canvas {
-  width: 144px;
-  height: 82px;
+  width: 168px;
+  height: 118px;
   border-radius: 10px;
   border: 1px solid rgba(15, 23, 42, 0.12);
   background: #e3f1fc;
@@ -933,7 +932,7 @@ body.theme-wjc .wjc-banner-pill {
 
   #gear-preview-canvas {
     width: 100%;
-    height: 90px;
+    height: 124px;
   }
 
   .gear-grid {
