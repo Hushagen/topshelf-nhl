@@ -4,8 +4,7 @@ import {
   getTodayKey,
   getPlayerRole,
   getDailyWorldStats,
-  TOTAL_ROUNDS,
-  SHOT_CLOCK_SECONDS
+  TOTAL_ROUNDS
 } from './game.js';
 import {
   ArenaAnimator,
@@ -15,6 +14,8 @@ import {
 import { GAME_CONFIG } from './config.js';
 import { ALL_QUESTIONS } from './questions.js';
 import { WJC_QUESTIONS } from './wjc-questions.js';
+
+const SHOT_CLOCK_SECONDS = 25;
 
 // Set to false before release so Daily Challenge is strictly 1 shift per day without Unlimited Pass
 const DEV_ALLOW_REPLAY = true;
@@ -798,7 +799,7 @@ class TopShelfApp {
     this.dom.soundBtn?.addEventListener('click', () => {
       this.soundEnabled = !this.soundEnabled;
       this.dom.soundBtn.setAttribute('aria-pressed', String(this.soundEnabled));
-      this.dom.soundBtn.textContent = this.soundEnabled ? 'SFX' : 'MUTE';
+      this.dom.soundBtn.textContent = this.soundEnabled ? '🔊' : '🔇';
     });
   }
 
@@ -1015,8 +1016,9 @@ class TopShelfApp {
 
   _renderClockOnly() {
     const snap = this.engine.getSnapshot();
-    const ratio = snap.shotClockSeconds > 0
-      ? snap.timeRemaining / snap.shotClockSeconds
+    const clockMax = snap.shotClockSeconds || SHOT_CLOCK_SECONDS;
+    const ratio = clockMax > 0
+      ? snap.timeRemaining / clockMax
       : 0;
     this.animator.setClockProgress(ratio);
 
@@ -1315,4 +1317,3 @@ document.addEventListener('DOMContentLoaded', () => {
   const app = new TopShelfApp();
   app.init();
 });
-      
