@@ -16,6 +16,7 @@ import { ALL_QUESTIONS } from './questions.js';
 import { WJC_QUESTIONS } from './wjc-questions.js';
 
 const SHOT_CLOCK_SECONDS = 25;
+const GROUPS_API_ENDPOINT = '/api/groups';
 
 // Set to false before release so Daily Challenge is strictly 1 shift per day without Unlimited Pass
 const DEV_ALLOW_REPLAY = true;
@@ -72,6 +73,36 @@ function makeGroupCode() {
     out += chars[Math.floor(Math.random() * chars.length)];
   }
   return out;
+}
+
+function encodeInvitePayload(obj) {
+  try {
+    const json = JSON.stringify(obj);
+    const bytes = new TextEncoder().encode(json);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch {
+    return '';
+  }
+}
+
+function decodeInvitePayload(encoded) {
+  try {
+    if (!encoded) return null;
+    const padded = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(padded);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    const json = new TextDecoder().decode(bytes);
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
 }
 
 class TopShelfApp {
@@ -161,6 +192,7 @@ class TopShelfApp {
     this.latestSnapshot = null;
     this.shareResetTimeout = null;
     this.usedPracticeIds = new Set();
+    this.remoteSyncAvailable = null;
 
     this.previewYawDeg = 0;
     this._draggingPreview = false;
@@ -222,6 +254,59 @@ class TopShelfApp {
     return { score: 0, scoredCount: 0 };
   }
 
+  async _syncGroupWithRemote(group) {
+    if (!group || !group.code) return;
+    if (this.remoteSyncAvailable === false) return;
+
+    try {
+      const res = await fetch(`${GROUPS_API_ENDPOINT}?code=${encodeURIComponent(group.code)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: group.code,
+          name: group.name,
+          member: group.members.find((m) => m.isSelf) || null
+        })
+      });
+
+      if (!res.ok) {
+        if (res.status === 404) this.remoteSyncAvailable = false;
+        return;
+      }
+
+      this.remoteSyncAvailable = true;
+      const remoteGroup = await res.json();
+      if (remoteGroup && Array.isArray(remoteGroup.members)) {
+        const localSelf = group.members.find((m) => m.isSelf);
+        const merged = [...remoteGroup.members];
+        if (localSelf && !merged.some((m) => m.isSelf || m.name === localSelf.name)) {
+          merged.push(localSelf);
+        }
+        group.name = remoteGroup.name || group.name;
+        group.members = merged;
+        saveJson(STORAGE_KEYS.groups, this.groups);
+      }
+    } catch {
+      this.remoteSyncAvailable = false;
+    }
+  }
+
+  async _fetchRemoteGroup(code) {
+    if (!code || this.remoteSyncAvailable === false) return null;
+    try {
+      const res = await fetch(`${GROUPS_API_ENDPOINT}?code=${encodeURIComponent(code)}`);
+      if (!res.ok) {
+        if (res.status === 404) this.remoteSyncAvailable = false;
+        return null;
+      }
+      this.remoteSyncAvailable = true;
+      return await res.json();
+    } catch {
+      this.remoteSyncAvailable = false;
+      return null;
+    }
+  }
+
   _syncUserScoreToGroups() {
     const cleanName = String(this.playerGear?.username || 'Player').trim() || 'Player';
     const todayStats = this._getCurrentUserScoreForToday();
@@ -243,6 +328,7 @@ class TopShelfApp {
         me.dateKey = todayKey;
         changed = true;
       }
+      this._syncGroupWithRemote(grp);
     }
 
     if (changed) {
@@ -252,8 +338,15 @@ class TopShelfApp {
 
   _buildInviteLink(group) {
     const url = new URL(window.location.href);
+    const payload = encodeInvitePayload({
+      code: group.code,
+      name: group.name
+    });
     url.searchParams.set('group', group.code);
     url.searchParams.set('gname', group.name);
+    if (payload) {
+      url.searchParams.set('gdata', payload);
+    }
     return url.toString();
   }
 
@@ -265,23 +358,24 @@ class TopShelfApp {
       const parsed = new URL(trimmed);
       const qCode = parsed.searchParams.get('group');
       const qName = parsed.searchParams.get('gname');
-      if (qCode) {
-        return {
-          code: qCode.trim().toUpperCase(),
-          name: (qName || '').trim()
-        };
+      const qData = decodeInvitePayload(parsed.searchParams.get('gdata') || '');
+      const resolvedCode = (qData?.code || qCode || '').trim().toUpperCase();
+      const resolvedName = (qData?.name || qName || '').trim();
+      if (resolvedCode) {
+        return { code: resolvedCode, name: resolvedName };
       }
     } catch {
-      // Ikke en full URL – behandle som kode
+      // Ikke en full URL – sjekk om det er en kodesnutt eller ren kode
     }
 
+    const match = trimmed.match(/\b[A-Za-z0-9]{4,10}\b/);
     return {
-      code: trimmed.toUpperCase(),
+      code: (match ? match[0] : trimmed).toUpperCase(),
       name: ''
     };
   }
 
-  _createGroup(groupNameRaw, nicknameRaw) {
+  async _createGroup(groupNameRaw, nicknameRaw) {
     const nickname = String(nicknameRaw || this.playerGear.username || 'Player').trim() || 'Player';
     const groupName = String(groupNameRaw || '').trim() || `${nickname}'s Crew`;
     const code = makeGroupCode();
@@ -312,10 +406,12 @@ class TopShelfApp {
     this.activeGroupId = newGroup.id;
     saveJson(STORAGE_KEYS.groups, this.groups);
     saveJson(STORAGE_KEYS.activeGroupId, this.activeGroupId);
+
+    await this._syncGroupWithRemote(newGroup);
     return newGroup;
   }
 
-  _joinGroupByCode(rawCodeOrLink, nicknameRaw, explicitName = '') {
+  async _joinGroupByCode(rawCodeOrLink, nicknameRaw, explicitName = '') {
     const { code, name: parsedName } = this._extractInviteCode(rawCodeOrLink);
     if (!code) return { error: 'Enter an invite code or link.' };
 
@@ -326,16 +422,23 @@ class TopShelfApp {
     saveJson(STORAGE_KEYS.playerGear, this.playerGear);
     this._syncPlayerDisplay();
 
+    const remote = await this._fetchRemoteGroup(code);
+
     let grp = this.groups.find((g) => g.code === code);
     if (!grp) {
       grp = {
         id: `${code}-${Date.now()}`,
         code,
-        name: explicitName || parsedName || `Group ${code}`,
+        name: remote?.name || explicitName || parsedName || `Group ${code}`,
         createdAt: getTodayKey(),
-        members: []
+        members: Array.isArray(remote?.members) ? [...remote.members] : []
       };
       this.groups.unshift(grp);
+    } else if (remote) {
+      grp.name = remote.name || grp.name;
+      if (Array.isArray(remote.members)) {
+        grp.members = remote.members.map((m) => ({ ...m, isSelf: m.name === nickname }));
+      }
     }
 
     let me = grp.members.find((m) => m.isSelf);
@@ -351,7 +454,11 @@ class TopShelfApp {
     this.activeGroupId = grp.id;
     saveJson(STORAGE_KEYS.groups, this.groups);
     saveJson(STORAGE_KEYS.activeGroupId, this.activeGroupId);
-    return { group: grp };
+
+    await this._syncGroupWithRemote(grp);
+
+    const syncedWithoutBackend = this.remoteSyncAvailable === false && !explicitName && !parsedName;
+    return { group: grp, localOnlyWarning: syncedWithoutBackend };
   }
 
   _setGroupTab(tabName) {
@@ -434,8 +541,11 @@ class TopShelfApp {
 
     const activeGroup = this.groups.find((g) => g.id === this.activeGroupId) || this.groups[0];
     if (this.dom.groupInviteMeta) {
+      const modeNote = this.remoteSyncAvailable === false
+        ? ' • Browser-only (no backend synced)'
+        : '';
       this.dom.groupInviteMeta.textContent =
-        `Invite code: ${activeGroup.code} • Today's standings (${formatDateLabel(getTodayKey())})`;
+        `Invite code: ${activeGroup.code} • Today's standings (${formatDateLabel(getTodayKey())})${modeNote}`;
     }
 
     const sortedMembers = [...(activeGroup.members || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
@@ -547,12 +657,14 @@ class TopShelfApp {
 
     const params = new URLSearchParams(window.location.search);
     const inviteCode = params.get('group');
-    const inviteName = params.get('gname') || '';
-    if (inviteCode) {
-      this._openGroupsModal('join', inviteCode);
+    const inviteData = decodeInvitePayload(params.get('gdata') || '');
+    const inviteName = inviteData?.name || params.get('gname') || '';
+    if (inviteCode || inviteData?.code) {
+      const codeToUse = (inviteData?.code || inviteCode || '').toUpperCase();
+      this._openGroupsModal('join', codeToUse);
       if (this.dom.groupFeedback) {
         this.dom.groupFeedback.textContent =
-          `Invite detected for ${inviteName || inviteCode} — confirm your name and tap Join Group.`;
+          `Invite detected for ${inviteName || codeToUse} — confirm your name and tap Join Group.`;
       }
     }
   }
@@ -621,8 +733,8 @@ class TopShelfApp {
       this._renderGroupsModal();
     });
 
-    this.dom.createGroupBtn?.addEventListener('click', () => {
-      const grp = this._createGroup(
+    this.dom.createGroupBtn?.addEventListener('click', async () => {
+      const grp = await this._createGroup(
         this.dom.groupNameInput?.value,
         this.dom.groupNicknameInput?.value
       );
@@ -634,10 +746,15 @@ class TopShelfApp {
       }
     });
 
-    this.dom.joinGroupBtn?.addEventListener('click', () => {
-      const result = this._joinGroupByCode(
+    this.dom.joinGroupBtn?.addEventListener('click', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const inviteData = decodeInvitePayload(params.get('gdata') || '');
+      const explicitName = inviteData?.name || params.get('gname') || '';
+
+      const result = await this._joinGroupByCode(
         this.dom.joinCodeInput?.value,
-        this.dom.joinNicknameInput?.value
+        this.dom.joinNicknameInput?.value,
+        explicitName
       );
       if (result.error) {
         if (this.dom.groupFeedback) this.dom.groupFeedback.textContent = result.error;
@@ -647,7 +764,9 @@ class TopShelfApp {
       this._setGroupTab('leaderboard');
       this._renderGroupsModal();
       if (this.dom.groupFeedback) {
-        this.dom.groupFeedback.textContent = `Joined "${result.group.name}".`;
+        this.dom.groupFeedback.textContent = result.localOnlyWarning
+          ? `Added "${result.group.name}" locally. Note: without a shared server (/api/groups), codes made by others on another device won't sync automatically.`
+          : `Joined "${result.group.name}".`;
       }
     });
 
