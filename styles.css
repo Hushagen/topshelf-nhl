@@ -140,6 +140,7 @@ body.theme-wjc .wjc-banner-pill {
   align-items: center;
   gap: 9px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .brand-mark {
@@ -177,7 +178,7 @@ body.theme-wjc .wjc-banner-pill {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 2px;
+  margin-top: 3px;
   flex-wrap: wrap;
 }
 
@@ -208,6 +209,7 @@ body.theme-wjc .wjc-banner-pill {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .streak-chip {
@@ -215,11 +217,11 @@ body.theme-wjc .wjc-banner-pill {
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
   border-radius: 999px;
-  padding: 5px 9px;
-  font-size: 11px;
+  padding: 5px 8px;
+  font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.03em;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pass-btn {
@@ -232,6 +234,7 @@ body.theme-wjc .wjc-banner-pill {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .icon-btn {
@@ -240,10 +243,11 @@ body.theme-wjc .wjc-banner-pill {
   color: var(--text-main);
   border-radius: 9px;
   padding: 5px 8px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
   line-height: 1.1;
+  flex-shrink: 0;
 }
 
 .progress-strip {
@@ -898,6 +902,27 @@ body.theme-wjc .wjc-banner-pill {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .header-actions {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .player-btn,
+  .streak-chip,
+  .pass-btn,
+  .icon-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
 }
 
 @media (max-width: 480px) {
