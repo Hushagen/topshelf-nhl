@@ -461,6 +461,21 @@ body.theme-wjc .wjc-banner-pill {
   cursor: pointer;
 }
 
+.btn-danger-outline {
+  background: #fff5f5;
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-danger-outline:hover {
+  background: #fee2e2;
+}
+
 .btn-full {
   width: 100%;
 }
@@ -627,6 +642,40 @@ body.theme-wjc .wjc-banner-pill {
   font-size: 12px;
   color: var(--text-muted);
   margin-bottom: 10px;
+}
+
+.group-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.group-stat-card {
+  background: var(--bg-card-elev);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.group-stat-val {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.group-stat-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.group-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
 }
 
 .group-form-stack {
@@ -841,6 +890,12 @@ body.theme-wjc .wjc-banner-pill {
   flex: 1;
   font-weight: 600;
   color: var(--text-main);
+}
+
+.box-submeta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 .box-pts {
