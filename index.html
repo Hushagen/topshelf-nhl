@@ -9,25 +9,7 @@
 <body>
   <div class="app-shell">
     <div id="christmas-wreath" class="christmas-wreath" aria-hidden="true">
-      <span>🎀</span>
-      <span class="wreath-lights">
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-      </span>
-      <span>🎄 HOLIDAY EDITION 🎄</span>
-      <span class="wreath-lights">
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-        <span class="wreath-bulb"></span>
-      </span>
-      <span>🎀</span>
+      <span>HOLIDAY EDITION</span>
     </div>
 
     <header class="topbar">
@@ -41,21 +23,21 @@
         <div class="brand-copy">
           <div class="brand-headline-row">
             <h1 class="brand-title">TOP SHELF</h1>
-            <span id="wjc-banner-pill" class="wjc-banner-pill">🏆 WJC</span>
+            <span id="wjc-banner-pill" class="wjc-banner-pill">WJC</span>
           </div>
           <div class="brand-subrow">
-            <span class="daily-pill">⚡ DAILY • <span id="date-label">DEC 16</span></span>
-            <span id="player-name-pill" class="player-pill">🏒 Player</span>
+            <span class="daily-pill">DAILY • <span id="date-label">DEC 17</span></span>
+            <span id="player-name-pill" class="player-pill">Player</span>
           </div>
         </div>
       </div>
 
       <div class="header-actions">
-        <button id="groups-btn" type="button" class="player-btn" title="Play with friends in groups">👥 Groups</button>
-        <button id="player-btn" type="button" class="player-btn" title="Customize user & skater">🧑 Gear</button>
-        <span class="streak-chip" title="Daily streak">🔥 <span id="streak-value">0</span></span>
-        <button id="pass-btn" type="button" class="pass-btn">👑 Unlimited</button>
-        <button id="sound-btn" type="button" class="icon-btn" aria-pressed="true" title="Toggle sound">🔊</button>
+        <button id="groups-btn" type="button" class="player-btn" title="Play with friends in groups">Groups</button>
+        <button id="player-btn" type="button" class="player-btn" title="Customize user & skater">Gear</button>
+        <span class="streak-chip" title="Daily streak">STREAK <span id="streak-value">0</span></span>
+        <button id="pass-btn" type="button" class="pass-btn">Unlimited</button>
+        <button id="sound-btn" type="button" class="icon-btn" aria-pressed="true" title="Toggle sound">SFX</button>
       </div>
     </header>
 
@@ -144,26 +126,24 @@
         <button id="tab-join-btn" type="button" class="group-tab">Join Group</button>
       </div>
 
-      <!-- Standings view -->
       <div id="group-view-leaderboard">
         <div class="group-select-row">
           <label class="gear-field group-select-grow">
             <span class="gear-label">Active Group</span>
             <select id="active-group-select" class="gear-select"></select>
           </label>
-          <button id="copy-invite-btn" type="button" class="btn-secondary group-copy-btn">Copy Link 📋</button>
+          <button id="copy-invite-btn" type="button" class="btn-secondary group-copy-btn">Copy Link</button>
         </div>
 
         <div id="group-invite-meta" class="group-invite-meta"></div>
         <div id="group-leaderboard-list" class="box-score-list"></div>
       </div>
 
-      <!-- Create group view -->
       <div id="group-view-create" hidden>
         <div class="group-form-stack">
           <label class="gear-field">
             <span class="gear-label">What do you want to be called in the group?</span>
-            <input id="group-nickname-input" class="gear-input" type="text" maxlength="18" placeholder="e.g. Herman" />
+            <input id="group-nickname-input" class="gear-input" type="text" maxlength="18" placeholder="Your name" />
           </label>
           <label class="gear-field">
             <span class="gear-label">Group Name (optional)</span>
@@ -173,12 +153,11 @@
         </div>
       </div>
 
-      <!-- Join group view -->
       <div id="group-view-join" hidden>
         <div class="group-form-stack">
           <label class="gear-field">
             <span class="gear-label">Your Name</span>
-            <input id="join-nickname-input" class="gear-input" type="text" maxlength="18" placeholder="e.g. Player" />
+            <input id="join-nickname-input" class="gear-input" type="text" maxlength="18" placeholder="Your name" />
           </label>
           <label class="gear-field">
             <span class="gear-label">Invite Code or Link</span>
@@ -192,7 +171,7 @@
     </section>
   </div>
 
-  <!-- Bruker- og spillerkarakter-modal -->
+  <!-- Bruker- og spillerkarakter-modal med 360-rotasjon -->
   <div id="player-modal-backdrop" class="box-backdrop" hidden>
     <section id="player-modal-card" class="box-score-card player-modal-card" aria-label="Player profile and gear">
       <div class="box-top-row">
@@ -201,10 +180,17 @@
       </div>
 
       <div class="gear-preview-box">
-        <canvas id="gear-preview-canvas" width="160" height="88"></canvas>
+        <div class="gear-stage">
+          <canvas id="gear-preview-canvas" width="160" height="96"></canvas>
+          <div class="gear-spin-row">
+            <span class="gear-spin-label">360° Spin</span>
+            <input id="gear-yaw-slider" class="gear-yaw-slider" type="range" min="-180" max="180" value="0" />
+            <span id="gear-yaw-value" class="gear-yaw-deg">0°</span>
+          </div>
+        </div>
         <div class="gear-preview-meta">
           <div id="gear-preview-name" class="gear-preview-name">Player</div>
-          <div class="gear-preview-sub">At the puck in your zone</div>
+          <div class="gear-preview-sub">Drag skater or slider to rotate 360°</div>
         </div>
       </div>
 
@@ -285,7 +271,7 @@
       </div>
 
       <div class="box-actions">
-        <button id="share-score-btn" type="button" class="btn-primary">Share Score 📋</button>
+        <button id="share-score-btn" type="button" class="btn-primary">Share Score</button>
         <button id="replay-btn" type="button" class="btn-secondary">Continue / Unlimited Pass</button>
       </div>
     </section>
